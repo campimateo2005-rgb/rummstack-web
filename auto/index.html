@@ -145,12 +145,12 @@
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Rummstack Auto plans",
-    "description": "One-time setup plus a monthly fee that covers hosting, updates and support. No long contracts. Prices are a first proposal and may change.",
+    "description": "One-time setup plus a monthly fee that covers hosting, updates and support. Pay yearly and get 2 months free. Prices are a first proposal and may change.",
     "itemListElement": [
      {
       "@type": "Offer",
       "name": "Compact (Plan 1)",
-      "description": "Small rentals and Turo hosts getting organized. Up to 15 vehicles, 3 users, ready in 7 days. Includes fleet board and bookings calendar, maintenance and expiry alerts, expenses and profit per car, your logo and colors, support by WhatsApp. Price: $1,200 one-time setup + $149 per month (hosting, updates and support).",
+      "description": "Small rentals and Turo hosts getting organized. Up to 15 vehicles, 3 users, ready in 7 days. Includes fleet board and bookings calendar, maintenance and expiry alerts, expenses and profit per car, your logo and colors, support by WhatsApp. Price: no setup fee with a 12-month plan, $149 per month (hosting, updates and support).",
       "priceCurrency": "USD",
       "priceSpecification": [
        {
@@ -158,7 +158,7 @@
         "name": "Setup, one time",
         "priceComponentType": "https://schema.org/ActivationFee",
         "priceCurrency": "USD",
-        "price": 1200
+        "price": 0
        },
        {
         "@type": "UnitPriceSpecification",
@@ -191,7 +191,7 @@
      {
       "@type": "Offer",
       "name": "Midsize (Plan 2)",
-      "description": "Most popular. Growing rentals that want online bookings and paperwork done. Up to 60 vehicles, 10 users, ready in 14 days. Everything in Compact plus booking page on your own domain, digital contracts with e-signature, check-in and check-out photos, tolls and tickets tracking, Turo trip import. Price: $3,500 one-time setup + $299 per month (hosting, updates and support).",
+      "description": "Most popular. Growing rentals that want online bookings and paperwork done. Up to 60 vehicles, 10 users, ready in 14 days. Everything in Compact plus booking page on your own domain, digital contracts with e-signature, check-in and check-out photos, tolls and tickets tracking, Turo trip import. Price: $1,500 one-time setup + $299 per month (hosting, updates and support).",
       "priceCurrency": "USD",
       "priceSpecification": [
        {
@@ -199,7 +199,7 @@
         "name": "Setup, one time",
         "priceComponentType": "https://schema.org/ActivationFee",
         "priceCurrency": "USD",
-        "price": 3500
+        "price": 1500
        },
        {
         "@type": "UnitPriceSpecification",
@@ -319,7 +319,7 @@
      "name": "Is there a contract?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Month to month. Cancel with 30 days notice."
+      "text": "Compact has a 12-month minimum, in exchange for no setup fee. Midsize and Full-size are month to month: cancel with 30 days notice."
      }
     }
    ]
@@ -550,21 +550,21 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="band" id="plans" style="background:var(--pan)"><div class="in">
   <h2><span class="en">Three plans. Pick your size.</span><span class="es">Tres planes. Elegí tu tamaño.</span></h2>
-  <p class="lead" style="margin-top:12px"><span class="en">One-time setup plus a monthly fee that covers hosting, updates and support. No long contracts.</span><span class="es">Un pago inicial de puesta en marcha más una cuota mensual que cubre hosting, actualizaciones y soporte. Sin contratos largos.</span></p>
+  <p class="lead" style="margin-top:12px"><span class="en">One-time setup plus a monthly fee that covers hosting, updates and support. Pay yearly and get 2 months free.</span><span class="es">Un pago inicial de puesta en marcha más una cuota mensual que cubre hosting, actualizaciones y soporte. Pagando el año, 2 meses gratis.</span></p>
   <div class="plans" id="plansGrid">
 <article class="stk">
  <div class="hd"><b>Compact</b><span><span class="en">Plan 1</span><span class="es">Plan 1</span></span></div>
  <div class="bd"><p class="for"><span class="en">Small rentals and Turo hosts getting organized.</span><span class="es">Rentals chicos y hosts de Turo que quieren ordenarse.</span></p>
  <dl class="spec"><dt><span class="en">Vehicles</span><span class="es">Vehículos</span></dt><dd><span class="en">up to 15</span><span class="es">hasta 15</span></dd><dt><span class="en">Users</span><span class="es">Usuarios</span></dt><dd>3</dd><dt><span class="en">Ready in</span><span class="es">Listo en</span></dt><dd><span class="en">7 days</span><span class="es">7 días</span></dd></dl>
  <ul><li><span class="en">Fleet board and bookings calendar</span><span class="es">Tablero de flota y calendario de reservas</span></li><li><span class="en">Maintenance and expiry alerts</span><span class="es">Avisos de mantenimiento y vencimientos</span></li><li><span class="en">Expenses and profit per car</span><span class="es">Gastos y ganancia por auto</span></li><li><span class="en">Your logo and colors</span><span class="es">Tu logo y tus colores</span></li><li><span class="en">Support by WhatsApp</span><span class="es">Soporte por WhatsApp</span></li></ul>
- <div class="price"><div><small><span class="en">Setup, one time</span><span class="es">Puesta en marcha, única vez</span></small><strong>$1,200</strong></div><div class="mo"><small><span class="en">then per month</span><span class="es">después por mes</span></small><strong>$149</strong></div></div>
+ <div class="price"><div><small><span class="en">No setup fee · 12-month plan</span><span class="es">Sin puesta en marcha · plan de 12 meses</span></small><strong>$0</strong></div><div class="mo"><small><span class="en">then per month</span><span class="es">después por mes</span></small><strong>$149</strong></div></div>
  </div><a class="btn" href="#contact" style="margin:16px"><span class="en">Choose Compact</span><span class="es">Elegir Compact</span></a></article>
 <article class="stk hot"><span class="flag"><span class="en">Most popular</span><span class="es">El más elegido</span></span>
  <div class="hd"><b>Midsize</b><span><span class="en">Plan 2</span><span class="es">Plan 2</span></span></div>
  <div class="bd"><p class="for"><span class="en">Growing rentals that want online bookings and paperwork done.</span><span class="es">Rentals en crecimiento que quieren reservas online y los papeles resueltos.</span></p>
  <dl class="spec"><dt><span class="en">Vehicles</span><span class="es">Vehículos</span></dt><dd><span class="en">up to 60</span><span class="es">hasta 60</span></dd><dt><span class="en">Users</span><span class="es">Usuarios</span></dt><dd>10</dd><dt><span class="en">Ready in</span><span class="es">Listo en</span></dt><dd><span class="en">14 days</span><span class="es">14 días</span></dd></dl>
  <ul><li><span class="en">Everything in Compact</span><span class="es">Todo lo de Compact</span></li><li><span class="en">Booking page on your own domain</span><span class="es">Página de reservas en tu propio dominio</span></li><li><span class="en">Digital contracts with e-signature</span><span class="es">Contratos digitales con firma</span></li><li><span class="en">Check-in and check-out photos</span><span class="es">Fotos de entrega y devolución</span></li><li><span class="en">Tolls and tickets tracking</span><span class="es">Control de peajes y multas</span></li><li><span class="en">Turo trip import</span><span class="es">Importación de viajes de Turo</span></li></ul>
- <div class="price"><div><small><span class="en">Setup, one time</span><span class="es">Puesta en marcha, única vez</span></small><strong>$3,500</strong></div><div class="mo"><small><span class="en">then per month</span><span class="es">después por mes</span></small><strong>$299</strong></div></div>
+ <div class="price"><div><small><span class="en">Setup, one time</span><span class="es">Puesta en marcha, única vez</span></small><strong>$1,500</strong></div><div class="mo"><small><span class="en">then per month</span><span class="es">después por mes</span></small><strong>$299</strong></div></div>
  </div><a class="btn" href="#contact" style="margin:16px"><span class="en">Choose Midsize</span><span class="es">Elegir Midsize</span></a></article>
 <article class="stk">
  <div class="hd"><b>Full-size</b><span><span class="en">Plan 3</span><span class="es">Plan 3</span></span></div>
@@ -595,7 +595,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <details><summary><span class="en">Can I move my data from spreadsheets?</span><span class="es">¿Puedo pasar mis datos de planillas?</span></summary><p><span class="en">Yes. Setup includes importing your cars, customers and history from Excel or Google Sheets.</span><span class="es">Sí. La puesta en marcha incluye pasar tus autos, clientes e historial desde Excel o Google Sheets.</span></p></details>
 <details><summary><span class="en">Who owns the data?</span><span class="es">¿De quién son los datos?</span></summary><p><span class="en">You do. You can export everything at any time.</span><span class="es">Tuyos. Podés exportar todo cuando quieras.</span></p></details>
 <details><summary><span class="en">Can I change plans later?</span><span class="es">¿Puedo cambiar de plan después?</span></summary><p><span class="en">Yes. You pay only the difference in setup when moving up.</span><span class="es">Sí. Al subir de plan pagás solo la diferencia de puesta en marcha.</span></p></details>
-<details><summary><span class="en">Is there a contract?</span><span class="es">¿Hay contrato?</span></summary><p><span class="en">Month to month. Cancel with 30 days notice.</span><span class="es">Mes a mes. Se cancela avisando con 30 días.</span></p></details>
+<details><summary><span class="en">Is there a contract?</span><span class="es">¿Hay contrato?</span></summary><p><span class="en">Compact has a 12-month minimum, in exchange for no setup fee. Midsize and Full-size are month to month: cancel with 30 days notice.</span><span class="es">Compact tiene un mínimo de 12 meses, a cambio de no pagar puesta en marcha. Midsize y Full-size son mes a mes: se cancela avisando con 30 días.</span></p></details>
 </div>
   </div>
   <div>
@@ -662,9 +662,9 @@ if(!$('#feat').firstElementChild)$('#feat').innerHTML=feat.map(f=>`<div>${f[0]}<
 
 const plans=[
  {n:'Compact',sub:t('Plan 1','Plan 1'),for:t('Small rentals and Turo hosts getting organized.','Rentals chicos y hosts de Turo que quieren ordenarse.'),spec:[[t('Vehicles','Vehículos'),t('up to 15','hasta 15')],[t('Users','Usuarios'),'3'],[t('Ready in','Listo en'),t('7 days','7 días')]],
-  inc:[t('Fleet board and bookings calendar','Tablero de flota y calendario de reservas'),t('Maintenance and expiry alerts','Avisos de mantenimiento y vencimientos'),t('Expenses and profit per car','Gastos y ganancia por auto'),t('Your logo and colors','Tu logo y tus colores'),t('Support by WhatsApp','Soporte por WhatsApp')],setup:'$1,200',mo:'$149'},
+  inc:[t('Fleet board and bookings calendar','Tablero de flota y calendario de reservas'),t('Maintenance and expiry alerts','Avisos de mantenimiento y vencimientos'),t('Expenses and profit per car','Gastos y ganancia por auto'),t('Your logo and colors','Tu logo y tus colores'),t('Support by WhatsApp','Soporte por WhatsApp')],setup:'$0',mo:'$149'},
  {n:'Midsize',sub:t('Plan 2','Plan 2'),hot:1,for:t('Growing rentals that want online bookings and paperwork done.','Rentals en crecimiento que quieren reservas online y los papeles resueltos.'),spec:[[t('Vehicles','Vehículos'),t('up to 60','hasta 60')],[t('Users','Usuarios'),'10'],[t('Ready in','Listo en'),t('14 days','14 días')]],
-  inc:[t('Everything in Compact','Todo lo de Compact'),t('Booking page on your own domain','Página de reservas en tu propio dominio'),t('Digital contracts with e-signature','Contratos digitales con firma'),t('Check-in and check-out photos','Fotos de entrega y devolución'),t('Tolls and tickets tracking','Control de peajes y multas'),t('Turo trip import','Importación de viajes de Turo')],setup:'$3,500',mo:'$299'},
+  inc:[t('Everything in Compact','Todo lo de Compact'),t('Booking page on your own domain','Página de reservas en tu propio dominio'),t('Digital contracts with e-signature','Contratos digitales con firma'),t('Check-in and check-out photos','Fotos de entrega y devolución'),t('Tolls and tickets tracking','Control de peajes y multas'),t('Turo trip import','Importación de viajes de Turo')],setup:'$1,500',mo:'$299'},
  {n:'Full-size',sub:t('Plan 3','Plan 3'),for:t('Dealerships and multi-location operations.','Dealerships y operaciones con varias sucursales.'),spec:[[t('Vehicles','Vehículos'),t('unlimited','ilimitados')],[t('Users','Usuarios'),t('unlimited','ilimitados')],[t('Ready in','Listo en'),t('3–5 weeks','3 a 5 semanas')]],
   inc:[t('Everything in Midsize','Todo lo de Midsize'),t('Dealer inventory with VIN decode','Inventario de dealer con VIN'),t('Lead CRM and deal sheets','CRM de leads y hojas de venta'),t('Website with live inventory','Web con inventario en vivo'),t('Multi-location and custom integrations','Varias sucursales e integraciones a medida'),t('Priority support and monthly review','Soporte prioritario y revisión mensual')],setup:t('from $7,500','desde $7,500'),mo:'$549'}
 ];
@@ -679,7 +679,7 @@ if(!$('#plansGrid').firstElementChild)$('#plansGrid').innerHTML=plans.map(p=>`<a
 const steps=[[t('Free call','Charla gratis'),t('30 minutes to learn how you rent or sell today.','30 minutos para entender cómo alquilás o vendés hoy.')],[t('Demo with your cars','Demo con tus autos'),t('We load a few of your vehicles and show it working.','Cargamos algunos de tus autos y te lo mostramos andando.')],[t('Setup and import','Armado e importación'),t('We adapt screens, move your data in and train your team.','Adaptamos pantallas, pasamos tus datos y capacitamos al equipo.')],[t('Live and supported','En marcha y con soporte'),t('You run it. We keep it updated and answer on WhatsApp.','Vos lo usás. Nosotros lo mantenemos y respondemos por WhatsApp.')]];
 if(!$('#steps').firstElementChild)$('#steps').innerHTML=steps.map((s,i)=>`<div><span class="dot">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
-const faq=[[t('Do I need to install anything?','¿Tengo que instalar algo?'),t('No. It runs in the browser on phone, tablet and computer, and can be added to the home screen like an app.','No. Funciona en el navegador del celular, la tablet y la compu, y se puede agregar a la pantalla de inicio como una app.')],[t('Can I move my data from spreadsheets?','¿Puedo pasar mis datos de planillas?'),t('Yes. Setup includes importing your cars, customers and history from Excel or Google Sheets.','Sí. La puesta en marcha incluye pasar tus autos, clientes e historial desde Excel o Google Sheets.')],[t('Who owns the data?','¿De quién son los datos?'),t('You do. You can export everything at any time.','Tuyos. Podés exportar todo cuando quieras.')],[t('Can I change plans later?','¿Puedo cambiar de plan después?'),t('Yes. You pay only the difference in setup when moving up.','Sí. Al subir de plan pagás solo la diferencia de puesta en marcha.')],[t('Is there a contract?','¿Hay contrato?'),t('Month to month. Cancel with 30 days notice.','Mes a mes. Se cancela avisando con 30 días.')]];
+const faq=[[t('Do I need to install anything?','¿Tengo que instalar algo?'),t('No. It runs in the browser on phone, tablet and computer, and can be added to the home screen like an app.','No. Funciona en el navegador del celular, la tablet y la compu, y se puede agregar a la pantalla de inicio como una app.')],[t('Can I move my data from spreadsheets?','¿Puedo pasar mis datos de planillas?'),t('Yes. Setup includes importing your cars, customers and history from Excel or Google Sheets.','Sí. La puesta en marcha incluye pasar tus autos, clientes e historial desde Excel o Google Sheets.')],[t('Who owns the data?','¿De quién son los datos?'),t('You do. You can export everything at any time.','Tuyos. Podés exportar todo cuando quieras.')],[t('Can I change plans later?','¿Puedo cambiar de plan después?'),t('Yes. You pay only the difference in setup when moving up.','Sí. Al subir de plan pagás solo la diferencia de puesta en marcha.')],[t('Is there a contract?','¿Hay contrato?'),t('Compact has a 12-month minimum, in exchange for no setup fee. Midsize and Full-size are month to month: cancel with 30 days notice.','Compact tiene un mínimo de 12 meses, a cambio de no pagar puesta en marcha. Midsize y Full-size son mes a mes: se cancela avisando con 30 días.')]];
 if(!$('#faq').firstElementChild)$('#faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 const WA='';/* WhatsApp number, digits only with country code, e.g. 13055550142 */

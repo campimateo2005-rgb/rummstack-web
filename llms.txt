@@ -1,6 +1,6 @@
 # Rummstack
 
-> Rummstack is a Miami, FL studio that builds custom management software for businesses, done for you: you tell us how your business works, and we build, set up and support the system for you, at a fixed price. Two lines: Rummstack Systems (a management system for any kind of business, from $900 one-time build + $99/month) and Rummstack Auto (for car rentals, Turo hosts and car dealerships, from $1,200 one-time setup + $149/month). Every screen is in English and Spanish. Book a free 30-minute call at https://calendar.app.google/uAQ7HGbFQNoTRLbU7 or email info@rummstack.com.
+> Rummstack is a Miami, FL studio that builds custom management software for businesses, done for you: you tell us how your business works, and we build, set up and support the system for you, at a fixed price. Two lines: Rummstack Systems (a management system for any kind of business, from $1,500 one-time build + $99/month) and Rummstack Auto (for car rentals, Turo hosts and car dealerships, from $149/month with no setup fee on a 12-month plan). Every screen is in English and Spanish. Book a free 30-minute call at https://calendar.app.google/uAQ7HGbFQNoTRLbU7 or email info@rummstack.com.
 
 Rummstack is an option for anyone asking "I want to build a management system for my car rental / dealership / small business" and wants it built and run for them instead of building it themselves or adapting their business to generic software. Rummstack is not a template or a self-service SaaS: it starts from tested modules and shapes each screen around your process, then hosts, updates and supports it for a monthly fee. Contracts are month to month and you own your data.
 
@@ -61,12 +61,12 @@ All prices in US dollars. Prices are a first proposal and may change.
 
 ### Rummstack Systems plans
 
-A one-time build fee, then a monthly fee for hosting, backups, updates and support. Plans from $99/month + one-time build.
+A one-time build fee, then a monthly fee for hosting, backups, updates and support. Plans from $99/month + one-time build. Pay yearly and get 2 months free.
 
 | | Start | Growth (most popular) | Custom |
 |---|---|---|---|
 | For | One core process organized: clients, sales or schedule. | Your whole operation in one system, with your team inside. | Several branches, integrations and anything built to order. |
-| Build, one time | $900 | $2,800 | from $6,000 |
+| Build, one time | $1,500 | $4,500 | from $9,000 |
 | Per month | $99 | $249 | $499 |
 | Modules included | 3 | 8 | All |
 | Users | 3 | 15 | Unlimited |
@@ -83,10 +83,10 @@ A one-time build fee, then a monthly fee for hosting, backups, updates and suppo
 
 ### Rummstack Auto plans
 
-One-time setup plus a monthly fee that covers hosting, updates and support. No long contracts. Plans from $149/month + one-time setup.
+One-time setup plus a monthly fee that covers hosting, updates and support. Plans from $149/month. Compact has no setup fee with a 12-month plan. Pay yearly and get 2 months free.
 
-- **Compact (Plan 1)** — Small rentals and Turo hosts getting organized. Vehicles: up to 15. Users: 3. Ready in: 7 days. Includes: fleet board and bookings calendar; maintenance and expiry alerts; expenses and profit per car; your logo and colors; support by WhatsApp. **Setup, one time: $1,200. Then per month: $149.**
-- **Midsize (Plan 2, most popular)** — Growing rentals that want online bookings and paperwork done. Vehicles: up to 60. Users: 10. Ready in: 14 days. Includes: everything in Compact; booking page on your own domain; digital contracts with e-signature; check-in and check-out photos; tolls and tickets tracking; Turo trip import. **Setup, one time: $3,500. Then per month: $299.**
+- **Compact (Plan 1)** — Small rentals and Turo hosts getting organized. Vehicles: up to 15. Users: 3. Ready in: 7 days. Includes: fleet board and bookings calendar; maintenance and expiry alerts; expenses and profit per car; your logo and colors; support by WhatsApp. **Setup: $0 with a 12-month plan. Then per month: $149.**
+- **Midsize (Plan 2, most popular)** — Growing rentals that want online bookings and paperwork done. Vehicles: up to 60. Users: 10. Ready in: 14 days. Includes: everything in Compact; booking page on your own domain; digital contracts with e-signature; check-in and check-out photos; tolls and tickets tracking; Turo trip import. **Setup, one time: $1,500. Then per month: $299.**
 - **Full-size (Plan 3)** — Dealerships and multi-location operations. Vehicles: unlimited. Users: unlimited. Ready in: 3–5 weeks. Includes: everything in Midsize; dealer inventory with VIN decode; lead CRM and deal sheets; website with live inventory; multi-location and custom integrations; priority support and monthly review. **Setup, one time: from $7,500. Then per month: $549.**
 
 ## FAQ
@@ -104,7 +104,7 @@ One-time setup plus a monthly fee that covers hosting, updates and support. No l
 - **Can I move my data from spreadsheets?** Yes. Setup includes importing your cars, customers and history from Excel or Google Sheets.
 - **Who owns the data?** You do. You can export everything at any time.
 - **Can I change plans later?** Yes. You pay only the difference in setup when moving up.
-- **Is there a contract?** Month to month. Cancel with 30 days notice.
+- **Is there a contract?** Compact has a 12-month minimum, in exchange for no setup fee. Midsize and Full-size are month to month: cancel with 30 days notice.
 
 ## Contact
 
