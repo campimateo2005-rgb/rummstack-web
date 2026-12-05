@@ -2,6 +2,13 @@
 <html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56LHM2VP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rummstack Systems</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2713%27 height=%2713%27 fill=%27%23c8371e%27/%3E%3Crect x=%2717%27 y=%272%27 width=%2713%27 height=%2713%27 fill=%27%23151413%27/%3E%3Crect x=%272%27 y=%2717%27 width=%2713%27 height=%2713%27 fill=%27%23151413%27/%3E%3Crect x=%2718.25%27 y=%2718.25%27 width=%2710.5%27 height=%2710.5%27 fill=%27none%27 stroke=%27%23151413%27 stroke-width=%272.5%27/%3E%3C/svg%3E">
@@ -281,10 +288,12 @@ const faq=[[t('Is this a template with my logo?','¿Es una plantilla con mi logo
 $('#faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 const WA='';/* WhatsApp number, digits only with country code, e.g. 13055550142 */
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)try{gtag('event','cta_click',{line:'systems',label:a.textContent.trim().slice(0,60),target:a.getAttribute('href')})}catch(x){}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id)?$('#'+id).value.trim():'';
  const txt=['Rummstack','Name: '+v('f-name'),'Phone: '+v('f-phone'),v('f-type')&&'Business: '+v('f-type'),v('f-biz')&&'Business: '+v('f-biz'),v('f-size')&&'Vehicles: '+v('f-size'),v('f-msg')].filter(Boolean).join('\n');
  if(WA){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+ try{gtag('event','generate_lead',{line:'systems',business:v('f-type')||v('f-biz')})}catch(e){}
  $('#ok').style.display='block'});
 }
 </script>
