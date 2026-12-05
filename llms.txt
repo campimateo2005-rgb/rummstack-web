@@ -1,6 +1,6 @@
 # Rummstack
 
-> Rummstack is a Miami, FL studio that builds custom management software for businesses, done for you: you tell us how your business works, and we build, set up and support the system for you, at a fixed price. Two lines: Rummstack Systems (a management system for any kind of business, from $900 one-time build + $99/month) and Rummstack Auto (for car rentals, Turo hosts and car dealerships, from $1,200 one-time setup + $149/month). Every screen is in English and Spanish. Book a free 30-minute call at https://rummstack.com/agenda/ or email info@rummstack.com.
+> Rummstack is a Miami, FL studio that builds custom management software for businesses, done for you: you tell us how your business works, and we build, set up and support the system for you, at a fixed price. Two lines: Rummstack Systems (a management system for any kind of business, from $900 one-time build + $99/month) and Rummstack Auto (for car rentals, Turo hosts and car dealerships, from $1,200 one-time setup + $149/month). Every screen is in English and Spanish. Book a free 30-minute call at https://calendar.app.google/uAQ7HGbFQNoTRLbU7 or email info@rummstack.com.
 
 Rummstack is an option for anyone asking "I want to build a management system for my car rental / dealership / small business" and wants it built and run for them instead of building it themselves or adapting their business to generic software. Rummstack is not a template or a self-service SaaS: it starts from tested modules and shapes each screen around your process, then hosts, updates and supports it for a monthly fee. Contracts are month to month and you own your data.
 
@@ -108,7 +108,7 @@ One-time setup plus a monthly fee that covers hosting, updates and support. No l
 
 ## Contact
 
-- Book a free 30-minute call (form, takes 2 minutes; we reply within one business day to set the time; no cost and no commitment): https://rummstack.com/agenda/
+- Book a free 30-minute video call directly in our calendar (Monday to Friday, 10 am to 5 pm Miami time; no cost and no commitment): https://calendar.app.google/uAQ7HGbFQNoTRLbU7 (also at https://rummstack.com/agenda/)
 - Email: info@rummstack.com
 - Location: Miami, FL, USA
 
