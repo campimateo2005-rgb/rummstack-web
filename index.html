@@ -208,13 +208,14 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <label for="f-biz"><span class="en">Type of business</span><span class="es">Rubro</span><input id="f-biz" placeholder="Restaurant, clinic, store…"></label>
       <label for="f-msg"><span class="en">What would you like the system to do?</span><span class="es">¿Qué te gustaría que haga el sistema?</span><textarea id="f-msg" rows="3"></textarea></label>
       <button class="btn k" type="submit"><span class="en">Send</span><span class="es">Enviar</span></button>
-      <div class="ok" id="ok"><span class="en">Thanks! WhatsApp opens with your message ready to send.</span><span class="es">¡Gracias! Se abre WhatsApp con tu mensaje listo para mandar.</span></div>
+      <div class="ok" id="ok"><span class="en">Thanks! Your email opens with the message ready. If it doesn't, write to info@rummstack.com.</span><span class="es">¡Gracias! Se abre tu mail con el mensaje listo. Si no se abre, escribinos a info@rummstack.com.</span></div>
     </form>
   </div>
 </div></section>
 
 <footer class="band"><div class="in">
   <span>© 2026 Rummstack · Miami, FL</span>
+  <a href="mailto:info@rummstack.com">info@rummstack.com</a>
 </div></footer>
 
 <script>
@@ -292,7 +293,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)try
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id)?$('#'+id).value.trim():'';
  const txt=['Rummstack','Name: '+v('f-name'),'Phone: '+v('f-phone'),v('f-type')&&'Business: '+v('f-type'),v('f-biz')&&'Business: '+v('f-biz'),v('f-size')&&'Vehicles: '+v('f-size'),v('f-msg')].filter(Boolean).join('\n');
- if(WA){const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+ const a=document.createElement('a');a.href=WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(txt):'mailto:info@rummstack.com?subject='+encodeURIComponent('Rummstack: '+v('f-name'))+'&body='+encodeURIComponent(txt);if(WA){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
  try{gtag('event','generate_lead',{line:'systems',business:v('f-type')||v('f-biz')})}catch(e){}
  $('#ok').style.display='block'});
 }
