@@ -145,7 +145,7 @@
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Rummstack Auto plans",
-    "description": "One-time setup plus a monthly fee that covers hosting, updates and support. Pay yearly and get 2 months free. Prices are a first proposal and may change.",
+    "description": "One-time setup plus a monthly fee that covers hosting, updates and support. Pay yearly and get 2 months free. Everything in the plan is included: no paid add-ons or surprise fees.",
     "itemListElement": [
      {
       "@type": "Offer",
@@ -490,7 +490,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1><span class="en">The system that runs your cars, built around how you work.</span><span class="es">El sistema que maneja tus autos, hecho a la medida de cómo trabajás.</span></h1>
     </div>
     <div>
-      <p class="lead"><span class="en">Fleet, bookings, contracts, maintenance and the money per car, in one app for your phone and desk. We set it up for you in days, not months.</span><span class="es">Flota, reservas, contratos, mantenimiento y la plata de cada auto, en una sola app para el celular y la compu. Te lo dejamos andando en días, no meses.</span></p>
+      <p class="lead"><span class="en">Bookings, tolls and tickets, contracts, maintenance and the profit of every car, in one app for your phone and desk. We set it up for you in days, not months.</span><span class="es">Reservas, peajes y multas, contratos, mantenimiento y la ganancia de cada auto, en una sola app para el celular y la compu. Te lo dejamos andando en días, no meses.</span></p>
       <div class="cta"><a class="btn red" href="https://calendar.app.google/uAQ7HGbFQNoTRLbU7" target="_blank" rel="noopener"><span class="en">Book a free demo</span><span class="es">Pedí una demo gratis</span></a><a class="btn" href="#plans"><span class="en">See plans</span><span class="es">Ver planes</span></a></div>
       <p style="margin-top:14px;font-weight:700"><span class="en">Plans from $149/month + one-time setup.</span><span class="es">Planes desde $149/mes + puesta en marcha única.</span> <a href="#plans" style="color:var(--red)"><span class="en">Compare</span><span class="es">Comparar</span></a></p>
     </div>
@@ -574,7 +574,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div class="price"><div><small><span class="en">Setup, one time</span><span class="es">Puesta en marcha, única vez</span></small><strong><span class="en">from $7,500</span><span class="es">desde $7,500</span></strong></div><div class="mo"><small><span class="en">then per month</span><span class="es">después por mes</span></small><strong>$549</strong></div></div>
  </div><a class="btn" href="#contact" style="margin:16px"><span class="en">Choose Full-size</span><span class="es">Elegir Full-size</span></a></article>
 </div>
-  <p class="prop"><span class="en">Prices are a first proposal and may change.</span><span class="es">Los precios son una primera propuesta y pueden cambiar.</span></p>
+  <p class="prop"><span class="en">Everything in your plan is included, in writing: no paid add-ons, no surprise fees, and we move your data in for you. Prices in US dollars.</span><span class="es">Todo lo del plan está incluido, por escrito: sin extras pagos, sin cargos sorpresa, y tus datos los pasamos nosotros. Precios en dólares.</span></p>
 </div></section>
 
 <section class="band" id="how"><div class="in">
@@ -604,15 +604,20 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <form id="f">
       <div class="row2">
         <label for="f-name"><span class="en">Name</span><span class="es">Nombre</span><input id="f-name" required autocomplete="name"></label>
-        <label for="f-phone"><span class="en">Phone or WhatsApp</span><span class="es">Teléfono o WhatsApp</span><input id="f-phone" required type="tel" autocomplete="tel"></label>
+        <label for="f-co"><span class="en">Company</span><span class="es">Empresa</span><input id="f-co" required autocomplete="organization"></label>
       </div>
       <div class="row2">
-        <label for="f-type"><span class="en">Business</span><span class="es">Negocio</span><select id="f-type"><option>Rental</option><option>Turo host</option><option>Dealership</option><option>Other</option></select></label>
-        <label for="f-size"><span class="en">Vehicles</span><span class="es">Vehículos</span><select id="f-size"><option>1–15</option><option>16–60</option><option>60+</option></select></label>
+        <label for="f-phone"><span class="en">Phone</span><span class="es">Teléfono</span><input id="f-phone" required type="tel" autocomplete="tel"></label>
+        <label for="f-mail"><span class="en">Email</span><span class="es">Email</span><input id="f-mail" required type="email" autocomplete="email"></label>
       </div>
+      <div class="row2">
+        <label for="f-type"><span class="en">Business</span><span class="es">Negocio</span><select id="f-type"><option value="Car rental">Rental</option><option value="Turo host">Turo host</option><option value="Used car dealer">Dealership</option><option value="Both">Rental + dealership</option><option value="Other">Other / Otro</option></select></label>
+        <label for="f-size"><span class="en">Vehicles</span><span class="es">Vehículos</span><select id="f-size"><option>1-20</option><option>21-50</option><option>51-100</option><option>100+</option></select></label>
+      </div>
+      <label for="f-want"><span class="en">Interested in</span><span class="es">Te interesa</span><select id="f-want"><option value="CRM">Management system / Sistema de gestión</option><option value="Website">Website / Página web</option><option value="All of them">Both / Ambos</option><option value="Other">Other / Otro</option></select></label>
       <label for="f-msg"><span class="en">What do you use today?</span><span class="es">¿Qué usás hoy?</span><textarea id="f-msg" rows="3"></textarea></label>
       <button class="btn red" type="submit"><span class="en">Send</span><span class="es">Enviar</span></button>
-      <div class="ok" id="ok"><span class="en">Thanks! Your email opens with the message ready. If it doesn't, write to info@rummstack.com.</span><span class="es">¡Gracias! Se abre tu mail con el mensaje listo. Si no se abre, escribinos a info@rummstack.com.</span></div>
+      <div class="ok" id="ok"><span class="en">Thanks! We got your info and will reach out within one business day. Want to pick a time now? <a href="https://calendar.app.google/uAQ7HGbFQNoTRLbU7" target="_blank" rel="noopener">Book a call</a>.</span><span class="es">¡Gracias! Recibimos tus datos y te contactamos dentro de un día hábil. ¿Querés elegir horario ya? <a href="https://calendar.app.google/uAQ7HGbFQNoTRLbU7" target="_blank" rel="noopener">Agendá una llamada</a>.</span></div>
     </form>
   </div>
 </div></section>
@@ -620,6 +625,8 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer class="band"><div class="in">
   <span>© 2026 Rummstack · Miami, FL</span>
   <a href="https://calendar.app.google/uAQ7HGbFQNoTRLbU7" target="_blank" rel="noopener"><span class="en">Book a call</span><span class="es">Agendá una llamada</span></a>
+  <a href="/privacy/"><span class="en">Privacy</span><span class="es">Privacidad</span></a>
+  <a href="/terms/"><span class="en">Terms</span><span class="es">Términos</span></a>
   <a href="mailto:info@rummstack.com">info@rummstack.com</a>
   <a href="/"><span class="en">Systems for any business</span><span class="es">Sistemas para cualquier rubro</span></a>
 </div></footer>
@@ -682,14 +689,16 @@ if(!$('#steps').firstElementChild)$('#steps').innerHTML=steps.map((s,i)=>`<div><
 const faq=[[t('Do I need to install anything?','¿Tengo que instalar algo?'),t('No. It runs in the browser on phone, tablet and computer, and can be added to the home screen like an app.','No. Funciona en el navegador del celular, la tablet y la compu, y se puede agregar a la pantalla de inicio como una app.')],[t('Can I move my data from spreadsheets?','¿Puedo pasar mis datos de planillas?'),t('Yes. Setup includes importing your cars, customers and history from Excel or Google Sheets.','Sí. La puesta en marcha incluye pasar tus autos, clientes e historial desde Excel o Google Sheets.')],[t('Who owns the data?','¿De quién son los datos?'),t('You do. You can export everything at any time.','Tuyos. Podés exportar todo cuando quieras.')],[t('Can I change plans later?','¿Puedo cambiar de plan después?'),t('Yes. You pay only the difference in setup when moving up.','Sí. Al subir de plan pagás solo la diferencia de puesta en marcha.')],[t('Is there a contract?','¿Hay contrato?'),t('Compact has a 12-month minimum, in exchange for no setup fee. Midsize and Full-size are month to month: cancel with 30 days notice.','Compact tiene un mínimo de 12 meses, a cambio de no pagar puesta en marcha. Midsize y Full-size son mes a mes: se cancela avisando con 30 días.')]];
 if(!$('#faq').firstElementChild)$('#faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-const WA='';/* WhatsApp number, digits only with country code, e.g. 13055550142 */
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)try{gtag('event','cta_click',{line:'auto',label:a.textContent.trim().slice(0,60),target:a.getAttribute('href')})}catch(x){}});
+/* Leads go to the Google Form "Book a free 30-min call with Rummstack" (info@rummstack.com) */
+const GF='https://docs.google.com/forms/d/e/1FAIpQLSduyA305w-Nkekw0VqtX6LEEpkow2P90UF_nzs89O6VnLP3Aw/formResponse';
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id)?$('#'+id).value.trim():'';
- const txt=['Rummstack','Name: '+v('f-name'),'Phone: '+v('f-phone'),v('f-type')&&'Business: '+v('f-type'),v('f-biz')&&'Business: '+v('f-biz'),v('f-size')&&'Vehicles: '+v('f-size'),v('f-msg')].filter(Boolean).join('\n');
- const a=document.createElement('a');a.href=WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(txt):'mailto:info@rummstack.com?subject='+encodeURIComponent('Rummstack: '+v('f-name'))+'&body='+encodeURIComponent(txt);if(WA){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
- try{gtag('event','generate_lead',{line:'auto',business:v('f-type')||v('f-biz')})}catch(e){}
- $('#ok').style.display='block'});
+ const d=new URLSearchParams({'entry.868856783':v('f-name'),'entry.689926421':v('f-co'),'entry.1392913165':v('f-phone'),'entry.437563914':v('f-mail'),'entry.1233930643':v('f-type'),'entry.1382507078':v('f-size'),'entry.1107165660':v('f-want'),'entry.1411488774':v('f-msg')});
+ const btn=$('#f button');btn.disabled=true;
+ fetch(GF,{method:'POST',mode:'no-cors',body:d}).catch(()=>{}).finally(()=>{btn.disabled=false;$('#f').reset();$('#ok').style.display='block'});
+ try{gtag('event','generate_lead',{line:'auto',business:v('f-type'),vehicles:v('f-size')})}catch(e){}
+});
 }
 </script>
 </body>
