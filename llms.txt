@@ -86,8 +86,8 @@ A one-time build fee, then a monthly fee for hosting, backups, updates and suppo
 One-time setup plus a monthly fee that covers hosting, updates and support. Plans from $149/month. Compact has no setup fee with a 12-month plan. Pay yearly and get 2 months free.
 
 - **Compact (Plan 1)** — Small rentals and Turo hosts getting organized. Vehicles: up to 15. Users: 3. Ready in: 7 days. Includes: fleet board and bookings calendar; maintenance and expiry alerts; expenses and profit per car; your logo and colors; support by WhatsApp. **Setup: $0 with a 12-month plan. Then per month: $149.**
-- **Midsize (Plan 2, most popular)** — Growing rentals that want online bookings and paperwork done. Vehicles: up to 60. Users: 10. Ready in: 14 days. Includes: everything in Compact; booking page on your own domain; digital contracts with e-signature; check-in and check-out photos; tolls and tickets tracking; Turo trip import. **Setup, one time: $1,500. Then per month: $299.**
-- **Full-size (Plan 3)** — Dealerships and multi-location operations. Vehicles: unlimited. Users: unlimited. Ready in: 3–5 weeks. Includes: everything in Midsize; dealer inventory with VIN decode; lead CRM and deal sheets; website with live inventory; multi-location and custom integrations; priority support and monthly review. **Setup, one time: from $7,500. Then per month: $549.**
+- **Midsize (Plan 2, most popular)** — Growing rentals that want online bookings and paperwork done. Vehicles: up to 60. Users: 10. Ready in: 14 days. Includes: everything in Compact; booking page on your own domain; digital contracts with e-signature; check-in and check-out photos; tolls and tickets tracking; Turo trip import. **Setup, one time: $750. Then per month: $299.**
+- **Full-size (Plan 3)** — Dealerships and multi-location operations. Vehicles: unlimited. Users: unlimited. Ready in: 3–5 weeks. Includes: everything in Midsize; dealer inventory with VIN decode; lead CRM and deal sheets; website with live inventory; multi-location and custom integrations; priority support and monthly review. **Setup, one time: from $3,000. Then per month: $549.**
 
 ## FAQ
 
