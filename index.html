@@ -19,15 +19,15 @@
 <meta property="og:title" content="Rummstack — Muebles hechos en Bella Vista">
 <meta property="og:description" content="Racks de TV, mesitas de luz y muebles a medida, hechos en nuestro taller de Bella Vista. Comprá online o por Mercado Libre.">
 <meta property="og:url" content="https://rummstack.com/">
-<meta property="og:image" content="https://rummstack.com/logo/rummstack-logo-horizontal.png">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="480">
-<meta property="og:image:alt" content="Logo de Rummstack">
+<meta property="og:image" content="https://rummstack.com/fotos/rack-180-roble.jpg">
+<meta property="og:image:width" content="1048">
+<meta property="og:image:height" content="784">
+<meta property="og:image:alt" content="Rack de TV Rummstack color roble claro">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rummstack — Muebles hechos en Bella Vista">
 <meta name="twitter:description" content="Racks de TV, mesitas de luz y muebles a medida, hechos en nuestro taller de Bella Vista.">
-<meta name="twitter:image" content="https://rummstack.com/logo/rummstack-logo-horizontal.png">
+<meta name="twitter:image" content="https://rummstack.com/fotos/rack-180-roble.jpg">
 <link rel="icon" href="/logo/rummstack-logo-cuadrado.png">
 <script type="application/ld+json">
 {
@@ -134,7 +134,7 @@ nav .btn{padding:9px 18px;font-size:15px;color:#fff}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .art{background:var(--bg2);border-radius:28px;padding:28px;aspect-ratio:1/0.86;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}
-.hero .art svg{width:100%;height:auto}
+.hero .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;color:var(--ink2);font-size:15px}
 .badges span{display:flex;align-items:center;gap:8px}
 .badges i{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
@@ -157,6 +157,21 @@ nav .btn{padding:9px 18px;font-size:15px;color:#fff}
 .price strong{font-size:17px}
 .price small{color:var(--ink2);font-size:13px}
 .prod .btn{padding:10px 16px;font-size:15px;white-space:nowrap}
+.prod .pic{position:relative;padding:0;align-items:stretch}
+.prod .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.b3d{position:absolute;right:12px;bottom:12px;font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:999px;border:0;background:rgba(255,250,242,.94);color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);display:flex;gap:6px;align-items:center}
+.b3d::before{content:"";width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f2721' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7z'/%3E%3Cpath d='M12 22V12M21 7l-9 5-9-5'/%3E%3C/svg%3E")}
+.b3d:hover{background:#fff}
+dialog#v3d{border:0;border-radius:24px;padding:0;width:min(960px,94vw);max-height:94vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog#v3d::backdrop{background:rgba(47,39,33,.55)}
+.v3d-in{display:grid;grid-template-columns:1.6fr 1fr}
+.v3d-cv{background:radial-gradient(circle at 50% 35%,#fbf6ee,#eadcc7);min-height:440px;position:relative;cursor:grab}
+.v3d-cv canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.v3d-hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--ink2);pointer-events:none}
+.v3d-side{padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+.v3d-side .sw button{width:30px;height:30px}
+.v3d-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;z-index:2}
+@media(max-width:760px){.v3d-in{grid-template-columns:1fr}.v3d-cv{min-height:330px}.v3d-side{padding:18px}}
 .note{margin-top:22px;font-size:14px;color:var(--ink2);background:var(--sage2);border-radius:12px;padding:12px 16px}
 /* medida */
 .medida{background:var(--sage2)}
@@ -231,20 +246,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
     <span><i></i>También en Mercado Libre</span>
    </div>
   </div>
-  <div class="art" aria-hidden="true">
-   <svg viewBox="0 0 420 340">
-    <rect x="0" y="322" width="420" height="18" fill="#e2d4bf"/>
-    <rect x="300" y="40" width="74" height="96" rx="4" fill="#d9c7ad"/><rect x="306" y="46" width="62" height="84" rx="2" fill="#c3d0b9"/><path d="M314 122l14-28 10 16 8-10 14 22z" fill="#6f8a6a"/>
-    <rect x="82" y="58" width="256" height="148" rx="8" fill="#2f2721"/><rect x="90" y="66" width="240" height="132" rx="4" fill="#4a4038"/><path d="M90 198l90-70 60 45 40-25 50 50z" fill="#5a4e44"/>
-    <rect x="186" y="206" width="48" height="10" fill="#2f2721"/>
-    <rect x="40" y="226" width="340" height="18" rx="3" fill="#b9773f"/>
-    <rect x="44" y="244" width="332" height="58" fill="#c98a52"/>
-    <rect x="52" y="252" width="102" height="42" rx="2" fill="#d79c63"/><rect x="160" y="252" width="102" height="42" rx="2" fill="#d79c63"/><rect x="268" y="252" width="102" height="42" rx="2" fill="#d79c63"/>
-    <rect x="94" y="270" width="18" height="4" rx="2" fill="#8f5a2c"/><rect x="202" y="270" width="18" height="4" rx="2" fill="#8f5a2c"/><rect x="310" y="270" width="18" height="4" rx="2" fill="#8f5a2c"/>
-    <rect x="58" y="302" width="8" height="20" fill="#8f5a2c"/><rect x="354" y="302" width="8" height="20" fill="#8f5a2c"/>
-    <circle cx="70" cy="214" r="12" fill="#6f8a6a"/><rect x="64" y="214" width="12" height="12" fill="#c46a46"/>
-   </svg>
-  </div>
+  <div class="art"><img src="/fotos/rack-180-roble.jpg" alt="Rack de TV de 180 cm color roble claro, hecho por Rummstack" width="1048" height="784" fetchpriority="high"></div>
  </div>
 </section>
 
@@ -252,7 +254,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
  <div class="wrap">
   <span class="eyebrow">Catálogo</span>
   <h2>Elegí tu mueble</h2>
-  <p class="lead">Todos en melamina de 18 mm con canto de PVC en cada borde a la vista. Tocá un color para ver cómo queda.</p>
+  <p class="lead">Todos en melamina de 18 mm con canto de PVC en cada borde a la vista. Elegí el color y tocá <b>Ver en 3D</b> para girarlo y abrirle las puertas.</p>
   <div class="tabs" role="group" aria-label="Filtrar el catálogo">
    <button type="button" data-f="todo" aria-pressed="true">Todo</button>
    <button type="button" data-f="rack" aria-pressed="false">Racks de TV</button>
@@ -260,38 +262,38 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
   </div>
   <!-- CATÁLOGO: cada <article class="prod"> es un producto. Cambiá nombre, medidas, precio (data-price, en pesos, sin puntos) y el link de Mercado Libre (data-ml) acá. Si cambia algo, actualizar también /llms.txt. -->
   <div class="grid" id="grid">
-   <article class="prod" data-cat="rack" data-name="Rack de TV 120" data-price="159900" data-ml="">
-    <div class="pic"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="50" y="70" width="140" height="50" rx="3"/><rect x="58" y="78" width="60" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="81.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="122" y="78" width="60" height="34" rx="2" fill="#000" opacity=".09"/><path d="M56 120l-5 26M184 120l5 26" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
+   <article class="prod" data-cat="rack" data-name="Rack de TV 120" data-price="159900" data-ml="" data-3d="rack120">
+    <div class="pic"><img src="/fotos/rack-120-nogal.jpg" alt="Rack de TV 120 cm color nogal con TV de 50 pulgadas" width="1048" height="784" loading="lazy"><button type="button" class="b3d">Ver en 3D</button><svg hidden viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="50" y="70" width="140" height="50" rx="3"/><rect x="58" y="78" width="60" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="81.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="122" y="78" width="60" height="34" rx="2" fill="#000" opacity=".09"/><path d="M56 120l-5 26M184 120l5 26" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
     <div class="body"><h3>Rack de TV 120</h3><div class="meta">120 × 40 × 55 cm · 1 puerta rebatible + espacio para equipos · patas de madera · para TV de hasta 50"</div>
      <div class="sw"></div>
      <div class="price"><div><strong>$ 159.900</strong><br><small>En cuotas con Mercado Pago</small></div><a class="btn" href="#a-medida">Lo quiero</a></div></div>
    </article>
-   <article class="prod" data-cat="rack" data-name="Rack de TV 150" data-price="199900" data-ml="">
-    <div class="pic"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="32" y="70" width="176" height="50" rx="3"/><rect x="40" y="78" width="52" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="59.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="96" y="78" width="48" height="34" rx="2" fill="#000" opacity=".09"/><rect x="148" y="78" width="52" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="167.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><path d="M38 120l-5 26M202 120l5 26" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
+   <article class="prod" data-cat="rack" data-name="Rack de TV 150" data-price="199900" data-ml="" data-3d="rack150">
+    <div class="pic"><img src="/fotos/rack-150-blanco.jpg" alt="Rack de TV 150 cm color blanco con patas de madera" width="1048" height="784" loading="lazy"><button type="button" class="b3d">Ver en 3D</button><svg hidden viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="32" y="70" width="176" height="50" rx="3"/><rect x="40" y="78" width="52" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="59.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="96" y="78" width="48" height="34" rx="2" fill="#000" opacity=".09"/><rect x="148" y="78" width="52" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="167.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><path d="M38 120l-5 26M202 120l5 26" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
     <div class="body"><h3>Rack de TV 150</h3><div class="meta">150 × 40 × 55 cm · 2 puertas rebatibles + nicho central · patas de madera · para TV de hasta 65"</div>
      <div class="sw"></div>
      <div class="price"><div><strong>$ 199.900</strong><br><small>En cuotas con Mercado Pago</small></div><a class="btn" href="#a-medida">Lo quiero</a></div></div>
    </article>
-   <article class="prod" data-cat="rack" data-name="Rack de TV 180" data-price="239900" data-ml="">
-    <div class="pic"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="12" y="70" width="216" height="50" rx="3"/><rect x="20" y="78" width="64" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="45.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="88" y="78" width="64" height="34" rx="2" fill="#000" opacity=".09"/><rect x="156" y="78" width="64" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="181.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><path d="M18 120l-5 26M222 120l5 26" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
+   <article class="prod" data-cat="rack" data-name="Rack de TV 180" data-price="239900" data-ml="" data-3d="rack180">
+    <div class="pic"><img src="/fotos/rack-180-roble.jpg" alt="Rack de TV 180 cm color roble claro" width="1048" height="784" loading="lazy"><button type="button" class="b3d">Ver en 3D</button><svg hidden viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="12" y="70" width="216" height="50" rx="3"/><rect x="20" y="78" width="64" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="45.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="88" y="78" width="64" height="34" rx="2" fill="#000" opacity=".09"/><rect x="156" y="78" width="64" height="34" rx="2" fill="#fff" opacity=".18"/><rect x="181.0" y="93" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><path d="M18 120l-5 26M222 120l5 26" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
     <div class="body"><h3>Rack de TV 180</h3><div class="meta">180 × 40 × 55 cm · 2 puertas rebatibles + nicho central · patas de madera · para TV de hasta 75"</div>
      <div class="sw"></div>
      <div class="price"><div><strong>$ 239.900</strong><br><small>En cuotas con Mercado Pago</small></div><a class="btn" href="#a-medida">Lo quiero</a></div></div>
    </article>
-   <article class="prod" data-cat="mesa" data-name="Mesita de luz 1 cajón" data-price="69900" data-ml="">
-    <div class="pic"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="80" y="66" width="80" height="58" rx="3"/><rect x="87" y="73" width="66" height="22" rx="2" fill="#fff" opacity=".16"/><rect x="113" y="82" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="87" y="100" width="66" height="18" rx="2" fill="#000" opacity=".1"/><path d="M88 124l-4 22M152 124l4 22" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="52" r="10" fill="#e9c77d"/><rect x="101" y="56" width="6" height="10" fill="#2f2721"/></svg></div>
+   <article class="prod" data-cat="mesa" data-name="Mesita de luz 1 cajón" data-price="69900" data-ml="" data-3d="mesa1">
+    <div class="pic"><img src="/fotos/mesita-1-cajon-nogal.jpg" alt="Mesita de luz de un cajón color nogal junto a la cama" width="1048" height="784" loading="lazy"><button type="button" class="b3d">Ver en 3D</button><svg hidden viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="80" y="66" width="80" height="58" rx="3"/><rect x="87" y="73" width="66" height="22" rx="2" fill="#fff" opacity=".16"/><rect x="113" y="82" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="87" y="100" width="66" height="18" rx="2" fill="#000" opacity=".1"/><path d="M88 124l-4 22M152 124l4 22" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="52" r="10" fill="#e9c77d"/><rect x="101" y="56" width="6" height="10" fill="#2f2721"/></svg></div>
     <div class="body"><h3>Mesita de luz 1 cajón</h3><div class="meta">45 × 35 × 55 cm · 1 cajón con correderas + estante abierto · patas de madera</div>
      <div class="sw"></div>
      <div class="price"><div><strong>$ 69.900</strong><br><small>Por unidad · en cuotas</small></div><a class="btn" href="#a-medida">Lo quiero</a></div></div>
    </article>
-   <article class="prod" data-cat="mesa" data-name="Mesita de luz 2 cajones" data-price="89900" data-ml="">
-    <div class="pic"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="80" y="56" width="80" height="68" rx="3"/><rect x="87" y="63" width="66" height="26" rx="2" fill="#fff" opacity=".16"/><rect x="87" y="93" width="66" height="26" rx="2" fill="#fff" opacity=".16"/><rect x="113" y="74" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="113" y="104" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><path d="M88 124l-4 22M152 124l4 22" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
+   <article class="prod" data-cat="mesa" data-name="Mesita de luz 2 cajones" data-price="89900" data-ml="" data-3d="mesa2">
+    <div class="pic"><img src="/fotos/mesita-2-cajones-grafito.jpg" alt="Mesita de luz de dos cajones color gris grafito" width="1048" height="784" loading="lazy"><button type="button" class="b3d">Ver en 3D</button><svg hidden viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="146" width="240" height="4" fill="#e2d4bf"/><rect class="c" x="80" y="56" width="80" height="68" rx="3"/><rect x="87" y="63" width="66" height="26" rx="2" fill="#fff" opacity=".16"/><rect x="87" y="93" width="66" height="26" rx="2" fill="#fff" opacity=".16"/><rect x="113" y="74" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><rect x="113" y="104" width="14" height="3" rx="1.5" fill="#000" opacity=".35"/><path d="M88 124l-4 22M152 124l4 22" stroke="#8f5a2c" stroke-width="5" stroke-linecap="round"/></svg></div>
     <div class="body"><h3>Mesita de luz 2 cajones</h3><div class="meta">45 × 35 × 60 cm · 2 cajones con correderas telescópicas · patas de madera</div>
      <div class="sw"></div>
      <div class="price"><div><strong>$ 89.900</strong><br><small>Por unidad · en cuotas</small></div><a class="btn" href="#a-medida">Lo quiero</a></div></div>
    </article>
   </div>
-  <p class="note">Estamos estrenando taller en Bella Vista: <b>las primeras entregas salen en febrero</b>. Ya podés reservar tu mueble tocando <b>Lo quiero</b>. Las fotos reales se suman en estos días. Pagás con Mercado Pago, en cuotas o por transferencia.</p>
+  <p class="note">Estamos estrenando taller en Bella Vista: <b>las primeras entregas salen en febrero</b>. Ya podés reservar tu mueble tocando <b>Lo quiero</b>, y verlo en 3D en cada color. Las fotos son ilustrativas. Pagás con Mercado Pago, en cuotas o por transferencia.</p>
  </div>
 </section>
 
@@ -383,6 +385,20 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
 </section>
 </main>
 
+<dialog id="v3d" aria-label="Mueble en 3D">
+ <button class="v3d-x" type="button" aria-label="Cerrar">×</button>
+ <div class="v3d-in">
+  <div class="v3d-cv" id="v3d-cv"><span class="v3d-hint">Arrastrá para girar · pellizcá o usá la rueda para acercar</span></div>
+  <div class="v3d-side">
+   <span class="eyebrow" style="margin:0">Vista 3D</span>
+   <h3 id="v3d-t" style="margin:0"></h3>
+   <div class="meta" id="v3d-m" style="color:var(--ink2);font-size:15px"></div>
+   <div><b style="font-size:15px">Color: <span id="v3d-cn"></span></b><div class="sw" id="v3d-sw"></div></div>
+   <button class="btn alt" type="button" id="v3d-ab">Abrir puertas</button>
+   <div style="margin-top:auto;display:grid;gap:8px"><strong id="v3d-p" style="font-size:22px"></strong><a class="btn" href="#a-medida" id="v3d-q">Lo quiero en este color</a></div>
+  </div>
+ </div>
+</dialog>
 <footer>
  <div class="wrap">
   <div>
@@ -434,6 +450,33 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  try{gtag('event','generate_lead',{line:'muebles',item:v('f-tipo')})}catch(e){}
  $('#ok').style.display='block'});
 }
+</script>
+<script type="module">
+import {crearVisor} from '/js/muebles3d.js';
+const dlg=document.getElementById('v3d'),cv=document.getElementById('v3d-cv');
+let visor=null,prod=null,color='';
+const COL=[['Blanco','#f3f0ea'],['Nogal','#8a5a36'],['Roble claro','#c9a274'],['Gris grafito','#5b5a58'],['Negro','#2b2724']];
+const sw=document.getElementById('v3d-sw');
+sw.innerHTML=COL.map(x=>`<button type="button" title="${x[0]}" aria-label="Color ${x[0]}" style="background:${x[1]}"></button>`).join('');
+const ab=document.getElementById('v3d-ab');
+const pintar=c=>{color=c;visor.armar(prod.dataset['3d'],c);document.getElementById('v3d-cn').textContent=c;
+ sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.title===c));ab.textContent=prod.dataset['3d'].startsWith('mesa')?'Abrir cajones':'Abrir puertas'};
+sw.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>pintar(b.title)));
+ab.addEventListener('click',()=>{const v=!visor.abiertoAhora();visor.abrir(v);const m=prod.dataset['3d'].startsWith('mesa');ab.textContent=(v?'Cerrar ':'Abrir ')+(m?'cajones':'puertas')});
+document.querySelectorAll('.b3d').forEach(b=>b.addEventListener('click',e=>{
+ e.preventDefault();prod=b.closest('.prod');dlg.showModal();
+ if(!visor)visor=crearVisor(cv);
+ document.getElementById('v3d-t').textContent=prod.querySelector('h3').textContent;
+ document.getElementById('v3d-m').textContent=prod.querySelector('.meta').textContent;
+ document.getElementById('v3d-p').textContent=prod.querySelector('.price strong').textContent;
+ pintar(prod.dataset.color||'Nogal');
+ try{gtag('event','view_3d',{item_name:prod.dataset.name})}catch(x){}
+}));
+dlg.querySelector('.v3d-x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('v3d-q').addEventListener('click',()=>{
+ const i=COL.findIndex(x=>x[0]===color);prod.querySelectorAll('.sw button')[i]?.click();prod.querySelector('.price .btn').click();dlg.close();
+});
 </script>
 </body>
 </html>
