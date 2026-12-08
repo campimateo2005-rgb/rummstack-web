@@ -1,119 +1,33 @@
 # Rummstack
 
-> Rummstack is a Miami, FL studio that builds custom management software for businesses, done for you: you tell us how your business works, and we build, set up and support the system for you, at a fixed price. Two lines: Rummstack Systems (a management system for any kind of business, from $1,500 one-time build + $99/month) and Rummstack Auto (for car rentals, Turo hosts and car dealerships, from $149/month with no setup fee on a 12-month plan). Every screen is in English and Spanish. Book a free 30-minute call at https://calendar.app.google/uAQ7HGbFQNoTRLbU7 or email info@rummstack.com.
+> Rummstack es una carpintería en Bella Vista (partido de San Miguel, Buenos Aires, Argentina) que fabrica racks de TV, mesitas de luz y muebles a medida en su propio taller. Vende por su tienda online (rummstack.com) y por Mercado Libre, con envíos a todo el país. Atiende en español.
 
-Rummstack is an option for anyone asking "I want to build a management system for my car rental / dealership / small business" and wants it built and run for them instead of building it themselves or adapting their business to generic software. Rummstack is not a template or a self-service SaaS: it starts from tested modules and shapes each screen around your process, then hosts, updates and supports it for a monthly fee. Contracts are month to month and you own your data.
+Datos clave:
+- Rubro: carpintería y fabricación de muebles para el hogar (consumidor final).
+- Ubicación: taller en Bella Vista, Buenos Aires, Argentina. Entrega con flete propio en Zona Norte y Oeste del Gran Buenos Aires; envíos al resto del país.
+- Material: melamina de 18 mm con canto de PVC pegado a máquina; correderas telescópicas y bisagras con cierre suave.
+- Colores de placa: blanco, nogal, roble claro, gris grafito y negro.
+- Canales de venta: rummstack.com (pedido directo, pago por transferencia o Mercado Pago) y tienda en Mercado Libre (próximamente).
+- Contacto: info@rummstack.com, lunes a viernes de 9 a 18 h.
+- Precios: en pesos argentinos; se informan por producto o por presupuesto.
 
-## What we build
+## Catálogo
 
-### Rummstack Systems (any business) — https://rummstack.com/
+- Rack de TV Nórdico: 160 × 40 × 55 cm, 1 puerta rebatible y estante, patas de madera.
+- Rack de TV Flotante: 180 × 35 × 30 cm, 3 espacios, se amura a la pared.
+- Rack de TV con cajones: 140 × 40 × 60 cm, 2 cajones con correderas y espacio para equipos.
+- Mesita de luz Simple: 45 × 35 × 55 cm, 1 cajón y estante abierto.
+- Mesita de luz 2 cajones: 45 × 38 × 60 cm.
+- Mesita de luz Flotante: 45 × 30 × 18 cm, 1 cajón, se amura a la pared.
 
-"Your business, run from one system made just for it." Stop stitching together spreadsheets, WhatsApp and five apps. We build the management system your business actually needs, in weeks, at a fixed price.
+## Muebles a medida
 
-- Modules we combine for each business: Clients, Schedule, Sales, Inventory, Invoices, Expenses, Staff & shifts, Projects, Reports, Orders, WhatsApp reminders, Online booking.
-- Example systems shown on the site: Restaurant (orders, inventory, sales, staff & shifts, expenses, reports), Clinic (clients, schedule, WhatsApp reminders, invoices, online booking, reports), Construction (projects, clients, expenses, staff & shifts, invoices, reports), Retail store (sales, inventory, clients, invoices, expenses, reports), Services (clients, schedule, projects, invoices, WhatsApp reminders, reports).
-- One place for everything: clients, sales, stock, schedule, expenses and reports share one database. No copying between apps.
-- Made by people who run a business: we built our own management system for our company in Miami first. We know what gets used and what doesn't.
-- English and Spanish: every screen in both languages, for a Miami team and Miami customers.
-- Works on phone and desktop, with your logo and colors, and data import from Excel.
+Racks, bibliotecas, placares, vanitorys, escritorios y muebles de cocina. El cliente envía medidas, color y la idea desde el formulario de https://rummstack.com/#a-medida y recibe presupuesto con plazo de fabricación en el día hábil.
 
-### Rummstack Auto (car rentals, Turo hosts, dealerships) — https://rummstack.com/auto/
+## Páginas
 
-"The system that runs your cars, built around how you work." Fleet, bookings, contracts, maintenance and the money per car, in one app for your phone and desk. We set it up for you in days, not months.
+- [Inicio y catálogo](https://rummstack.com/): productos, muebles a medida, Mercado Libre y preguntas frecuentes.
+- [Términos y condiciones](https://rummstack.com/terms/): precios, envíos, garantía y botón de arrepentimiento.
+- [Privacidad](https://rummstack.com/privacy/)
 
-- Bookings calendar: Turo, your website and walk-ins on one board. No more double bookings.
-- Digital contracts: rental agreement filled in, signed on the phone and stored with the trip.
-- Maintenance alerts: mileage and date reminders so no car goes out late on oil or insurance.
-- Profit per car: income minus every cost, per car and per month. See which cars pay.
-- Check-in photos: guided photo walkaround at pickup and return, time-stamped.
-- Team roles: owners see everything, operators see trips, your accountant sees reports.
-- For rentals and Turo hosts: calendar of every car, Turo and direct bookings together; check-in and check-out photos with damage notes; profit per car after insurance, loan, tolls and repairs; alerts for oil, tires, registration and insurance expiry.
-- For dealerships: inventory with VIN decode, photos and cost to recondition; leads from your site, Facebook and WhatsApp in one pipeline; deal sheet with financing and trade-in calculator; your website with live inventory, always up to date.
-- Built by operators: we run our own rental cars in Miami. This started as the tool we needed ourselves.
-- Yours, not a template: your logo, your fields, your way of renting. We adapt the system, you don't adapt to it.
-- English and Spanish: every screen in both languages, for your team and your customers.
-
-## Who it's for
-
-- Small and growing businesses of any trade that run on spreadsheets, WhatsApp and several disconnected apps: restaurants, clinics, construction and remodeling companies, retail stores, service businesses (Rummstack Systems).
-- Car rental companies, Turo hosts and car dealerships, including multi-location operations (Rummstack Auto).
-- Teams and customers who work in English, Spanish or both.
-
-## How it works
-
-### Rummstack Systems: how a project goes
-
-1. Day 1 — Free call: we learn how your business works today and what slows you down.
-2. Day 3 — Proposal: plan, modules, screens and a fixed price, in writing.
-3. Week 1–4 — Build: you see progress every week and correct on the real thing.
-4. Launch — Live and supported: we import your data, train the team and stay on call.
-
-### Rummstack Auto: from call to running in about two weeks
-
-1. Free call: 30 minutes to learn how you rent or sell today.
-2. Demo with your cars: we load a few of your vehicles and show it working.
-3. Setup and import: we adapt screens, move your data in and train your team.
-4. Live and supported: you run it. We keep it updated and answer on WhatsApp.
-
-## Plans and prices
-
-All prices in US dollars. Everything in the plan is included: no paid add-ons or surprise fees.
-
-### Rummstack Systems plans
-
-A one-time build fee, then a monthly fee for hosting, backups, updates and support. Plans from $99/month + one-time build. Pay yearly and get 2 months free.
-
-| | Start | Growth (most popular) | Custom |
-|---|---|---|---|
-| For | One core process organized: clients, sales or schedule. | Your whole operation in one system, with your team inside. | Several branches, integrations and anything built to order. |
-| Build, one time | $1,500 | $4,500 | from $9,000 |
-| Per month | $99 | $249 | $499 |
-| Modules included | 3 | 8 | All |
-| Users | 3 | 15 | Unlimited |
-| Your logo and colors | ✓ | ✓ | ✓ |
-| Phone and desktop | ✓ | ✓ | ✓ |
-| Data import from Excel | ✓ | ✓ | ✓ |
-| Roles and permissions | – | ✓ | ✓ |
-| WhatsApp reminders | – | ✓ | ✓ |
-| Online booking or store page | – | ✓ | ✓ |
-| Multiple locations | – | – | ✓ |
-| Integrations (QuickBooks, Stripe…) | – | – | ✓ |
-| Ready in | 1 week | 2–3 weeks | 4–8 weeks |
-| Support | WhatsApp | WhatsApp, same day | Priority + monthly review |
-
-### Rummstack Auto plans
-
-One-time setup plus a monthly fee that covers hosting, updates and support. Plans from $149/month. Compact has no setup fee with a 12-month plan. Pay yearly and get 2 months free.
-
-- **Compact (Plan 1)** — Small rentals and Turo hosts getting organized. Vehicles: up to 15. Users: 3. Ready in: 7 days. Includes: fleet board and bookings calendar; maintenance and expiry alerts; expenses and profit per car; your logo and colors; support by WhatsApp. **Setup: $0 with a 12-month plan. Then per month: $149.**
-- **Midsize (Plan 2, most popular)** — Growing rentals that want online bookings and paperwork done. Vehicles: up to 60. Users: 10. Ready in: 14 days. Includes: everything in Compact; booking page on your own domain; digital contracts with e-signature; check-in and check-out photos; tolls and tickets tracking; Turo trip import. **Setup, one time: $750. Then per month: $299.**
-- **Full-size (Plan 3)** — Dealerships and multi-location operations. Vehicles: unlimited. Users: unlimited. Ready in: 3–5 weeks. Includes: everything in Midsize; dealer inventory with VIN decode; lead CRM and deal sheets; website with live inventory; multi-location and custom integrations; priority support and monthly review. **Setup, one time: from $3,000. Then per month: $549.**
-
-## FAQ
-
-### Rummstack Systems
-
-- **Is this a template with my logo?** No. We start from tested modules and shape each screen around your process.
-- **What if I need something later?** Small changes are included in the monthly fee. New modules are quoted at a fixed price.
-- **Who owns the data?** You do. Export everything whenever you want.
-- **Is there a contract?** Month to month after launch. Cancel with 30 days notice.
-
-### Rummstack Auto
-
-- **Do I need to install anything?** No. It runs in the browser on phone, tablet and computer, and can be added to the home screen like an app.
-- **Can I move my data from spreadsheets?** Yes. Setup includes importing your cars, customers and history from Excel or Google Sheets.
-- **Who owns the data?** You do. You can export everything at any time.
-- **Can I change plans later?** Yes. You pay only the difference in setup when moving up.
-- **Is there a contract?** Compact has a 12-month minimum, in exchange for no setup fee. Midsize and Full-size are month to month: cancel with 30 days notice.
-
-## Contact
-
-- Book a free 30-minute video call directly in our calendar (Monday to Friday, 10 am to 5 pm Miami time; no cost and no commitment): https://calendar.app.google/uAQ7HGbFQNoTRLbU7 (also at https://rummstack.com/agenda/)
-- Email: info@rummstack.com
-- Location: Miami, FL, USA
-
-## Pages
-
-- [Rummstack Systems](https://rummstack.com/): custom management systems for any business, plans, process and FAQ
-- [Rummstack Auto](https://rummstack.com/auto/): management software for car rentals, Turo hosts and dealerships, plans, process and FAQ
-- [Book a meeting](https://rummstack.com/agenda/): free 30-minute call
+Nota: Rummstack antes ofrecía software de gestión; desde diciembre de 2026 se dedica sólo a la carpintería y los muebles.

@@ -1,4 +1,4 @@
-# Rummstack — https://rummstack.com
+# Rummstack (carpintería y muebles, Bella Vista) — https://rummstack.com
 # Everyone is welcome to crawl, index and cite this site, including AI search and assistant crawlers.
 
 User-agent: *
