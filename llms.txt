@@ -1,34 +1,24 @@
 # Rummstack
 
-> Rummstack es una carpintería en Bella Vista (partido de San Miguel, Buenos Aires, Argentina) que fabrica racks de TV, mesitas de luz y muebles a medida en su propio taller. Vende por su tienda online (rummstack.com) y por Mercado Libre, con envíos a todo el país. Atiende en español.
+> Rummstack es una carpintería en Bella Vista (partido de San Miguel, Buenos Aires, Argentina) que diseña, fabrica e instala muebles a medida (cocinas, placares, lavaderos y bibliotecas) en su propio taller. Primeras entregas en febrero de 2027. Atiende en español.
 
 Datos clave:
 - Rubro: carpintería y fabricación de muebles para el hogar (consumidor final).
-- Ubicación: taller en Bella Vista, Buenos Aires, Argentina. Entrega con flete propio en Zona Norte y Oeste del Gran Buenos Aires; envíos al resto del país.
+- Ubicación: taller en Bella Vista, Buenos Aires, Argentina. Medición, entrega y colocación con equipo propio en Zona Norte y Oeste del Gran Buenos Aires; otras zonas, a consultar.
 - Material: melamina de 18 mm con canto de PVC pegado a máquina; correderas telescópicas y bisagras con cierre suave.
 - Colores de placa: blanco, nogal, roble claro, gris grafito y negro.
-- Canales de venta: rummstack.com (pedido directo, pago por transferencia o Mercado Pago) y tienda en Mercado Libre (próximamente).
+- Cómo se pide: formulario de presupuesto en rummstack.com. Pago con seña por Mercado Pago (también en cuotas) o transferencia, y saldo antes de la entrega.
 - Contacto: info@rummstack.com, lunes a viernes de 9 a 18 h.
-- Precios: en pesos argentinos; se informan por producto o por presupuesto.
-
-## Catálogo (precios en pesos argentinos, diciembre 2026)
-
-- Rack de TV 120: 120 × 40 × 55 cm, 1 puerta y espacio para equipos, para TV de hasta 50". Armado $159.900; para armar $143.900.
-- Rack de TV 150: 150 × 40 × 55 cm, 2 puertas y nicho central, para TV de hasta 65". Armado $199.900; para armar $179.900.
-- Rack de TV 180: 180 × 40 × 55 cm, 2 puertas y nicho central, para TV de hasta 75". Armado $239.900; para armar $215.900.
-- Mesita de luz 1 cajón: 45 × 35 × 55 cm, cajón y estante abierto. $69.900 por unidad.
-- Mesita de luz 2 cajones: 45 × 35 × 60 cm. $89.900 por unidad.
-
-Primeras entregas: febrero de 2027. Pago con Mercado Pago (también en cuotas) o transferencia. Los racks se venden armados o para armar (caja plana con herrajes e instructivo); las mesitas, armadas. Envío con flete propio, Mercado Envíos o retiro por el taller.
+- Precios: en pesos argentinos, por presupuesto según medidas y materiales.
 
 ## Muebles a medida
 
-Muebles de cocina, placares, muebles de lavadero, racks y bibliotecas. Con seña, se entregan en menos de dos semanas. El cliente envía medidas, color y la idea desde el formulario de https://rummstack.com/#a-medida y recibe presupuesto con plazo de fabricación en el día hábil.
+Muebles de cocina, placares, muebles de lavadero y bibliotecas. Con seña, se entregan en menos de dos semanas. El cliente envía medidas, color y la idea desde el formulario de https://rummstack.com/#a-medida y recibe presupuesto con plazo de fabricación en el día hábil.
 
 ## Páginas
 
-- [Inicio y catálogo](https://rummstack.com/): productos, muebles a medida, Mercado Libre y preguntas frecuentes.
-- [Términos y condiciones](https://rummstack.com/terms/): precios, envíos, garantía y botón de arrepentimiento.
+- [Inicio](https://rummstack.com/): muebles a medida, cómo trabajamos, pedido de presupuesto y preguntas frecuentes.
+- [Términos y condiciones](https://rummstack.com/terms/): garantía y botón de arrepentimiento.
 - [Privacidad](https://rummstack.com/privacy/)
 
 Nota: Rummstack antes ofrecía software de gestión; desde diciembre de 2026 se dedica sólo a la carpintería y los muebles.
