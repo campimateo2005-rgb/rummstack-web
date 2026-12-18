@@ -523,9 +523,9 @@ if(grid){pintarBanio('');
 }
 
 /* ---- Precios de referencia (pesos, dic 2026, con materiales, armado y colocación). Cambiar acá. ---- */
-const P={rack:320000,escritorio:280000,bajo:420000,alacena:300000,torre:550000,placard:260000,interior:190000,lavadero:380000,flete:80000,fleteLejos:120000};
+const P={granito:190000,laminado:95000,retiro:60000,luz:55000,espejo:90000,cajonera:150000,rack:320000,escritorio:280000,bajo:420000,alacena:300000,torre:550000,placard:260000,interior:190000,lavadero:380000,flete:80000,fleteLejos:120000};
 const COLOR={blanco:['Blanco',1],madera:['Madera (nogal o roble)',1.12],liso:['Gris grafito o negro',1.08],nose:['Que me asesoren',1.06]};
-const ALTO_PLACARD=2.5;
+const ALTO_PLACARD=2.4;
 
 /* Íconos simples (planta vista desde arriba / frente) */
 const ico={
@@ -567,20 +567,35 @@ const Q={
  rancho:{q:'¿Qué ancho querés el rack?',sub:'A ojo: después medimos nosotros.',med:1,ops:[1.5,1.8,2,2.5,3,3.5].map(x=>({v:x,t:x===3.5?'3,5 m o más':m(x)}))},
  rarriba:{q:'¿Qué lleva arriba de la tele?',ops:[{v:'nada',t:'Nada, sólo el rack bajo',s:'Mueble con puertas o cajones'},{v:'estantes',t:'Estantes o alacenas',s:'A los costados o arriba de la tele'},{v:'panel',t:'Panel de pared completo',s:'Hasta el techo, con lugar para la tele'}]},
  eancho:{q:'¿Qué largo tiene el escritorio?',med:1,ops:[1,1.2,1.5,1.8,2,2.5].map(x=>({v:x,t:x===2.5?'2,5 m o más':m(x)}))},
- etipo:{q:'¿Cómo lo imaginás?',ops:[{v:'simple',t:'Simple con cajonera',s:'Tapa y cajones al costado'},{v:'biblio',t:'Con biblioteca arriba',s:'Estantes en la pared'},{v:'L',t:'En L',s:'Para aprovechar una esquina'}]},
+ etipo:{q:'¿Cómo lo imaginás?',ops:[{v:'simple',t:'Simple',s:'Una tapa recta, sin nada arriba'},{v:'biblio',t:'Con biblioteca arriba',s:'Estantes en la pared'},{v:'L',t:'En L',s:'Para aprovechar una esquina'}]},
  bancho:{q:'¿Qué ancho tiene?',med:1,ops:[1,1.5,2,2.5,3,4].map(x=>({v:x,t:x===4?'4 m o más':m(x)}))},
  balto:{q:'¿Qué alto?',ops:[{v:1,t:'Bajo',s:'Hasta 1 m, tipo rack o aparador'},{v:1.8,t:'Mediano',s:'Hasta 1,80 m'},{v:2.5,t:'De piso a techo',s:'Unos 2,50 m'}]},
  bpuertas:{q:'¿Con puertas o abierto?',ops:[{v:'abierta',t:'Abierto',s:'Sólo estantes'},{v:'abajo',t:'Puertas abajo',s:'Estantes arriba y guardado abajo'},{v:'todas',t:'Todo con puertas'}]},
+ cajones:{q:'¿Cuántos cajones querés?',sub:'Los cajones son más cómodos que las puertas, pero suman.',ops:[{v:'pocos',t:'Pocos',s:'Casi todo con puertas'},{v:'cajonera',t:'Una cajonera',s:'3 o 4 cajones juntos'},{v:'muchos',t:'Muchos cajones',s:'Más cajones que puertas'}]},
+ frente:{q:'¿Cómo querés abrir puertas y cajones?',ops:[{v:'manijas',t:'Con manijas',s:'Las elegimos juntos'},{v:'gola',t:'Sin manijas, con perfil de aluminio',s:'Se ve todo liso, más moderno'},{v:'nose',t:'No sé, que me asesoren'}]},
+ herrajes:{q:'¿Querés cierre suave?',sub:'Bisagras y correderas que frenan solas: no golpean.',ops:[{v:'suave',t:'Sí, cierre suave',s:'Lo que más recomendamos'},{v:'comun',t:'No, herrajes comunes'}]},
+ mesada:{q:'¿Necesitás mesada?',sub:'La de granito la hace un marmolero con el que trabajamos.',ops:[{v:'granito',t:'Sí, de granito'},{v:'laminado',t:'Sí, laminada',s:'Más económica'},{v:'no',t:'No, ya tengo o la consigo yo'}]},
+ retiro:{q:'¿Hay que sacar muebles viejos?',ops:[{v:'no',t:'No, el lugar está vacío'},{v:'si',t:'Sí, hay que desarmarlos y retirarlos'}]},
+ cuando:{q:'¿Para cuándo lo necesitás?',sub:'Así te podemos reservar lugar en el taller.',ops:[{v:'ya',t:'Lo antes posible'},{v:'mes',t:'En uno o dos meses'},{v:'averiguo',t:'Estoy averiguando precios'}]},
+ palto:{q:'¿Qué alto tiene el techo?',sub:'El placard va de piso a techo.',ops:[{v:2.4,t:'Normal',s:'Unos 2,40 m'},{v:2.6,t:'Un poco más alto',s:'Unos 2,60 m'},{v:2.8,t:'Alto',s:'2,80 m o más'}]},
+ espejo:{q:'¿Le ponemos espejo en una puerta?',ops:[{v:'si',t:'Sí, una puerta con espejo'},{v:'no',t:'No'}]},
+ lavarropas:{q:'¿Qué lavarropas tenés?',sub:'Para dejarle el hueco justo.',ops:[{v:'frontal',t:'Carga frontal',s:'Va debajo de la mesada'},{v:'superior',t:'Carga superior',s:'Va al costado, sin mesada arriba'},{v:'no',t:'No va lavarropas'}]},
+ rguardado:{q:'¿Cómo querés guardar abajo?',ops:[{v:'puertas',t:'Con puertas'},{v:'cajones',t:'Con cajones'},{v:'mix',t:'Mitad y mitad'},{v:'abierto',t:'Abierto, con estantes'}]},
+ luz:{q:'¿Le sumamos luz LED?',sub:'Una tira cálida en estantes o detrás del mueble.',ops:[{v:'si',t:'Sí, con luz LED'},{v:'no',t:'No'}]},
+ ecajon:{q:'¿Lleva cajonera?',ops:[{v:0,t:'No, sólo la tapa'},{v:1,t:'Una cajonera',s:'3 cajones'},{v:2,t:'Dos cajoneras',s:'Una de cada lado'}]},
+ bespejo:{q:'¿Le sumás un espejo con luz LED?',ops:[{v:'si',t:'Sí, quiero espejo LED'},{v:'no',t:'No, ya tengo espejo'}]},
+ bcoloca:{q:'¿Te lo colocamos?',ops:[{v:'si',t:'Sí, con colocación',s:'Lo llevamos y lo instalamos'},{v:'no',t:'No, sólo el mueble'}]},
  color:{q:'¿De qué color?',dos:1,ops:[{v:'blanco',t:'Blanco'},{v:'madera',t:'Madera',s:'Nogal o roble'},{v:'liso',t:'Gris o negro'},{v:'nose',t:'No sé',s:'Que me asesoren'}]},
  zona:{q:'¿Dónde es?',sub:'Para calcular el flete y la colocación.',ops:[{v:'cerca',t:'Zona norte u oeste',s:'San Miguel, Pilar, Moreno, Tigre, San Isidro…'},{v:'lejos',t:'CABA o resto del GBA'},{v:'otra',t:'Otra zona',s:'Te decimos si llegamos'}]},
  btipo:{q:'¿Qué buscás para el baño?',ops:[{v:'pie',t:'Vanitory de pie',s:'Apoyado en el piso'},{v:'aereo',t:'Vanitory colgado',s:'Flotante, amurado a la pared'},{v:'alto',t:'Mueble alto',s:'Para arriba del inodoro o al costado'},{v:'espejo',t:'Espejo con luz LED'}]},
  modelo:{q:'¿Cuál te gusta más?',sub:'Tocá «Ver en 3D» para girarlo y cambiarle el color.',dos:1,fotos:1},
  medida:{q:'¿Qué medida?',med:1}
 };
-const FLUJO={cocina:['tipo','forma','pared','alacena','torre','color','zona'],placard:['tipo','pancho','puertas','interior','color','zona'],lavadero:['tipo','lmetros','lalacena','color','zona'],rack:['tipo','rancho','rarriba','color','zona'],escritorio:['tipo','eancho','etipo','color','zona'],biblio:['tipo','bancho','balto','bpuertas','color','zona'],banio:['tipo','btipo','modelo','medida','zona']};
+const FLUJO={cocina:['tipo','forma','pared','alacena','torre','cajones','frente','herrajes','mesada','color','retiro','zona','cuando'],placard:['tipo','pancho','palto','puertas','interior','espejo','frente','herrajes','color','retiro','zona','cuando'],lavadero:['tipo','lmetros','lavarropas','lalacena','mesada','herrajes','color','retiro','zona','cuando'],rack:['tipo','rancho','rarriba','rguardado','luz','frente','herrajes','color','zona','cuando'],escritorio:['tipo','eancho','etipo','ecajon','luz','color','zona','cuando'],biblio:['tipo','bancho','balto','bpuertas','luz','herrajes','color','retiro','zona','cuando'],banio:['tipo','btipo','modelo','medida','bespejo','bcoloca','zona','cuando']};
+const SALTA={espejo:()=>R.puertas==='sin',frente:()=>R.puertas==='sin'||(R.tipo==='rack'&&R.rguardado==='abierto'),herrajes:()=>(R.tipo==='biblio'&&R.bpuertas==='abierta')||(R.tipo==='placard'&&R.puertas==='sin'),bespejo:()=>R.btipo==='espejo'};
 
 let R={},paso=0,abierto=false;
-const flujo=()=>FLUJO[R.tipo]||['tipo','x','x','x','x','x'];
+const flujo=()=>R.tipo?FLUJO[R.tipo].filter(k=>!(SALTA[k]&&SALTA[k]())):['tipo'];
 const card=$('#cot-card'),cot=$('#cot'),trazo=$('#cot-trazo');
 const $$p=n=>'$ '+Math.round(n).toLocaleString('es-AR');
 const r10=n=>Math.round(n/10000)*10000;
@@ -597,30 +612,38 @@ function calcular(){
  const add=(txt,val)=>{val=Math.round(val/1000)*1000;L.push([txt,$$p(val)]);t+=val};
  if(R.tipo==='cocina'){
   const f={recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1;let bajo=+(R.pared*f).toFixed(1);
-  add('Bajo mesada '+m(bajo),bajo*P.bajo*c[1]);
+  add('Bajo mesada '+m(bajo),bajo*P.bajo*c[1]*({cajonera:1.07,muchos:1.15}[R.cajones]||1));
   if(R.forma==='isla')add('Isla '+m(1.5),1.5*P.bajo*c[1]);
   const al=+(bajo*{toda:.8,parte:.45,no:0}[R.alacena]).toFixed(1);if(al)add('Alacenas '+m(al),al*P.alacena*c[1]);
   if(+R.torre)add((+R.torre===1?'Una torre':'Dos torres')+' de horno o heladera',R.torre*P.torre*c[1]);
  }else if(R.tipo==='placard'){
-  const fr=R.pancho*ALTO_PLACARD;const base=R.puertas==='sin'?P.interior:P.placard;
-  add((R.puertas==='sin'?'Vestidor':'Placard')+' de '+m(R.pancho)+' × '+m(ALTO_PLACARD),fr*base*c[1]);
+  const alto=+R.palto||ALTO_PLACARD,fr=R.pancho*alto;const base=R.puertas==='sin'?P.interior:P.placard;
+  add((R.puertas==='sin'?'Vestidor':'Placard')+' de '+m(R.pancho)+' × '+m(alto),fr*base*c[1]);
+  if(R.espejo==='si')add('Puerta con espejo',P.espejo);
   if(R.puertas==='corredizas')add('Puertas corredizas',fr*base*.10*c[1]);
   if(R.interior==='completo')add('Interior completo (cajones, zapatero)',fr*base*.18*c[1]);
  }else if(R.tipo==='lavadero'){
   add('Mueble bajo '+m(R.lmetros),R.lmetros*P.lavadero*c[1]);
   if(R.lalacena==='si')add('Alacena '+m(R.lmetros),R.lmetros*P.alacena*c[1]);
  }else if(R.tipo==='rack'){
-  add('Rack de '+m(R.rancho),R.rancho*P.rack*c[1]);
+  add('Rack de '+m(R.rancho),R.rancho*P.rack*c[1]*({cajones:1.1,mix:1.05,abierto:.85}[R.rguardado]||1));
   if(R.rarriba==='estantes')add('Estantes o alacenas arriba',R.rancho*.6*P.alacena*c[1]);
   if(R.rarriba==='panel')add('Panel de pared hasta el techo',R.rancho*1.8*P.interior*.8*c[1]);
  }else if(R.tipo==='escritorio'){
   const f=R.etipo==='L'?1.6:1;
   add('Escritorio de '+m(R.eancho)+(R.etipo==='L'?' en L':''),R.eancho*f*P.escritorio*c[1]);
   if(R.etipo==='biblio')add('Biblioteca arriba',R.eancho*1.2*P.interior*c[1]);
+  if(+R.ecajon)add(+R.ecajon===1?'Una cajonera':'Dos cajoneras',R.ecajon*P.cajonera*c[1]);
  }else if(R.tipo==='biblio'){
   const fr=R.bancho*R.balto;const k={abierta:1,abajo:1.15,todas:1.3}[R.bpuertas]||1;
   add('Mueble de '+m(R.bancho)+' × '+m(R.balto),fr*P.interior*k*c[1]);
  }
+ const mueb=t;
+ if(R.frente==='gola')add('Perfil de aluminio sin manijas',mueb*.08);
+ if(R.herrajes==='suave')add('Cierre suave',mueb*.06);
+ if(R.mesada==='granito'||R.mesada==='laminado'){const mm=R.tipo==='cocina'?+(R.pared*({recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1)).toFixed(1)+(R.forma==='isla'?1.5:0):+R.lmetros;add('Mesada '+(R.mesada==='granito'?'de granito ':'laminada ')+m(+mm.toFixed(1)),mm*P[R.mesada])}
+ if(R.luz==='si')add('Luz LED',P.luz);
+ if(R.retiro==='si')add('Retiro de muebles viejos',P.retiro);
  if(R.zona==='cerca')add('Flete y colocación',P.flete);else if(R.zona==='lejos')add('Flete y colocación',P.fleteLejos);else L.push(['Flete y colocación','a consultar']);
  return {L,lo:r10(t*.9),hi:r10(t*1.15)};
 }
