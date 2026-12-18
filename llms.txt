@@ -1,19 +1,23 @@
 # Rummstack
 
-> Rummstack es una carpintería en Bella Vista (partido de San Miguel, Buenos Aires, Argentina) que diseña, fabrica e instala muebles a medida (cocinas, placares, lavaderos y bibliotecas) en su propio taller. Primeras entregas en febrero de 2027. Atiende en español.
+> Rummstack es una carpintería en Bella Vista (partido de San Miguel, Buenos Aires, Argentina) que diseña, fabrica e instala muebles a medida (cocinas, placares, lavaderos, racks de TV, escritorios y bibliotecas) en su propio taller. Primeras entregas en febrero de 2027. Atiende en español.
 
 Datos clave:
 - Rubro: carpintería y fabricación de muebles para el hogar (consumidor final).
 - Ubicación: taller en Bella Vista, Buenos Aires, Argentina. Medición, entrega y colocación con equipo propio en Zona Norte y Oeste del Gran Buenos Aires; otras zonas, a consultar.
 - Material: melamina de 18 mm con canto de PVC pegado a máquina; correderas telescópicas y bisagras con cierre suave.
 - Colores de placa: blanco, nogal, roble claro, gris grafito y negro.
-- Cómo se pide: formulario de presupuesto en rummstack.com. Pago con seña por Mercado Pago (también en cuotas) o transferencia, y saldo antes de la entrega.
+- Cómo se pide: cotizador online paso a paso en https://rummstack.com/#cotizar (precio aproximado en un minuto) o formulario de presupuesto en rummstack.com. Pago con seña por Mercado Pago (también en cuotas) o transferencia, y saldo antes de la entrega.
 - Contacto: info@rummstack.com, lunes a viernes de 9 a 18 h.
 - Precios: en pesos argentinos, por presupuesto según medidas y materiales.
 
 ## Muebles a medida
 
 Muebles de cocina, placares, muebles de lavadero y bibliotecas. Con seña, se entregan en menos de dos semanas. El cliente envía medidas, color y la idea desde el formulario de https://rummstack.com/#a-medida y recibe presupuesto con plazo de fabricación en el día hábil.
+
+## Muebles de baño
+
+Rummstack vende y coloca los muebles de baño de Amoblamientos Campi (fábrica argentina): vanitorys de pie (Deck, Curve, Iron, Oak, Folk, Zamba Alto, Tango Alto, Jazz), vanitorys colgados (Circle, Zamba Aéreo, Tango Aéreo, Bossa), muebles aéreos (Shape, House) y espejos LED. Se pueden ver en 3D en la web de Campi (https://amoblamientoscampi.com.ar). Precio según lista de Campi, a pedido.
 
 ## Páginas
 

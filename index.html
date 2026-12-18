@@ -41,7 +41,7 @@
    "logo": "https://rummstack.com/logo/rummstack-logo-cuadrado.png",
    "image": "https://rummstack.com/logo/rummstack-logo-horizontal.png",
    "email": "info@rummstack.com",
-   "description": "Carpintería en Bella Vista, Buenos Aires, que fabrica e instala muebles a medida (cocinas, placares, lavaderos y bibliotecas) en melamina de 18 mm con canto de PVC.",
+   "description": "Carpintería en Bella Vista, Buenos Aires, que fabrica e instala muebles a medida (cocinas, placares, lavaderos, racks de TV, escritorios y bibliotecas) en melamina de 18 mm con canto de PVC.",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bella Vista",
@@ -61,7 +61,9 @@
      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cocinas a medida"}},
      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Placares a medida"}},
      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Muebles de lavadero a medida"}},
-     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bibliotecas y otros muebles a medida"}}
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Racks de TV y escritorios a medida"}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bibliotecas y otros muebles a medida"}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Venta y colocación de muebles de baño Campi"}}
     ]
    }
   },
@@ -79,7 +81,9 @@
    "mainEntity": [
     {"@type": "Question", "name": "¿De qué material son los muebles?", "acceptedAnswer": {"@type": "Answer", "text": "Melamina de 18 mm con canto de PVC pegado a máquina en todos los bordes a la vista. Herrajes de primera marca: correderas telescópicas y bisagras con cierre suave."}},
     {"@type": "Question", "name": "¿En qué zonas trabajan?", "acceptedAnswer": {"@type": "Answer", "text": "Medimos, entregamos y colocamos con nuestro equipo en Zona Norte y Oeste del Gran Buenos Aires. Si estás en otra zona, consultanos."}},
-    {"@type": "Question", "name": "¿Qué muebles hacen?", "acceptedAnswer": {"@type": "Answer", "text": "Muebles de cocina, placares, muebles de lavadero, bibliotecas y otros muebles para tu casa, todos diseñados a la medida de tu espacio."}},
+    {"@type": "Question", "name": "¿Qué muebles hacen?", "acceptedAnswer": {"@type": "Answer", "text": "Muebles de cocina, placares, muebles de lavadero, racks de TV, escritorios, bibliotecas y otros muebles para tu casa, todos diseñados a la medida de tu espacio."}},
+    {"@type": "Question", "name": "¿Cuánto sale un mueble a medida?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de las medidas, el color y lo que lleve. Con el cotizador online respondés unas preguntas y ves un precio aproximado en un minuto; el precio final te lo pasamos después de medir."}},
+    {"@type": "Question", "name": "¿Venden muebles de baño?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Vendemos y colocamos los vanitorys, muebles aéreos y espejos LED de Amoblamientos Campi, fábrica argentina de muebles de baño. Podés verlos en 3D en la web de Campi."}},
     {"@type": "Question", "name": "¿Cuánto tarda un mueble a medida?", "acceptedAnswer": {"@type": "Answer", "text": "Te pasamos el presupuesto en el día hábil. Con la seña, lo fabricamos y entregamos en menos de dos semanas."}},
     {"@type": "Question", "name": "¿Cómo puedo pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Con Mercado Pago (también en cuotas) o por transferencia. Se deja una seña para empezar y el saldo se paga antes de la entrega."}},
     {"@type": "Question", "name": "¿Tienen garantía?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todos los muebles tienen garantía por fallas de fabricación y de colocación."}}
@@ -181,6 +185,91 @@ footer .logo{color:#fff}
 footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#b8ab9b;font-size:14px}
 .arrep{display:inline-block;background:#fff;color:var(--ink)!important;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:8px}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+/* cotizador: franja */
+.cotiza{padding:24px 0 56px}
+.cot-band{background:var(--ink);color:#f3e9da;border-radius:28px;padding:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;overflow:hidden}
+.cot-band::before{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(185,119,63,.45),transparent);pointer-events:none}
+.cot-band h2{color:#fff}
+.cot-band .eyebrow{color:#e0b27f}
+.cot-band p{color:#d9cbb8}
+.cot-band ol{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
+.cot-band li{display:flex;gap:12px;align-items:center}
+.cot-band li b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--wood);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:15px}
+.cot-mock{position:relative;background:var(--card);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.cot-mock small{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sage)}
+.cot-mock .bar{height:5px;background:var(--line);border-radius:9px;margin:8px 0 14px}.cot-mock .bar i{display:block;height:100%;width:40%;background:var(--wood);border-radius:9px}
+.cot-mock h3{font-size:20px}
+.cot-mock div{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;font-weight:600;font-size:15px}
+.cot-mock div.on{border-color:var(--wood);background:#f7e8d8}
+@media(max-width:860px){.cot-band{grid-template-columns:1fr;padding:28px 22px}.cot-mock{display:none}}
+/* baño */
+#banio{background:var(--card)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.chip{font:inherit;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.banio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.bm{background:var(--bg);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.bm img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e9e4dc}
+.bm .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.bm h3{font-size:20px;margin:0}
+.bm p{margin:0;color:var(--ink2);font-size:15px}
+.bm .acc{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.bm .acc a,.bm .acc button{flex:1;padding:9px 10px;font-size:14px}
+.campi-nota{margin-top:16px;font-size:14px;color:var(--ink2)}
+@media(max-width:520px){.banio-grid{grid-template-columns:1fr 1fr;gap:10px}.bm .acc{flex-direction:column}.bm h3{font-size:17px}.bm p{font-size:13px}}
+/* cotizador: pantalla */
+body.cot-abierto{overflow:hidden}
+#cot{position:fixed;inset:0;z-index:100;display:none;background:radial-gradient(60% 50% at 15% 85%,rgba(196,106,70,.28),transparent 70%),radial-gradient(55% 55% at 90% 15%,rgba(111,138,106,.25),transparent 70%),#2a221c;color:#f3e9da;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#cot.on{display:block}
+#cot .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:3}
+#cot .top .logo{color:#f3e9da;font-size:19px}
+#cot .salir{font:inherit;font-size:14px;font-weight:600;color:#f3e9da;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;cursor:pointer}
+#cot .trazo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#cot .trazo path{fill:none;stroke:#e0a96d;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(224,169,109,.8));stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+#cot .trazo .guia{stroke:rgba(243,233,218,.12);stroke-width:2;filter:none;stroke-dasharray:4 10;stroke-dashoffset:0;transition:none}
+#cot .escena{position:relative;z-index:1;min-height:calc(100% - 64px);display:flex;align-items:center;justify-content:center;padding:10px 16px 40px}
+.cot-card{width:100%;max-width:560px;background:var(--card);color:var(--ink);border-radius:24px;padding:26px 24px 20px;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 24px 70px rgba(0,0,0,.45);transition:transform .32s cubic-bezier(.5,0,.2,1),opacity .32s}
+.cot-card.sale{transform:translateX(-60px) scale(.97);opacity:0}
+.cot-card.entra{transform:translateX(60px) scale(.97);opacity:0;transition:none}
+.cot-card.vuelve{transform:translateX(-60px) scale(.97);opacity:0;transition:none}
+.cot-card.atras{transform:translateX(60px) scale(.97);opacity:0}
+.cot-paso{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--sage)}
+.cot-paso .bar{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.cot-paso .bar i{display:block;height:100%;background:var(--wood);border-radius:9px;transition:width .5s}
+.cot-card h2{font-size:clamp(23px,4.5vw,30px);margin:14px 0 4px}
+.cot-card .sub{color:var(--ink2);font-size:15px;margin:0 0 14px}
+.ops{display:grid;gap:10px;margin-top:14px}
+.ops.dos{grid-template-columns:1fr 1fr}
+.op{font:inherit;text-align:left;display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.op:hover{border-color:var(--wood);transform:translateY(-1px)}
+.op.elegida{border-color:var(--wood);background:#f7e8d8}
+.op .l{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--ink2)}
+.op.elegida .l{background:var(--wood);border-color:var(--wood);color:#fff}
+.op svg{width:44px;height:44px;flex:none;color:var(--wood2)}
+.op b{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.op small{display:block;color:var(--ink2);font-size:14px;line-height:1.35;margin-top:2px}
+.op.foto{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0}
+.op.foto img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e9e4dc}
+.op.foto span{padding:9px 12px 4px}
+.op.foto a{padding:0 12px 10px;font-size:13px;font-weight:600}
+.ops.medidas{grid-template-columns:repeat(3,1fr)}
+.ops.medidas .op{justify-content:center;text-align:center;padding:16px 8px}
+.ops.medidas .op b{font-size:20px;font-family:Fraunces,serif}
+.cot-pie{display:flex;justify-content:space-between;align-items:center;margin-top:16px;min-height:34px}
+.cot-pie button{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--ink2);cursor:pointer;padding:6px 2px}
+.cot-pie .nose{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px}
+.cot-legal{text-align:center;font-size:12px;color:var(--ink2);margin:10px 0 0}
+.precio{background:var(--ink);color:#fff;border-radius:18px;padding:20px;text-align:center;margin:14px 0}
+.precio small{display:block;color:#d9cbb8;font-size:14px}
+.precio strong{display:block;font-family:Fraunces,serif;font-size:clamp(26px,6vw,36px);line-height:1.2;margin:4px 0}
+.detalle{list-style:none;padding:0;margin:0 0 12px;font-size:15px}
+.detalle li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.detalle li span:last-child{color:var(--ink2);text-align:right}
+.cot-form{display:grid;gap:10px;margin-top:6px;background:none;box-shadow:none;padding:0}
+.cot-form .row2{gap:8px}
+.cot-ok{display:none;background:var(--sage2);border-radius:12px;padding:12px 14px;font-size:15px}
+@media(max-width:520px){.cot-card{padding:22px 16px 16px;border-radius:20px}.ops.dos{grid-template-columns:1fr 1fr}.op{padding:12px}.op svg{width:36px;height:36px}.ops.dos .op:not(.foto){flex-direction:column;align-items:flex-start;gap:8px}}
+@media(prefers-reduced-motion:reduce){.cot-card,#cot .trazo path{transition:none!important}}
 </style>
 </head>
 <body id="top">
@@ -189,10 +278,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
   <a class="logo" href="#top" aria-label="Rummstack, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="1.5" fill="#c46a46"/><rect x="17" y="2" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="2" y="17" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="18.25" y="18.25" width="10.5" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Rummstack</a>
   <nav>
    <a href="#a-medida">A medida</a>
+   <a href="#banio">Baño</a>
    <a href="#trabajos">Trabajos</a>
-   <a href="#por-que">Por qué nosotros</a>
    <a href="#preguntas">Preguntas</a>
-   <a class="btn" href="#a-medida">Pedí presupuesto</a>
+   <a class="btn" href="#cotizar" data-cotizar>Cotizá online</a>
   </nav>
  </div>
 </header>
@@ -203,10 +292,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
   <div>
    <span class="eyebrow">Carpintería a medida en Bella Vista</span>
    <h1>Muebles a medida, justo para tu espacio.</h1>
-   <p class="lead">Cocinas, placares, lavaderos y todo lo que tu casa necesite, cortados, enchapados y armados en nuestro taller. Nos pasás medidas y una idea, y con la seña lo tenés en menos de dos semanas.</p>
+   <p class="lead">Cocinas, placares, racks de TV, escritorios y todo lo que tu casa necesite, cortados, enchapados y armados en nuestro taller. Nos pasás medidas y una idea, y con la seña lo tenés en menos de dos semanas.</p>
    <div class="cta">
-    <a class="btn" href="#a-medida">Pedí tu presupuesto</a>
-    <a class="btn alt" href="#como">Cómo trabajamos</a>
+    <a class="btn" href="#cotizar" data-cotizar>Cotizá online en 1 minuto</a>
+    <a class="btn alt" href="#a-medida">Pedí tu presupuesto</a>
    </div>
    <div class="badges">
     <span><i></i>Hecho en Bella Vista</span>
@@ -215,6 +304,29 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
    </div>
   </div>
   <div class="art"><img src="/fotos/medida-cocina.jpg" alt="Cocina a medida en L, roble claro y blanco, hecha por Rummstack" width="1225" height="919" fetchpriority="high"></div>
+ </div>
+</section>
+
+<section class="cotiza" id="cotizar">
+ <div class="wrap">
+  <div class="cot-band">
+   <div>
+    <span class="eyebrow">Cotizador online</span>
+    <h2>¿Cuánto sale tu mueble? Sabelo en un minuto.</h2>
+    <p>Respondé unas preguntas cortas, sin medidas exactas, y te mostramos un precio aproximado al toque.</p>
+    <ol>
+     <li><b>1</b>Elegís qué querés: cocina, placard, lavadero, biblioteca o baño.</li>
+     <li><b>2</b>Tocás la opción que más se parece a lo tuyo.</li>
+     <li><b>3</b>Ves el precio aproximado y, si te gusta, nos lo mandás.</li>
+    </ol>
+    <button class="btn" type="button" data-cotizar>Empezar a cotizar</button>
+   </div>
+   <div class="cot-mock" aria-hidden="true">
+    <small>PASO 2 DE 6</small><div class="bar" style="border:0;padding:0;margin:8px 0 14px"><i></i></div>
+    <h3>¿Qué forma tiene tu cocina?</h3>
+    <div>Recta, sobre una pared</div><div class="on">En L, en dos paredes</div><div>En U, en tres paredes</div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -230,8 +342,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
   </div>
   <div>
    <span class="eyebrow">Muebles a medida</span>
-   <h2>Tu cocina, tu placard, tu lavadero: a la medida.</h2>
-   <p class="lead">Muebles de cocina, placares, muebles de lavadero y bibliotecas. Nos pasás medidas y una idea, te mandamos el presupuesto y, con la seña, lo tenés en menos de dos semanas. Arrancamos en febrero: ya podés pedir tu presupuesto. Las fotos son ilustrativas.</p>
+   <h2>Tu cocina, tu placard, tu rack: a la medida.</h2>
+   <p class="lead">Muebles de cocina, placares, lavaderos, racks de TV grandes, escritorios y bibliotecas: lo que necesites, a la medida de tu espacio. Nos pasás medidas y una idea, te mandamos el presupuesto y, con la seña, lo tenés en menos de dos semanas. Arrancamos en febrero: ya podés pedir tu presupuesto. Las fotos son ilustrativas.</p>
    <ol class="steps" id="como">
     <li><b>1</b><div><strong>Contanos qué necesitás</strong><p>Medidas aproximadas, color y una foto del lugar si tenés.</p></div></li>
     <li><b>2</b><div><strong>Te pasamos presupuesto y plazo</strong><p>Con un dibujo del mueble para que veas cómo queda.</p></div></li>
@@ -241,9 +353,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
   </div>
   <form id="f" novalidate>
    <h3 style="margin:0">Pedí tu presupuesto</h3>
+   <p style="margin:-6px 0 0;font-size:15px;color:var(--ink2)">¿Querés un precio ya? <a href="#cotizar" data-cotizar>Usá el cotizador online</a>.</p>
    <label>¿Qué mueble querés?
     <select id="f-tipo">
-     <option>Mueble de cocina</option><option>Placard</option><option>Mueble de lavadero</option><option>Biblioteca o estantería</option><option>Otro</option>
+     <option>Mueble de cocina</option><option>Placard</option><option>Mueble de lavadero</option><option>Rack de TV o mueble de living</option><option>Escritorio</option><option>Biblioteca o estantería</option><option>Mueble de baño (Campi)</option><option>Otro</option>
     </select>
    </label>
    <div class="row">
@@ -267,8 +380,22 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
  </div>
 </section>
 
-
-
+<section id="banio">
+ <div class="wrap">
+  <span class="eyebrow">Muebles de baño</span>
+  <h2>Vanitorys y espejos de Campi, con colocación</h2>
+  <p class="lead">Vendemos y colocamos los muebles de baño de Amoblamientos Campi, fábrica argentina con más de 40 años. Miralos en 3D: giralos, abrí puertas y cajones, y cambiá el color y la medida.</p>
+  <div class="chips" role="group" aria-label="Filtrar muebles de baño">
+   <button class="chip" type="button" data-g="" aria-pressed="true">Todos</button>
+   <button class="chip" type="button" data-g="pie" aria-pressed="false">De pie</button>
+   <button class="chip" type="button" data-g="aereo" aria-pressed="false">Colgados</button>
+   <button class="chip" type="button" data-g="alto" aria-pressed="false">Muebles altos</button>
+   <button class="chip" type="button" data-g="espejo" aria-pressed="false">Espejos LED</button>
+  </div>
+  <div class="banio-grid" id="banio-grid"></div>
+  <p class="campi-nota">El 3D se abre en la web de Campi. Precios según la lista de Campi: pedilo y te lo pasamos en el día hábil.</p>
+ </div>
+</section>
 
 <section id="trabajos">
  <div class="wrap">
@@ -303,7 +430,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
   <div style="margin-top:22px">
    <details><summary>¿De qué material son los muebles?</summary><p>Melamina de 18 mm con canto de PVC pegado a máquina en todos los bordes a la vista. Herrajes de primera marca: correderas telescópicas y bisagras con cierre suave.</p></details>
    <details><summary>¿En qué zonas trabajan?</summary><p>Medimos, entregamos y colocamos con nuestro equipo en Zona Norte y Oeste del Gran Buenos Aires. Si estás en otra zona, consultanos.</p></details>
-   <details><summary>¿Qué muebles hacen?</summary><p>Muebles de cocina, placares, muebles de lavadero, bibliotecas y otros muebles para tu casa, todos diseñados a la medida de tu espacio.</p></details>
+   <details><summary>¿Qué muebles hacen?</summary><p>Muebles de cocina, placares, muebles de lavadero, racks de TV, escritorios, bibliotecas y otros muebles para tu casa, todos diseñados a la medida de tu espacio.</p></details>
+   <details><summary>¿Cuánto sale un mueble a medida?</summary><p>Depende de las medidas, el color y lo que lleve. Con el cotizador online respondés unas preguntas y ves un precio aproximado en un minuto; el precio final te lo pasamos después de medir.</p></details>
+   <details><summary>¿Venden muebles de baño?</summary><p>Sí. Vendemos y colocamos los vanitorys, muebles aéreos y espejos LED de Amoblamientos Campi, fábrica argentina de muebles de baño. Podés verlos en 3D en la web de Campi.</p></details>
    <details><summary>¿Cuánto tarda un mueble a medida?</summary><p>Te pasamos el presupuesto en el día hábil. Con la seña, lo fabricamos y entregamos en menos de dos semanas.</p></details>
    <details><summary>¿Cómo puedo pagar?</summary><p>Con Mercado Pago (también en cuotas) o por transferencia. Se deja una seña para empezar y el saldo se paga antes de la entrega.</p></details>
    <details><summary>¿Tienen garantía?</summary><p>Sí. Todos los muebles tienen garantía por fallas de fabricación y de colocación.</p></details>
@@ -319,7 +448,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
    <p style="margin-top:14px">Carpintería y muebles a medida. Taller en Bella Vista, Buenos Aires, Argentina.</p>
   </div>
   <div><b>Contacto</b><br><a href="mailto:info@rummstack.com">info@rummstack.com</a><br>Lunes a viernes de 9 a 18 h</div>
-  <div><b>Muebles a medida</b><br><a href="#a-medida">Pedí presupuesto</a><br><a href="#como">Cómo trabajamos</a><br><a href="#preguntas">Preguntas</a></div>
+  <div><b>Muebles a medida</b><br><a href="#cotizar" data-cotizar>Cotizá online</a><br><a href="#a-medida">Pedí presupuesto</a><br><a href="#banio">Muebles de baño</a><br><a href="#como">Cómo trabajamos</a><br><a href="#preguntas">Preguntas</a></div>
   <div class="legal">
    <span>© 2026 Rummstack · <a href="/privacy/">Privacidad</a> · <a href="/terms/">Términos y condiciones</a> · <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" target="_blank" rel="noopener">Defensa del Consumidor</a></span>
    <a class="arrep" href="/terms/#arrepentimiento">Botón de arrepentimiento</a>
@@ -327,10 +456,19 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
  </div>
 </footer>
 
+<div id="cot" role="dialog" aria-modal="true" aria-label="Cotizador online de Rummstack" hidden>
+ <svg class="trazo" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="guia" d="M-20 520 C 160 470 220 260 380 300 S 640 520 760 330 S 930 90 1030 70"/><path id="cot-trazo" d="M-20 520 C 160 470 220 260 380 300 S 640 520 760 330 S 930 90 1030 70" pathLength="1000"/></svg>
+ <div class="top">
+  <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="1.5" fill="#c46a46"/><rect x="17" y="2" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="2" y="17" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="18.25" y="18.25" width="10.5" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Rummstack</span>
+  <button class="salir" type="button" id="cot-salir">Salir ✕</button>
+ </div>
+ <div class="escena"><div class="cot-card" id="cot-card" aria-live="polite"></div></div>
+</div>
+
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const WA='';/* WhatsApp del negocio: sólo números con 549, ej. 5491123456789. Si está, el pedido va por WhatsApp en vez de mail. */
+const WA=(window.WA_NEGOCIO='');/* WhatsApp del negocio: sólo números con 549, ej. 5491123456789. Si está, el pedido va por WhatsApp en vez de mail. */
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)try{gtag('event','cta_click',{line:'muebles',label:a.textContent.trim().slice(0,60),target:a.getAttribute('href')})}catch(x){}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim();
@@ -340,6 +478,253 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  const a=document.createElement('a');a.href=WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(txt):'mailto:info@rummstack.com?subject='+encodeURIComponent('Presupuesto: '+v('f-tipo')+' – '+v('f-name'))+'&body='+encodeURIComponent(txt);if(WA){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
  try{gtag('event','generate_lead',{line:'muebles',item:v('f-tipo')})}catch(e){}
  $('#ok').style.display='block'});
+}
+</script>
+<script>
+/* ===== Muebles de baño Campi + cotizador online ===== */
+{
+const $=s=>document.querySelector(s);
+const WA_COT=window.WA_NEGOCIO||'';
+const CAMPI='https://amoblamientoscampi.com.ar';
+const IMG=f=>CAMPI+'/wp-content/uploads/'+f;
+/* Modelos de Campi (dic 2026). g: pie | aereo | alto | espejo. d3: línea del visor 3D de Campi (vacío = sin 3D, va a la ficha). */
+const CAMPI_MODELOS=[
+ {id:'deck',n:'Vanitory Deck',g:'pie',m:['60','80','100'],img:'Deck-100-gris-portada.webp',d3:'deck'},
+ {id:'curve',n:'Vanitory Curve',g:'pie',m:['60','80','100'],img:'curve-blanco-portada.webp',d3:'curve'},
+ {id:'iron',n:'Vanitory Iron',g:'pie',m:['50','60','80','100'],img:'banner-iron.webp',d3:'iron'},
+ {id:'oak',n:'Vanitory Oak',g:'pie',m:['60','80'],img:'oak-portada.webp',d3:'oak'},
+ {id:'folk',n:'Vanitory Folk',g:'pie',m:['60','90'],img:'folk-90-portada.webp',d3:'folk'},
+ {id:'zamba-alto',n:'Vanitory Zamba Alto',g:'pie',m:['60','80'],img:'banner-zamba-alto.webp',d3:'zamba-alto'},
+ {id:'tango_alto',n:'Vanitory Tango Alto',g:'pie',m:['50','60'],img:'tango-alto-portada-1.webp',d3:'tango-alto'},
+ {id:'jazz',n:'Vanitory Jazz',g:'pie',m:['70','90'],img:'JAZZ-GRIS-RENDER-portada.webp',d3:''},
+ {id:'circle',n:'Vanitory Circle',g:'aereo',m:['60','80'],img:'circle-portADO.webp',d3:'circle'},
+ {id:'zamba-aereo',n:'Vanitory Zamba Aéreo',g:'aereo',m:['60','80'],img:'ZAMBA-60-PORTADA.webp',d3:'zamba-aereo'},
+ {id:'tango-aereo',n:'Vanitory Tango Aéreo',g:'aereo',m:['50','60'],img:'TANGO-AEREO-PORTADA.webp',d3:'tango-aereo'},
+ {id:'bossa',n:'Vanitory Bossa',g:'aereo',m:['60','80'],img:'BOSSA-80-PORTADDA.webp',d3:'bossa'},
+ {id:'shape',n:'Mueble aéreo Shape',g:'alto',m:['45'],img:'SHAPE-45-PORTADA.webp',d3:'shape'},
+ {id:'house',n:'Mueble aéreo House',g:'alto',m:['50'],img:'house-render-banner.webp',d3:'house'},
+ {id:'espejo-led-circular',n:'Espejo LED circular',g:'espejo',m:['Ø 60','Ø 80'],img:'espejo-led-circular.webp',d3:''},
+ {id:'espejo-led-punta-redondeada',n:'Espejo LED punta redondeada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],img:'espejo-led-punta-redondeada-1.webp',d3:''},
+ {id:'espejo-led-punta-cuadrada',n:'Espejo LED punta cuadrada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],img:'banner-espejo-punta-cuadrada.webp',d3:''},
+ {id:'espejo-led-ovalado',n:'Espejo LED ovalado',g:'espejo',m:['50 × 80'],img:'espejo-ovalado-led.webp',d3:''}
+];
+const GRUPO={pie:'De pie',aereo:'Colgado',alto:'Mueble alto',espejo:'Espejo LED'};
+const link3d=x=>x.d3?CAMPI+'/3d/?linea='+x.d3:CAMPI+'/'+x.id+'/';
+const medTxt=x=>x.g==='espejo'?x.m.join(', ')+' cm':x.m.join(', ')+' cm de frente';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- Grilla de baño en la página ---- */
+const grid=$('#banio-grid');
+function pintarBanio(g){
+ grid.innerHTML=CAMPI_MODELOS.filter(x=>!g||x.g===g).map(x=>'<article class="bm"><img src="'+IMG(x.img)+'" alt="'+esc(x.n)+' de Campi" loading="lazy" width="400" height="400"><div class="in"><h3>'+esc(x.n.replace(/^(Vanitory|Mueble aéreo) /,''))+'</h3><p>'+GRUPO[x.g]+' · '+esc(medTxt(x))+'</p><div class="acc"><a class="btn alt" href="'+link3d(x)+'" target="_blank" rel="noopener">'+(x.d3?'Ver en 3D':'Ver modelo')+'</a><button class="btn" type="button" data-banio="'+x.id+'">Pedir precio</button></div></div></article>').join('');
+}
+if(grid){pintarBanio('');
+ document.querySelectorAll('#banio .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#banio .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));pintarBanio(b.dataset.g)}));
+}
+
+/* ---- Precios de referencia (pesos, dic 2026, con materiales, armado y colocación). Cambiar acá. ---- */
+const P={rack:320000,escritorio:280000,bajo:420000,alacena:300000,torre:550000,placard:260000,interior:190000,lavadero:380000,flete:80000,fleteLejos:120000};
+const COLOR={blanco:['Blanco',1],madera:['Madera (nogal o roble)',1.12],liso:['Gris grafito o negro',1.08],nose:['Que me asesoren',1.06]};
+const ALTO_PLACARD=2.5;
+
+/* Íconos simples (planta vista desde arriba / frente) */
+const ico={
+ cocina:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="22" width="36" height="18" rx="2"/><path d="M6 30h36M18 22v18M30 22v18M10 8h28v8H10z"/></svg>',
+ placard:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="5" width="32" height="38" rx="2"/><path d="M24 5v38M20 22v5M28 22v5"/></svg>',
+ lavadero:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="20" width="38" height="22" rx="2"/><path d="M24 20v22"/><circle cx="14.5" cy="31" r="6"/><path d="M8 6h32v8H8z"/></svg>',
+ biblio:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="7" y="5" width="34" height="38" rx="2"/><path d="M7 17h34M7 30h34M14 9v8M18 10v7M30 21v9M34 22v8"/></svg>',
+ rack:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="32" width="40" height="10" rx="2"/><path d="M17 32v10M31 32v10"/><rect x="13" y="10" width="22" height="15" rx="1.5"/><path d="M24 25v7"/></svg>',
+ escritorio:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 22h40M8 22v20M30 22v20h12V22"/><path d="M30 30h12M30 36h12"/><rect x="12" y="8" width="14" height="10" rx="1.5"/></svg>',
+ banio:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="24" width="32" height="16" rx="2"/><path d="M6 24h36M24 24v16M24 12v6M20 12h8"/><ellipse cx="24" cy="21" rx="9" ry="2"/></svg>',
+ recta:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="5" width="38" height="38" rx="3" stroke-dasharray="3 4" opacity=".5"/><path d="M8 9h32v8H8z" fill="currentColor" fill-opacity=".25"/></svg>',
+ L:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="5" width="38" height="38" rx="3" stroke-dasharray="3 4" opacity=".5"/><path d="M8 9h32v8H16v22H8z" fill="currentColor" fill-opacity=".25"/></svg>',
+ U:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="5" width="38" height="38" rx="3" stroke-dasharray="3 4" opacity=".5"/><path d="M8 9h32v30h-8V17H16v22H8z" fill="currentColor" fill-opacity=".25"/></svg>',
+ isla:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="5" width="38" height="38" rx="3" stroke-dasharray="3 4" opacity=".5"/><path d="M8 9h32v8H8zM15 27h18v8H15z" fill="currentColor" fill-opacity=".25"/></svg>'
+};
+const m=n=>String(n).replace('.',',')+' m';
+
+/* ---- Preguntas ---- */
+const Q={
+ tipo:{q:'¿Qué mueble querés?',sub:'Elegí uno. Después vas a poder cotizar otro.',dos:1,ops:[
+  {v:'cocina',t:'Cocina',s:'Bajo mesada, alacenas y torres',i:'cocina'},
+  {v:'placard',t:'Placard o vestidor',s:'Con puertas o abierto',i:'placard'},
+  {v:'lavadero',t:'Lavadero',s:'Con lugar para el lavarropas',i:'lavadero'},
+  {v:'rack',t:'Rack de TV o mueble de living',s:'De pared a pared, el tamaño que quieras',i:'rack'},
+  {v:'escritorio',t:'Escritorio',s:'Para la casa o la oficina',i:'escritorio'},
+  {v:'biblio',t:'Biblioteca u otro mueble',s:'Estanterías, aparadores, lo que necesites',i:'biblio'},
+  {v:'banio',t:'Mueble de baño',s:'Vanitorys y espejos de Campi',i:'banio'}]},
+ forma:{q:'¿Qué forma tiene tu cocina?',sub:'Vista desde arriba.',dos:1,ops:[
+  {v:'recta',t:'Recta',s:'En una pared',i:'recta'},{v:'L',t:'En L',s:'En dos paredes',i:'L'},
+  {v:'U',t:'En U',s:'En tres paredes',i:'U'},{v:'isla',t:'Con isla',s:'Una pared y una isla',i:'isla'}]},
+ pared:{q:'¿Cuánto mide la pared más larga?',sub:'A ojo está bien: después medimos nosotros.',med:1,ops:[2,2.5,3,3.5,4,5].map(x=>({v:x,t:x===5?'5 m o más':m(x)}))},
+ alacena:{q:'¿Lleva alacenas arriba?',ops:[{v:'toda',t:'Sí, a lo largo de la cocina'},{v:'parte',t:'Sólo en una parte'},{v:'no',t:'No, sin alacenas'}]},
+ torre:{q:'¿Querés una torre para horno o heladera?',sub:'Es la columna alta de piso a techo.',ops:[{v:0,t:'No'},{v:1,t:'Una torre'},{v:2,t:'Dos torres'}]},
+ pancho:{q:'¿Qué ancho tiene el placard?',sub:'De pared a pared, a ojo.',med:1,ops:[1,1.5,2,2.5,3,3.5].map(x=>({v:x,t:x===3.5?'3,5 m o más':m(x)}))},
+ puertas:{q:'¿Qué puertas te gustan?',ops:[{v:'corredizas',t:'Corredizas',s:'No ocupan lugar al abrir'},{v:'batientes',t:'De abrir',s:'Las clásicas con bisagra'},{v:'sin',t:'Sin puertas (vestidor)',s:'Sólo el interior'}]},
+ interior:{q:'¿Cómo lo querés por dentro?',ops:[{v:'basico',t:'Simple',s:'Estantes y barral para colgar'},{v:'completo',t:'Completo',s:'Con cajones, zapatero y maletero'}]},
+ lmetros:{q:'¿Cuánto mide el lavadero?',sub:'El largo del mueble, contando el lavarropas.',med:1,ops:[1,1.5,2,2.5,3,3.5].map(x=>({v:x,t:x===3.5?'3,5 m o más':m(x)}))},
+ lalacena:{q:'¿Le sumamos alacena arriba?',ops:[{v:'si',t:'Sí, con alacena'},{v:'no',t:'No, sólo el mueble bajo'}]},
+ rancho:{q:'¿Qué ancho querés el rack?',sub:'A ojo: después medimos nosotros.',med:1,ops:[1.5,1.8,2,2.5,3,3.5].map(x=>({v:x,t:x===3.5?'3,5 m o más':m(x)}))},
+ rarriba:{q:'¿Qué lleva arriba de la tele?',ops:[{v:'nada',t:'Nada, sólo el rack bajo',s:'Mueble con puertas o cajones'},{v:'estantes',t:'Estantes o alacenas',s:'A los costados o arriba de la tele'},{v:'panel',t:'Panel de pared completo',s:'Hasta el techo, con lugar para la tele'}]},
+ eancho:{q:'¿Qué largo tiene el escritorio?',med:1,ops:[1,1.2,1.5,1.8,2,2.5].map(x=>({v:x,t:x===2.5?'2,5 m o más':m(x)}))},
+ etipo:{q:'¿Cómo lo imaginás?',ops:[{v:'simple',t:'Simple con cajonera',s:'Tapa y cajones al costado'},{v:'biblio',t:'Con biblioteca arriba',s:'Estantes en la pared'},{v:'L',t:'En L',s:'Para aprovechar una esquina'}]},
+ bancho:{q:'¿Qué ancho tiene?',med:1,ops:[1,1.5,2,2.5,3,4].map(x=>({v:x,t:x===4?'4 m o más':m(x)}))},
+ balto:{q:'¿Qué alto?',ops:[{v:1,t:'Bajo',s:'Hasta 1 m, tipo rack o aparador'},{v:1.8,t:'Mediano',s:'Hasta 1,80 m'},{v:2.5,t:'De piso a techo',s:'Unos 2,50 m'}]},
+ bpuertas:{q:'¿Con puertas o abierto?',ops:[{v:'abierta',t:'Abierto',s:'Sólo estantes'},{v:'abajo',t:'Puertas abajo',s:'Estantes arriba y guardado abajo'},{v:'todas',t:'Todo con puertas'}]},
+ color:{q:'¿De qué color?',dos:1,ops:[{v:'blanco',t:'Blanco'},{v:'madera',t:'Madera',s:'Nogal o roble'},{v:'liso',t:'Gris o negro'},{v:'nose',t:'No sé',s:'Que me asesoren'}]},
+ zona:{q:'¿Dónde es?',sub:'Para calcular el flete y la colocación.',ops:[{v:'cerca',t:'Zona norte u oeste',s:'San Miguel, Pilar, Moreno, Tigre, San Isidro…'},{v:'lejos',t:'CABA o resto del GBA'},{v:'otra',t:'Otra zona',s:'Te decimos si llegamos'}]},
+ btipo:{q:'¿Qué buscás para el baño?',ops:[{v:'pie',t:'Vanitory de pie',s:'Apoyado en el piso'},{v:'aereo',t:'Vanitory colgado',s:'Flotante, amurado a la pared'},{v:'alto',t:'Mueble alto',s:'Para arriba del inodoro o al costado'},{v:'espejo',t:'Espejo con luz LED'}]},
+ modelo:{q:'¿Cuál te gusta más?',sub:'Tocá «Ver en 3D» para girarlo y cambiarle el color.',dos:1,fotos:1},
+ medida:{q:'¿Qué medida?',med:1}
+};
+const FLUJO={cocina:['tipo','forma','pared','alacena','torre','color','zona'],placard:['tipo','pancho','puertas','interior','color','zona'],lavadero:['tipo','lmetros','lalacena','color','zona'],rack:['tipo','rancho','rarriba','color','zona'],escritorio:['tipo','eancho','etipo','color','zona'],biblio:['tipo','bancho','balto','bpuertas','color','zona'],banio:['tipo','btipo','modelo','medida','zona']};
+
+let R={},paso=0,abierto=false;
+const flujo=()=>FLUJO[R.tipo]||['tipo','x','x','x','x','x'];
+const card=$('#cot-card'),cot=$('#cot'),trazo=$('#cot-trazo');
+const $$p=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const r10=n=>Math.round(n/10000)*10000;
+function modeloSel(){return CAMPI_MODELOS.find(x=>x.id===R.modelo)}
+
+function opciones(k){
+ if(k==='modelo')return CAMPI_MODELOS.filter(x=>x.g===R.btipo).map(x=>({v:x.id,t:x.n.replace(/^(Vanitory|Mueble aéreo|Espejo LED) /,''),img:IMG(x.img),d3:x}));
+ if(k==='medida'){const x=modeloSel();return x?x.m.map(v=>({v,t:v,s:x.g==='espejo'?'cm':'cm de frente'})):[]}
+ return Q[k].ops;
+}
+
+function calcular(){
+ const L=[];let t=0;const c=COLOR[R.color]||COLOR.blanco;
+ const add=(txt,val)=>{val=Math.round(val/1000)*1000;L.push([txt,$$p(val)]);t+=val};
+ if(R.tipo==='cocina'){
+  const f={recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1;let bajo=+(R.pared*f).toFixed(1);
+  add('Bajo mesada '+m(bajo),bajo*P.bajo*c[1]);
+  if(R.forma==='isla')add('Isla '+m(1.5),1.5*P.bajo*c[1]);
+  const al=+(bajo*{toda:.8,parte:.45,no:0}[R.alacena]).toFixed(1);if(al)add('Alacenas '+m(al),al*P.alacena*c[1]);
+  if(+R.torre)add((+R.torre===1?'Una torre':'Dos torres')+' de horno o heladera',R.torre*P.torre*c[1]);
+ }else if(R.tipo==='placard'){
+  const fr=R.pancho*ALTO_PLACARD;const base=R.puertas==='sin'?P.interior:P.placard;
+  add((R.puertas==='sin'?'Vestidor':'Placard')+' de '+m(R.pancho)+' × '+m(ALTO_PLACARD),fr*base*c[1]);
+  if(R.puertas==='corredizas')add('Puertas corredizas',fr*base*.10*c[1]);
+  if(R.interior==='completo')add('Interior completo (cajones, zapatero)',fr*base*.18*c[1]);
+ }else if(R.tipo==='lavadero'){
+  add('Mueble bajo '+m(R.lmetros),R.lmetros*P.lavadero*c[1]);
+  if(R.lalacena==='si')add('Alacena '+m(R.lmetros),R.lmetros*P.alacena*c[1]);
+ }else if(R.tipo==='rack'){
+  add('Rack de '+m(R.rancho),R.rancho*P.rack*c[1]);
+  if(R.rarriba==='estantes')add('Estantes o alacenas arriba',R.rancho*.6*P.alacena*c[1]);
+  if(R.rarriba==='panel')add('Panel de pared hasta el techo',R.rancho*1.8*P.interior*.8*c[1]);
+ }else if(R.tipo==='escritorio'){
+  const f=R.etipo==='L'?1.6:1;
+  add('Escritorio de '+m(R.eancho)+(R.etipo==='L'?' en L':''),R.eancho*f*P.escritorio*c[1]);
+  if(R.etipo==='biblio')add('Biblioteca arriba',R.eancho*1.2*P.interior*c[1]);
+ }else if(R.tipo==='biblio'){
+  const fr=R.bancho*R.balto;const k={abierta:1,abajo:1.15,todas:1.3}[R.bpuertas]||1;
+  add('Mueble de '+m(R.bancho)+' × '+m(R.balto),fr*P.interior*k*c[1]);
+ }
+ if(R.zona==='cerca')add('Flete y colocación',P.flete);else if(R.zona==='lejos')add('Flete y colocación',P.fleteLejos);else L.push(['Flete y colocación','a consultar']);
+ return {L,lo:r10(t*.9),hi:r10(t*1.15)};
+}
+
+function resumen(){
+ const tq=Q.tipo.ops.find(o=>o.v===R.tipo);const out=['Mueble: '+(tq?tq.t:'')];
+ flujo().slice(1).forEach(k=>{if(k==='modelo'){const x=modeloSel();if(x)out.push('Modelo: '+x.n+' (Campi)');return}
+  const o=opciones(k).find(o=>String(o.v)===String(R[k]));if(o)out.push(Q[k].q.replace(/[¿?]/g,'')+': '+o.t+(k==='medida'&&o.s?' '+o.s:''))});
+ return out;
+}
+
+function trazar(){const f=flujo();const p=abierto?Math.min(1,(paso+(paso>=f.length?0:.35))/f.length):0;trazo.style.strokeDashoffset=String(1000*(1-p))}
+
+function pintar(dir){
+ const f=flujo();trazar();
+ const fin=paso>=f.length;
+ let h='';
+ if(fin){
+  const x=R.tipo==='banio'?modeloSel():null;
+  h+='<div class="cot-paso"><span>Listo</span><span class="bar"><i style="width:100%"></i></span></div>';
+  if(R.tipo==='banio'){
+   h+='<h2>¡Buena elección!</h2><p class="sub">Te pasamos el precio de lista de Campi y el de la colocación en el día hábil.</p>';
+   if(x)h+='<div class="precio"><small>Elegiste</small><strong>'+esc(x.n)+'</strong><small>'+esc(R.medida)+' '+(x.g==='espejo'?'cm':'cm de frente')+' · <a href="'+link3d(x)+'" target="_blank" rel="noopener" style="color:#f3d3ae">'+(x.d3?'verlo en 3D':'ver el modelo')+'</a></small></div>';
+  }else{
+   const r=calcular();
+   h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>con materiales, armado y colocación</small></div>';
+   h+='<ul class="detalle">'+r.L.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></li>').join('')+'<li><span>Color</span><span>'+esc((COLOR[R.color]||COLOR.blanco)[0])+'</span></li></ul>';
+   h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm. El precio final te lo pasamos después de medir.</p>';
+  }
+  h+='<form class="cot-form" id="cot-form" novalidate><b>¿Querés el presupuesto exacto? Mandánoslo:</b><div class="row2"><label>Tu nombre<input id="cot-name" autocomplete="name" required></label><label>Tu celular<input id="cot-tel" type="tel" autocomplete="tel" placeholder="11 2345 6789"></label></div><button class="btn" type="submit">'+(WA_COT?'Mandar por WhatsApp':'Pedir presupuesto exacto')+'</button><p class="cot-ok" id="cot-ok">¡Listo! Se abrió '+(WA_COT?'WhatsApp':'tu correo')+' con todo armado: enviálo y te respondemos en el día hábil.</p></form>';
+  h+='<div class="cot-pie"><button type="button" data-atras>‹ Volver</button><button type="button" class="nose" data-reiniciar>Cotizar otro mueble</button></div>';
+ }else{
+  const k=f[paso],q=Q[k],ops=opciones(k);
+  const total=R.tipo?f.length:'…';
+  h+='<div class="cot-paso"><span>Paso '+(paso+1)+' de '+total+'</span><span class="bar"><i style="width:'+Math.round(paso/f.length*100)+'%"></i></span></div>';
+  h+='<h2 id="cot-q">'+esc(q.q)+'</h2>'+(q.sub?'<p class="sub">'+esc(q.sub)+'</p>':'');
+  const cls=q.fotos?'ops dos':q.med?'ops medidas':q.dos?'ops dos':'ops';
+  h+='<div class="'+cls+'" role="group" aria-labelledby="cot-q">'+ops.map((o,n)=>{
+   const sel=String(R[k])===String(o.v)?' elegida':'';
+   if(q.fotos)return '<div class="op foto'+sel+'" role="button" tabindex="0" data-k="'+k+'" data-v="'+esc(o.v)+'"><img src="'+o.img+'" alt="" loading="lazy"><span><b>'+esc(o.t)+'</b><small>'+esc(medTxt(o.d3))+'</small></span><a href="'+link3d(o.d3)+'" target="_blank" rel="noopener" data-no>'+(o.d3.d3?'Ver en 3D ↗':'Ver modelo ↗')+'</a></div>';
+   return '<button type="button" class="op'+sel+'" data-k="'+k+'" data-v="'+esc(o.v)+'">'+(o.i?ico[o.i]:(q.med?'':'<span class="l">'+'ABCDEF'[n]+'</span>'))+'<span><b>'+esc(o.t)+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</span></button>';
+  }).join('')+'</div>';
+  h+='<div class="cot-pie">'+(paso>0?'<button type="button" data-atras>‹ Volver</button>':'<span></span>')+(k==='color'||k==='zona'?'':'<span></span>')+'</div>';
+ }
+ h+='<p class="cot-legal">Precio orientativo: no es un presupuesto final.</p>';
+ const poner=()=>{card.innerHTML=h;const f2=$('#cot-form');if(f2)f2.addEventListener('submit',enviar);
+  if(dir){card.classList.remove('sale','atras');card.classList.add(dir>0?'entra':'vuelve');void card.offsetWidth;card.classList.remove('entra','vuelve')}
+  const foco=card.querySelector('.op.elegida,.op,#cot-name');if(foco&&matchMedia('(hover:hover)').matches)foco.focus({preventScroll:true});
+  cot.scrollTop=0};
+ if(dir&&card.innerHTML){card.classList.add(dir>0?'sale':'atras');setTimeout(poner,280)}else poner();
+}
+
+function elegir(k,v){
+ const o=opciones(k).find(o=>String(o.v)===String(v));if(!o)return;
+ const prev=R[k];R[k]=o.v;
+ if(k==='tipo'&&prev!==o.v){R={tipo:o.v}}
+ if(k==='btipo'&&prev!==o.v){delete R.modelo;delete R.medida}
+ if(k==='modelo'&&prev!==o.v){delete R.medida;const x=modeloSel();if(x&&x.m.length===1)R.medida=x.m[0]}
+ card.querySelectorAll('.op').forEach(b=>b.classList.toggle('elegida',b.dataset.v===String(v)));
+ try{gtag('event','cotizador_paso',{paso:k,valor:String(o.v)})}catch(e){}
+ paso++;
+ if(flujo()[paso]==='medida'&&R.medida&&modeloSel().m.length===1)paso++;
+ setTimeout(()=>pintar(1),200);
+ if(paso>=flujo().length)try{gtag('event','cotizador_fin',{tipo:R.tipo})}catch(e){}
+}
+
+function enviar(e){
+ e.preventDefault();const n=$('#cot-name').value.trim(),tel=$('#cot-tel').value.trim();
+ if(!n){$('#cot-name').focus();return}
+ const L=['Hola Rummstack, hice el cotizador de la web y quiero el presupuesto exacto.'].concat(resumen());
+ if(R.tipo!=='banio'){const r=calcular();L.push('Precio aproximado: entre '+$$p(r.lo)+' y '+$$p(r.hi))}
+ L.push('Nombre: '+n);if(tel)L.push('Celular: '+tel);
+ const txt=L.join('\n');
+ const a=document.createElement('a');a.href=WA_COT?'https://wa.me/'+WA_COT+'?text='+encodeURIComponent(txt):'mailto:info@rummstack.com?subject='+encodeURIComponent('Cotizador web: '+(Q.tipo.ops.find(o=>o.v===R.tipo)||{t:''}).t+' – '+n)+'&body='+encodeURIComponent(txt);
+ if(WA_COT){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
+ try{gtag('event','generate_lead',{line:'cotizador',item:R.tipo})}catch(x){}
+ $('#cot-ok').style.display='block';
+}
+
+function abrir(pre,ir){
+ R=pre||{};paso=ir||0;abierto=true;cot.hidden=false;cot.classList.add('on');document.body.classList.add('cot-abierto');
+ card.innerHTML='';pintar(0);
+ if(location.hash!=='#cotizar')history.pushState({cot:1},'','#cotizar');
+ try{gtag('event','cotizador_abrir',{desde:pre&&pre.tipo||'web'})}catch(e){}
+}
+function cerrar(){abierto=false;cot.classList.remove('on');cot.hidden=true;document.body.classList.remove('cot-abierto');trazo.style.strokeDashoffset='1000'}
+function salir(){if(history.state&&history.state.cot)history.back();else{cerrar();history.replaceState(null,'',location.pathname)}}
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-cotizar]');if(c){e.preventDefault();abrir();return}
+ const b=e.target.closest('[data-banio]');if(b){const x=CAMPI_MODELOS.find(y=>y.id===b.dataset.banio);if(x){const pre={tipo:'banio',btipo:x.g,modelo:x.id};if(x.m.length===1)pre.medida=x.m[0];abrir(pre,x.m.length===1?4:3)}return}
+});
+card.addEventListener('click',e=>{
+ if(e.target.closest('[data-no]'))return;
+ const o=e.target.closest('.op');if(o){elegir(o.dataset.k,o.dataset.v);return}
+ if(e.target.closest('[data-atras]')){paso=Math.max(0,paso-1);const f=flujo();if(f[paso]==='medida'&&modeloSel()&&modeloSel().m.length===1)paso--;pintar(-1);return}
+ if(e.target.closest('[data-reiniciar]')){R={};paso=0;pintar(-1)}
+});
+card.addEventListener('keydown',e=>{const o=e.target.closest('.op.foto');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();elegir(o.dataset.k,o.dataset.v)}});
+$('#cot-salir').addEventListener('click',salir);
+document.addEventListener('keydown',e=>{if(!abierto)return;if(e.key==='Escape')salir();
+ if(/^[a-f]$/i.test(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const ops=card.querySelectorAll('.op');const b=ops['abcdef'.indexOf(e.key.toLowerCase())];if(b)b.click()}});
+addEventListener('popstate',()=>{if(abierto&&location.hash!=='#cotizar')cerrar();else if(!abierto&&location.hash==='#cotizar')abrir()});
+if(location.hash==='#cotizar'){history.replaceState({cot:1},'','#cotizar');abrir()}
 }
 </script>
 </body>
