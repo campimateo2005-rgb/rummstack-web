@@ -135,12 +135,18 @@ nav .btn{padding:9px 18px;font-size:15px;color:#fff}
 .badges i{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1}}
 /* medida */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.vids figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);aspect-ratio:16/9;background:var(--bg2)}
+.vids video{width:100%;height:100%;object-fit:cover;display:block}
+.vids figcaption{position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.nota-vid{margin-top:10px;font-size:14px;color:var(--ink2)}
+@media(max-width:760px){.vids{grid-template-columns:1fr}}
 .medida{background:var(--sage2)}
 .obras{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .obras figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/3}
 .obras img{width:100%;height:100%;object-fit:cover;display:block}
 .obras figcaption{position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
-@media(max-width:640px){.obras{grid-template-columns:1fr 1fr}.obras figure:first-child{grid-column:span 2}}
+@media(max-width:640px){.obras{grid-template-columns:1fr 1fr}}
 .medida .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px}
 .steps li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start}
@@ -183,6 +189,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
   <a class="logo" href="#top" aria-label="Rummstack, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="1.5" fill="#c46a46"/><rect x="17" y="2" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="2" y="17" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="18.25" y="18.25" width="10.5" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Rummstack</a>
   <nav>
    <a href="#a-medida">A medida</a>
+   <a href="#trabajos">Trabajos</a>
    <a href="#por-que">Por qué nosotros</a>
    <a href="#preguntas">Preguntas</a>
    <a class="btn" href="#a-medida">Pedí presupuesto</a>
@@ -217,6 +224,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
    <figure><img src="/fotos/medida-cocina.jpg" alt="Cocina a medida en L, roble claro y blanco con mesada de granito" width="1225" height="919" loading="lazy"><figcaption>Cocinas</figcaption></figure>
    <figure><img src="/fotos/medida-placard.jpg" alt="Placard a medida de pared a pared con puertas corredizas e interior nogal" width="1225" height="919" loading="lazy"><figcaption>Placares</figcaption></figure>
    <figure><img src="/fotos/medida-lavadero.jpg" alt="Mueble de lavadero a medida con lugar para el lavarropas y alacenas gris grafito" width="1225" height="919" loading="lazy"><figcaption>Lavaderos</figcaption></figure>
+   <figure><img src="/fotos/medida-biblioteca.jpg" alt="Biblioteca a medida de piso a techo alrededor de una puerta, con escritorio integrado en roble claro" width="1225" height="919" loading="lazy"><figcaption>Bibliotecas</figcaption></figure>
+   <figure><img src="/fotos/medida-placard-infantil.jpg" alt="Placard a medida para dormitorio infantil con frentes verde salvia" width="1225" height="919" loading="lazy"><figcaption>Dormitorios</figcaption></figure>
+   <figure><img src="/fotos/medida-cajon.jpg" alt="Cajón de cocina a medida con correderas telescópicas y organizador de cubiertos" width="1225" height="919" loading="lazy"><figcaption>Detalles</figcaption></figure>
   </div>
   <div>
    <span class="eyebrow">Muebles a medida</span>
@@ -259,6 +269,19 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
 
 
 
+
+<section id="trabajos">
+ <div class="wrap">
+  <span class="eyebrow">Así quedan</span>
+  <h2>Muebles pensados para cada espacio</h2>
+  <div class="vids">
+   <figure><video src="/videos/medida-cocina.mp4" poster="/videos/medida-cocina.jpg" muted loop playsinline autoplay preload="none" aria-label="Video de una cocina a medida en roble claro y blanco"></video><figcaption>Cocina en L</figcaption></figure>
+   <figure><video src="/videos/medida-placard.mp4" poster="/videos/medida-placard.jpg" muted loop playsinline autoplay preload="none" aria-label="Video de un placard a medida con interior nogal"></video><figcaption>Placard con interior nogal</figcaption></figure>
+   <figure><video src="/videos/medida-lavadero.mp4" poster="/videos/medida-lavadero.jpg" muted loop playsinline autoplay preload="none" aria-label="Video de un lavadero a medida con lavarropas integrado"></video><figcaption>Lavadero</figcaption></figure>
+  </div>
+  <p class="nota-vid">Videos ilustrativos.</p>
+ </div>
+</section>
 
 <section id="por-que">
  <div class="wrap">
