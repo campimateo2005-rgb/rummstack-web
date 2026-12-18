@@ -1,6 +1,6 @@
 # Rummstack
 
-> Rummstack es una carpintería en Bella Vista (partido de San Miguel, Buenos Aires, Argentina) que fabrica racks de TV, mesitas de luz y muebles a medida en su propio taller. Vende por su tienda online (rummstack.com) y por Mercado Libre, con envíos a todo el país. Atiende en español.
+> Rummstack es una carpintería en Bella Vista (partido de San Miguel, Buenos Aires, Argentina) que fabrica sobre todo muebles a medida (cocinas, placares, lavaderos, bibliotecas) en su propio taller, y además vende racks de TV y mesitas de luz de línea. Vende por su tienda online (rummstack.com) y por Mercado Libre, con envíos a todo el país. Atiende en español.
 
 Datos clave:
 - Rubro: carpintería y fabricación de muebles para el hogar (consumidor final).
@@ -11,7 +11,11 @@ Datos clave:
 - Contacto: info@rummstack.com, lunes a viernes de 9 a 18 h.
 - Precios: en pesos argentinos; se informan por producto o por presupuesto.
 
-## Catálogo (precios en pesos argentinos, diciembre 2026)
+## Muebles a medida
+
+Muebles de cocina, placares, muebles de lavadero, racks y bibliotecas. Con seña, se entregan en menos de dos semanas. El cliente envía medidas, color y la idea desde el formulario de https://rummstack.com/#a-medida y recibe presupuesto con plazo de fabricación en el día hábil.
+
+## Muebles listos (catálogo, precios en pesos argentinos, diciembre 2026)
 
 - Rack de TV 120: 120 × 40 × 55 cm, 1 puerta y espacio para equipos, para TV de hasta 50". Armado $159.900; para armar $143.900.
 - Rack de TV 150: 150 × 40 × 55 cm, 2 puertas y nicho central, para TV de hasta 65". Armado $199.900; para armar $179.900.
@@ -20,10 +24,6 @@ Datos clave:
 - Mesita de luz 2 cajones: 45 × 35 × 60 cm. $89.900 por unidad.
 
 Primeras entregas: febrero de 2027. Pago con Mercado Pago (también en cuotas) o transferencia. Los racks se venden armados o para armar (caja plana con herrajes e instructivo); las mesitas, armadas. Envío con flete propio, Mercado Envíos o retiro por el taller.
-
-## Muebles a medida
-
-Muebles de cocina, placares, muebles de lavadero, racks y bibliotecas. Con seña, se entregan en menos de dos semanas. El cliente envía medidas, color y la idea desde el formulario de https://rummstack.com/#a-medida y recibe presupuesto con plazo de fabricación en el día hábil.
 
 ## Páginas
 

@@ -9,25 +9,25 @@
   gtag('js', new Date());
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rummstack — Muebles para tu casa: racks de TV, mesitas de luz y a medida | Bella Vista</title>
-<meta name="description" content="Carpintería Rummstack en Bella Vista, Buenos Aires. Racks de TV, mesitas de luz y muebles a medida, hechos en nuestro taller. Comprá online o por Mercado Libre. Envíos a todo el país.">
+<title>Rummstack — Muebles a medida en Bella Vista: cocinas, placares y lavaderos</title>
+<meta name="description" content="Carpintería Rummstack en Bella Vista, Buenos Aires. Muebles a medida: cocinas, placares, lavaderos y más, entregados en menos de dos semanas. También racks de TV y mesitas de luz listos.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://rummstack.com/">
 <meta name="theme-color" content="#f6efe4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rummstack">
-<meta property="og:title" content="Rummstack — Muebles hechos en Bella Vista">
-<meta property="og:description" content="Racks de TV, mesitas de luz y muebles a medida, hechos en nuestro taller de Bella Vista. Comprá online o por Mercado Libre.">
+<meta property="og:title" content="Rummstack — Muebles a medida en Bella Vista">
+<meta property="og:description" content="Cocinas, placares, lavaderos y muebles a medida, hechos en nuestro taller de Bella Vista y entregados en menos de dos semanas.">
 <meta property="og:url" content="https://rummstack.com/">
-<meta property="og:image" content="https://rummstack.com/fotos/rack-180-roble.jpg">
-<meta property="og:image:width" content="1048">
-<meta property="og:image:height" content="784">
-<meta property="og:image:alt" content="Rack de TV Rummstack color roble claro">
+<meta property="og:image" content="https://rummstack.com/fotos/medida-cocina.jpg">
+<meta property="og:image:width" content="1225">
+<meta property="og:image:height" content="919">
+<meta property="og:image:alt" content="Cocina a medida Rummstack en roble claro y blanco">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rummstack — Muebles hechos en Bella Vista">
-<meta name="twitter:description" content="Racks de TV, mesitas de luz y muebles a medida, hechos en nuestro taller de Bella Vista.">
-<meta name="twitter:image" content="https://rummstack.com/fotos/rack-180-roble.jpg">
+<meta name="twitter:title" content="Rummstack — Muebles a medida en Bella Vista">
+<meta name="twitter:description" content="Cocinas, placares, lavaderos y muebles a medida, hechos en nuestro taller de Bella Vista.">
+<meta name="twitter:image" content="https://rummstack.com/fotos/medida-cocina.jpg">
 <link rel="icon" href="/logo/rummstack-logo-cuadrado.png">
 <script type="application/ld+json">
 {
@@ -41,7 +41,7 @@
    "logo": "https://rummstack.com/logo/rummstack-logo-cuadrado.png",
    "image": "https://rummstack.com/logo/rummstack-logo-horizontal.png",
    "email": "info@rummstack.com",
-   "description": "Carpintería en Bella Vista, Buenos Aires, que fabrica racks de TV, mesitas de luz y muebles a medida en melamina de 18 mm con canto de PVC. Venta online propia y por Mercado Libre, con envíos a todo el país.",
+   "description": "Carpintería en Bella Vista, Buenos Aires, que fabrica muebles a medida (cocinas, placares, lavaderos), racks de TV y mesitas de luz en melamina de 18 mm con canto de PVC. Venta online propia y por Mercado Libre, con envíos a todo el país.",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bella Vista",
@@ -181,6 +181,11 @@ dialog#v3d::backdrop{background:rgba(47,39,33,.55)}
 .note{margin-top:22px;font-size:14px;color:var(--ink2);background:var(--sage2);border-radius:12px;padding:12px 16px}
 /* medida */
 .medida{background:var(--sage2)}
+.obras{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.obras figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/3}
+.obras img{width:100%;height:100%;object-fit:cover;display:block}
+.obras figcaption{position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+@media(max-width:640px){.obras{grid-template-columns:1fr 1fr}.obras figure:first-child{grid-column:span 2}}
 .medida .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px}
 .steps li{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start}
@@ -226,8 +231,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Rummstack, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="1.5" fill="#c46a46"/><rect x="17" y="2" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="2" y="17" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="18.25" y="18.25" width="10.5" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Rummstack</a>
   <nav>
-   <a href="#catalogo">Catálogo</a>
    <a href="#a-medida">A medida</a>
+   <a href="#catalogo">Muebles listos</a>
    <a href="#mercado-libre">Mercado Libre</a>
    <a href="#preguntas">Preguntas</a>
    <a class="btn" href="#a-medida">Pedí presupuesto</a>
@@ -239,27 +244,73 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
 <section class="hero">
  <div class="wrap">
   <div>
-   <span class="eyebrow">Carpintería en Bella Vista</span>
-   <h1>Muebles lindos, firmes y hechos para tu casa.</h1>
-   <p class="lead">Racks de TV, mesitas de luz y muebles a medida, cortados, enchapados y armados en nuestro taller. Elegís el modelo y el color, o nos contás tu idea y lo hacemos.</p>
+   <span class="eyebrow">Carpintería a medida en Bella Vista</span>
+   <h1>Muebles a medida, justo para tu espacio.</h1>
+   <p class="lead">Cocinas, placares, lavaderos y todo lo que tu casa necesite, cortados, enchapados y armados en nuestro taller. Nos pasás medidas y una idea, y con la seña lo tenés en menos de dos semanas.</p>
    <div class="cta">
-    <a class="btn" href="#catalogo">Ver el catálogo</a>
-    <a class="btn alt" href="#a-medida">Quiero algo a medida</a>
+    <a class="btn" href="#a-medida">Pedí tu presupuesto</a>
+    <a class="btn alt" href="#catalogo">Ver muebles listos</a>
    </div>
    <div class="badges">
     <span><i></i>Hecho en Bella Vista</span>
-    <span><i></i>Envíos a todo el país</span>
+    <span><i></i>Entrega en menos de 2 semanas</span>
     <span><i></i>También en Mercado Libre</span>
    </div>
   </div>
-  <div class="art"><img src="/fotos/rack-180-roble.jpg" alt="Rack de TV de 180 cm color roble claro, hecho por Rummstack" width="1269" height="952" fetchpriority="high"></div>
+  <div class="art"><img src="/fotos/medida-cocina.jpg" alt="Cocina a medida en L, roble claro y blanco, hecha por Rummstack" width="1225" height="919" fetchpriority="high"></div>
+ </div>
+</section>
+
+<section id="a-medida" class="medida">
+ <div class="wrap">
+  <div class="obras">
+   <figure><img src="/fotos/medida-cocina.jpg" alt="Cocina a medida en L, roble claro y blanco con mesada de granito" width="1225" height="919" loading="lazy"><figcaption>Cocinas</figcaption></figure>
+   <figure><img src="/fotos/medida-placard.jpg" alt="Placard a medida de pared a pared con puertas corredizas e interior nogal" width="1225" height="919" loading="lazy"><figcaption>Placares</figcaption></figure>
+   <figure><img src="/fotos/medida-lavadero.jpg" alt="Mueble de lavadero a medida con lugar para el lavarropas y alacenas gris grafito" width="1225" height="919" loading="lazy"><figcaption>Lavaderos</figcaption></figure>
+  </div>
+  <div>
+   <span class="eyebrow">Muebles a medida</span>
+   <h2>Tu cocina, tu placard, tu lavadero: a la medida.</h2>
+   <p class="lead">Muebles de cocina, placares, muebles de lavadero, racks y bibliotecas. Nos pasás medidas y una idea, te mandamos el presupuesto y, con la seña, lo tenés en menos de dos semanas.</p>
+   <ol class="steps">
+    <li><b>1</b><div><strong>Contanos qué necesitás</strong><p>Medidas aproximadas, color y una foto del lugar si tenés.</p></div></li>
+    <li><b>2</b><div><strong>Te pasamos presupuesto y plazo</strong><p>Con un dibujo del mueble para que veas cómo queda.</p></div></li>
+    <li><b>3</b><div><strong>Señás y lo fabricamos</strong><p>En menos de dos semanas: corte a escuadra, canto pegado a máquina y perforaciones precisas.</p></div></li>
+    <li><b>4</b><div><strong>Te lo llevamos</strong><p>Entrega e instalación en nuestra zona, envío al resto del país.</p></div></li>
+   </ol>
+  </div>
+  <form id="f" novalidate>
+   <h3 style="margin:0">Pedí tu presupuesto</h3>
+   <label>¿Qué mueble querés?
+    <select id="f-tipo">
+     <option>Mueble de cocina</option><option>Placard</option><option>Mueble de lavadero</option><option>Rack de TV</option><option>Mesita de luz</option><option>Biblioteca o estantería</option><option>Otro</option>
+    </select>
+   </label>
+   <div class="row">
+    <label>Ancho (cm)<input id="f-an" inputmode="numeric" placeholder="160"></label>
+    <label>Alto (cm)<input id="f-al" inputmode="numeric" placeholder="55"></label>
+    <label>Prof. (cm)<input id="f-pr" inputmode="numeric" placeholder="40"></label>
+   </div>
+   <label>Color
+    <select id="f-color"><option>Blanco</option><option>Nogal</option><option>Roble claro</option><option>Gris grafito</option><option>Negro</option><option>No sé, quiero que me asesoren</option></select>
+   </label>
+   <label>Contanos tu idea<textarea id="f-msg" rows="3" placeholder="Ej: rack para TV de 55&quot; con dos cajones y espacio para la consola"></textarea></label>
+   <div class="row2">
+    <label>Tu nombre<input id="f-name" autocomplete="name" required></label>
+    <label>Tu celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="11 2345 6789"></label>
+   </div>
+   <label>Localidad<input id="f-loc" placeholder="Ej: San Miguel"></label>
+   <button class="btn" type="submit">Enviar pedido</button>
+   <p class="ok" id="ok">¡Listo! Se abrió tu correo con el pedido armado: enviálo y te respondemos en el día hábil.</p>
+   <small style="color:var(--ink2)">Usamos tus datos sólo para responderte. <a href="/privacy/">Privacidad</a>.</small>
+  </form>
  </div>
 </section>
 
 <section id="catalogo">
  <div class="wrap">
-  <span class="eyebrow">Catálogo</span>
-  <h2>Elegí tu mueble</h2>
+  <span class="eyebrow">Muebles listos</span>
+  <h2>¿Buscás algo ya diseñado?</h2>
   <p class="lead">Todos en melamina de 18 mm con canto de PVC en cada borde a la vista. Elegí el color y tocá <b>Ver en 3D</b> para girarlo y abrirle las puertas.</p>
   <div class="tabs" role="group" aria-label="Filtrar el catálogo">
    <button type="button" data-f="todo" aria-pressed="true">Todo</button>
@@ -306,46 +357,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
  </div>
 </section>
 
-<section id="a-medida" class="medida">
- <div class="wrap">
-  <div>
-   <span class="eyebrow">Muebles a medida</span>
-   <h2>¿Tenés un espacio justo? Lo hacemos a la medida.</h2>
-   <p class="lead">Muebles de cocina, placares, muebles de lavadero, racks y bibliotecas. Nos pasás medidas y una idea, te mandamos el presupuesto y, con la seña, lo tenés en menos de dos semanas.</p>
-   <ol class="steps">
-    <li><b>1</b><div><strong>Contanos qué necesitás</strong><p>Medidas aproximadas, color y una foto del lugar si tenés.</p></div></li>
-    <li><b>2</b><div><strong>Te pasamos presupuesto y plazo</strong><p>Con un dibujo del mueble para que veas cómo queda.</p></div></li>
-    <li><b>3</b><div><strong>Señás y lo fabricamos</strong><p>En menos de dos semanas: corte a escuadra, canto pegado a máquina y perforaciones precisas.</p></div></li>
-    <li><b>4</b><div><strong>Te lo llevamos</strong><p>Entrega e instalación en nuestra zona, envío al resto del país.</p></div></li>
-   </ol>
-  </div>
-  <form id="f" novalidate>
-   <h3 style="margin:0">Pedí tu presupuesto</h3>
-   <label>¿Qué mueble querés?
-    <select id="f-tipo">
-     <option>Rack de TV</option><option>Mesita de luz</option><option>Mueble de cocina</option><option>Placard</option><option>Mueble de lavadero</option><option>Biblioteca o estantería</option><option>Otro</option>
-    </select>
-   </label>
-   <div class="row">
-    <label>Ancho (cm)<input id="f-an" inputmode="numeric" placeholder="160"></label>
-    <label>Alto (cm)<input id="f-al" inputmode="numeric" placeholder="55"></label>
-    <label>Prof. (cm)<input id="f-pr" inputmode="numeric" placeholder="40"></label>
-   </div>
-   <label>Color
-    <select id="f-color"><option>Blanco</option><option>Nogal</option><option>Roble claro</option><option>Gris grafito</option><option>Negro</option><option>No sé, quiero que me asesoren</option></select>
-   </label>
-   <label>Contanos tu idea<textarea id="f-msg" rows="3" placeholder="Ej: rack para TV de 55&quot; con dos cajones y espacio para la consola"></textarea></label>
-   <div class="row2">
-    <label>Tu nombre<input id="f-name" autocomplete="name" required></label>
-    <label>Tu celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="11 2345 6789"></label>
-   </div>
-   <label>Localidad<input id="f-loc" placeholder="Ej: San Miguel"></label>
-   <button class="btn" type="submit">Enviar pedido</button>
-   <p class="ok" id="ok">¡Listo! Se abrió tu correo con el pedido armado: enviálo y te respondemos en el día hábil.</p>
-   <small style="color:var(--ink2)">Usamos tus datos sólo para responderte. <a href="/privacy/">Privacidad</a>.</small>
-  </form>
- </div>
-</section>
 
 <section id="mercado-libre">
  <div class="wrap">
