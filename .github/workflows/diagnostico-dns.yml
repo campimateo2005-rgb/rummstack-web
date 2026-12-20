@@ -1,0 +1,18 @@
+name: Diagnostico DNS
+on:
+  push:
+    branches: [claude/project-thread-c9g5bf]
+jobs:
+  dns:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get install -y -qq dnsutils whois >/dev/null 2>&1 || true
+      - run: |
+          for d in rummstack.com www.rummstack.com interno.rummstack.com; do
+            echo "=== $d"; for t in NS A AAAA CNAME; do echo "-- $t"; dig +short $d $t @8.8.8.8; done
+          done
+          echo "=== NS desde TLD"; dig +norec NS rummstack.com @a.gtld-servers.net | sed -n '/AUTHORITY/,/^$/p'
+          echo "=== whois"; whois rummstack.com | grep -iE 'expir|status|name server|registrar:|updated' | head -30
+          echo "=== curl"; curl -sS -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" https://rummstack.com/ || true
+          curl -sS -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" https://interno.rummstack.com/ || true
+          curl -sS -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" http://interno.rummstack.com/ || true
