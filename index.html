@@ -351,7 +351,7 @@ body.cot-abierto{overflow:hidden}
     <li><b>4</b><div><strong>Te lo colocamos</strong><p>Lo llevamos e instalamos con nuestro equipo en zona norte y oeste.</p></div></li>
    </ol>
   </div>
-  <form id="f" novalidate>
+  <form id="f" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
    <h3 style="margin:0">Pedí tu presupuesto</h3>
    <p style="margin:-6px 0 0;font-size:15px;color:var(--ink2)">¿Querés un precio ya? <a href="#cotizar" data-cotizar>Usá el cotizador online</a>.</p>
    <label>¿Qué mueble querés?
@@ -370,11 +370,11 @@ body.cot-abierto{overflow:hidden}
    <label>Contanos tu idea<textarea id="f-msg" rows="3" placeholder="Ej: bajo mesada de 2,40 m con lugar para el lavavajillas"></textarea></label>
    <div class="row2">
     <label>Tu nombre<input id="f-name" autocomplete="name" required></label>
-    <label>Tu celular<input id="f-tel" type="tel" autocomplete="tel" placeholder="11 2345 6789"></label>
+    <label>Tu celular<input id="f-tel" type="tel" autocomplete="tel" required placeholder="11 2345 6789"></label>
    </div>
    <label>Localidad<input id="f-loc" placeholder="Ej: San Miguel"></label>
    <button class="btn" type="submit">Enviar pedido</button>
-   <p class="ok" id="ok">¡Listo! Se abrió tu correo con el pedido armado: enviálo y te respondemos en el día hábil.</p>
+   <p class="ok" id="ok" data-ok role="status"></p>
    <small style="color:var(--ink2)">Usamos tus datos sólo para responderte. <a href="/privacy/">Privacidad</a>.</small>
   </form>
  </div>
@@ -469,22 +469,44 @@ body.cot-abierto{overflow:hidden}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const WA=(window.WA_NEGOCIO='');/* WhatsApp del negocio: sólo números con 549, ej. 5491123456789. Si está, el pedido va por WhatsApp en vez de mail. */
+/* Los pedidos de presupuesto entran solos al sistema interno. Esta clave es pública a propósito: sólo deja agregar un pedido, no leer nada.
+   Si no se puede mandar (sin señal o la base caída), se ofrece mandarlo por mail o WhatsApp con todo escrito. */
+const BASE='https://xjcrasleagpxdsymotgz.supabase.co/rest/v1/rpc/pedir_presupuesto',CLAVE='sb_publishable_EvBGq-aiWGRq9aEHQNF_aw_myHDQm3k';
+const claves={};
+window.pedirPresupuesto=async(form,datos,texto,asunto)=>{
+ const boton=form.querySelector('[type=submit]'),ok=form.querySelector('[data-ok]'),de=boton.textContent;
+ if(boton.disabled)return;
+ const decir=(t,link)=>{ok.textContent=t;if(link){const a=document.createElement('a');a.textContent=WA?'Mandalo por WhatsApp':'Mandalo por mail';a.href=WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(texto):'mailto:info@rummstack.com?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(texto);if(WA){a.target='_blank';a.rel='noopener'}ok.append(' ',a)}ok.style.display='block'};
+ /* El mismo pedido mandado dos veces (doble toque, reintento) lleva la misma clave y entra una sola vez. */
+ const huella=JSON.stringify(datos);
+ const clave=claves[huella]=claves[huella]||Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+ boton.disabled=true;boton.textContent='Enviando…';
+ const corte=new AbortController(),t=setTimeout(()=>corte.abort(),12000);
+ try{
+  const x=await fetch(BASE,{method:'POST',headers:{apikey:CLAVE,'Content-Type':'application/json'},body:JSON.stringify({p:{...datos,clave,sitio:(form.querySelector('[name=sitio]')||{}).value||''}}),signal:corte.signal});
+  if(!x.ok)throw new Error(x.status);
+  decir('¡Listo! Ya nos llegó tu pedido. Te escribimos en el día hábil al '+datos.telefono+'.');
+  try{gtag('event','generate_lead',{line:datos.origen,item:datos.mueble})}catch(e){}
+ }catch(e){decir('No pudimos mandarlo. Probá de nuevo en un ratito o:',true)}
+ finally{clearTimeout(t);boton.disabled=false;boton.textContent=de}
+};
+/* Un celular de verdad tiene por lo menos 8 números. */
+window.celularOk=(campo)=>{const bien=campo.value.replace(/\D/g,'').length>=8;campo.setCustomValidity(bien?'':'Poné tu celular con código de área, así te podemos responder.');if(!bien){campo.reportValidity();campo.addEventListener('input',()=>campo.setCustomValidity(''),{once:true})}return bien};
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)try{gtag('event','cta_click',{line:'muebles',label:a.textContent.trim().slice(0,60),target:a.getAttribute('href')})}catch(x){}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim();
  if(!v('f-name')){$('#f-name').focus();return}
+ if(!celularOk($('#f-tel')))return;
  const med=[v('f-an'),v('f-al'),v('f-pr')].some(Boolean)?'Medidas: '+[v('f-an')||'?',v('f-al')||'?',v('f-pr')||'?'].join(' × ')+' cm (ancho × alto × prof.)':'';
  const txt=['Hola Rummstack, quiero un presupuesto.','Mueble: '+v('f-tipo'),med,'Color: '+v('f-color'),v('f-msg'),'Nombre: '+v('f-name'),v('f-tel')&&'Celular: '+v('f-tel'),v('f-loc')&&'Localidad: '+v('f-loc')].filter(Boolean).join('\n');
- const a=document.createElement('a');a.href=WA?'https://wa.me/'+WA+'?text='+encodeURIComponent(txt):'mailto:info@rummstack.com?subject='+encodeURIComponent('Presupuesto: '+v('f-tipo')+' – '+v('f-name'))+'&body='+encodeURIComponent(txt);if(WA){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
- try{gtag('event','generate_lead',{line:'muebles',item:v('f-tipo')})}catch(e){}
- $('#ok').style.display='block'});
+ const det=[med,'Color: '+v('f-color'),v('f-msg')].filter(Boolean).flatMap(x=>x.match(/[^]{1,190}/g)||[]);
+ pedirPresupuesto($('#f'),{origen:'muebles',nombre:v('f-name'),telefono:v('f-tel'),localidad:v('f-loc'),mueble:v('f-tipo'),detalle:det},txt,'Presupuesto: '+v('f-tipo')+' – '+v('f-name'))});
 }
 </script>
 <script>
 /* ===== Muebles de baño Campi + cotizador online ===== */
 {
 const $=s=>document.querySelector(s);
-const WA_COT=window.WA_NEGOCIO||'';
 const CAMPI='https://amoblamientoscampi.com.ar';
 const IMG=f=>CAMPI+'/wp-content/uploads/'+f;
 /* Modelos de Campi (dic 2026). g: pie | aereo | alto | espejo. d3: línea del visor 3D de Campi (vacío = sin 3D, va a la ficha). */
@@ -608,8 +630,8 @@ function opciones(k){
 }
 
 function calcular(){
- const L=[];let t=0;const c=COLOR[R.color]||COLOR.blanco;
- const add=(txt,val)=>{val=Math.round(val/1000)*1000;L.push([txt,$$p(val)]);t+=val};
+ const L=[],N=[];let t=0;const c=COLOR[R.color]||COLOR.blanco;
+ const add=(txt,val)=>{val=Math.round(val/1000)*1000;L.push([txt,$$p(val)]);N.push({texto:txt,precio:val});t+=val};
  if(R.tipo==='cocina'){
   const f={recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1;let bajo=+(R.pared*f).toFixed(1);
   add('Bajo mesada '+m(bajo),bajo*P.bajo*c[1]*({cajonera:1.07,muchos:1.15}[R.cajones]||1));
@@ -645,7 +667,7 @@ function calcular(){
  if(R.luz==='si')add('Luz LED',P.luz);
  if(R.retiro==='si')add('Retiro de muebles viejos',P.retiro);
  if(R.zona==='cerca')add('Flete y colocación',P.flete);else if(R.zona==='lejos')add('Flete y colocación',P.fleteLejos);else L.push(['Flete y colocación','a consultar']);
- return {L,lo:r10(t*.9),hi:r10(t*1.15)};
+ return {L,N,lo:r10(t*.9),hi:r10(t*1.15)};
 }
 
 function resumen(){
@@ -673,7 +695,7 @@ function pintar(dir){
    h+='<ul class="detalle">'+r.L.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></li>').join('')+'<li><span>Color</span><span>'+esc((COLOR[R.color]||COLOR.blanco)[0])+'</span></li></ul>';
    h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm. El precio final te lo pasamos después de medir.</p>';
   }
-  h+='<form class="cot-form" id="cot-form" novalidate><b>¿Querés el presupuesto exacto? Mandánoslo:</b><div class="row2"><label>Tu nombre<input id="cot-name" autocomplete="name" required></label><label>Tu celular<input id="cot-tel" type="tel" autocomplete="tel" placeholder="11 2345 6789"></label></div><button class="btn" type="submit">'+(WA_COT?'Mandar por WhatsApp':'Pedir presupuesto exacto')+'</button><p class="cot-ok" id="cot-ok">¡Listo! Se abrió '+(WA_COT?'WhatsApp':'tu correo')+' con todo armado: enviálo y te respondemos en el día hábil.</p></form>';
+  h+='<form class="cot-form" id="cot-form" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><b>¿Querés el presupuesto exacto? Mandánoslo:</b><div class="row2"><label>Tu nombre<input id="cot-name" autocomplete="name" required></label><label>Tu celular<input id="cot-tel" type="tel" autocomplete="tel" required placeholder="11 2345 6789"></label></div><button class="btn" type="submit">Pedir presupuesto exacto</button><p class="cot-ok" id="cot-ok" data-ok role="status"></p></form>';
   h+='<div class="cot-pie"><button type="button" data-atras>‹ Volver</button><button type="button" class="nose" data-reiniciar>Cotizar otro mueble</button></div>';
  }else{
   const k=f[paso],q=Q[k],ops=opciones(k);
@@ -713,14 +735,14 @@ function elegir(k,v){
 function enviar(e){
  e.preventDefault();const n=$('#cot-name').value.trim(),tel=$('#cot-tel').value.trim();
  if(!n){$('#cot-name').focus();return}
+ if(!celularOk($('#cot-tel')))return;
  const L=['Hola Rummstack, hice el cotizador de la web y quiero el presupuesto exacto.'].concat(resumen());
- if(R.tipo!=='banio'){const r=calcular();L.push('Precio aproximado: entre '+$$p(r.lo)+' y '+$$p(r.hi))}
+ const r=R.tipo!=='banio'?calcular():null;
+ if(r){L.push('Precio aproximado: entre '+$$p(r.lo)+' y '+$$p(r.hi))}
  L.push('Nombre: '+n);if(tel)L.push('Celular: '+tel);
  const txt=L.join('\n');
- const a=document.createElement('a');a.href=WA_COT?'https://wa.me/'+WA_COT+'?text='+encodeURIComponent(txt):'mailto:info@rummstack.com?subject='+encodeURIComponent('Cotizador web: '+(Q.tipo.ops.find(o=>o.v===R.tipo)||{t:''}).t+' – '+n)+'&body='+encodeURIComponent(txt);
- if(WA_COT){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();
- try{gtag('event','generate_lead',{line:'cotizador',item:R.tipo})}catch(x){}
- $('#cot-ok').style.display='block';
+ const mueble=(Q.tipo.ops.find(o=>o.v===R.tipo)||{t:''}).t;
+ pedirPresupuesto($('#cot-form'),{origen:'cotizador',nombre:n,telefono:tel,mueble,detalle:resumen().slice(1),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
 }
 
 function abrir(pre,ir){
