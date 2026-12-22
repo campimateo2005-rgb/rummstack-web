@@ -367,7 +367,7 @@ body.cot-abierto{overflow:hidden}
    <label>Color
     <select id="f-color"><option>Blanco</option><option>Nogal</option><option>Roble claro</option><option>Gris grafito</option><option>Negro</option><option>No sé, quiero que me asesoren</option></select>
    </label>
-   <label>Contanos tu idea<textarea id="f-msg" rows="3" placeholder="Ej: bajo mesada de 2,40 m con lugar para el lavavajillas"></textarea></label>
+   <label>Contanos tu idea<textarea id="f-msg" rows="3" maxlength="1500" placeholder="Ej: bajo mesada de 2,40 m con lugar para el lavavajillas"></textarea></label>
    <div class="row2">
     <label>Tu nombre<input id="f-name" autocomplete="name" required></label>
     <label>Tu celular<input id="f-tel" type="tel" autocomplete="tel" required placeholder="11 2345 6789"></label>
@@ -486,12 +486,12 @@ window.pedirPresupuesto=async(form,datos,texto,asunto)=>{
   const x=await fetch(BASE,{method:'POST',headers:{apikey:CLAVE,'Content-Type':'application/json'},body:JSON.stringify({p:{...datos,clave,sitio:(form.querySelector('[name=sitio]')||{}).value||''}}),signal:corte.signal});
   if(!x.ok)throw new Error(x.status);
   decir('¡Listo! Ya nos llegó tu pedido. Te escribimos en el día hábil al '+datos.telefono+'.');
-  try{gtag('event','generate_lead',{line:datos.origen,item:datos.mueble})}catch(e){}
+  try{gtag('event','generate_lead',{line:datos.origen,item:datos.item||datos.mueble})}catch(e){}
  }catch(e){decir('No pudimos mandarlo. Probá de nuevo en un ratito o:',true)}
  finally{clearTimeout(t);boton.disabled=false;boton.textContent=de}
 };
-/* Un celular de verdad tiene por lo menos 8 números. */
-window.celularOk=(campo)=>{const bien=campo.value.replace(/\D/g,'').length>=8;campo.setCustomValidity(bien?'':'Poné tu celular con código de área, así te podemos responder.');if(!bien){campo.reportValidity();campo.addEventListener('input',()=>campo.setCustomValidity(''),{once:true})}return bien};
+/* Con código de área son 10 números o más; "15…" sin el área no sirve para escribirle. */
+window.celularOk=(campo)=>{const d=campo.value.replace(/\D/g,''),bien=d.length>=10&&!d.startsWith('15');campo.setCustomValidity(bien?'':'Poné tu celular con código de área, así te podemos responder.');if(!bien){campo.reportValidity();campo.addEventListener('input',()=>campo.setCustomValidity(''),{once:true})}return bien};
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)try{gtag('event','cta_click',{line:'muebles',label:a.textContent.trim().slice(0,60),target:a.getAttribute('href')})}catch(x){}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim();
@@ -499,7 +499,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  if(!celularOk($('#f-tel')))return;
  const med=[v('f-an'),v('f-al'),v('f-pr')].some(Boolean)?'Medidas: '+[v('f-an')||'?',v('f-al')||'?',v('f-pr')||'?'].join(' × ')+' cm (ancho × alto × prof.)':'';
  const txt=['Hola Rummstack, quiero un presupuesto.','Mueble: '+v('f-tipo'),med,'Color: '+v('f-color'),v('f-msg'),'Nombre: '+v('f-name'),v('f-tel')&&'Celular: '+v('f-tel'),v('f-loc')&&'Localidad: '+v('f-loc')].filter(Boolean).join('\n');
- const det=[med,'Color: '+v('f-color'),v('f-msg')].filter(Boolean).flatMap(x=>x.match(/[^]{1,190}/g)||[]);
+ const det=[med,'Color: '+v('f-color'),v('f-msg')].filter(Boolean).flatMap(x=>x.match(/[^]{1,190}/gu)||[]);
  pedirPresupuesto($('#f'),{origen:'muebles',nombre:v('f-name'),telefono:v('f-tel'),localidad:v('f-loc'),mueble:v('f-tipo'),detalle:det},txt,'Presupuesto: '+v('f-tipo')+' – '+v('f-name'))});
 }
 </script>
@@ -666,7 +666,7 @@ function calcular(){
  if(R.mesada==='granito'||R.mesada==='laminado'){const mm=R.tipo==='cocina'?+(R.pared*({recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1)).toFixed(1)+(R.forma==='isla'?1.5:0):+R.lmetros;add('Mesada '+(R.mesada==='granito'?'de granito ':'laminada ')+m(+mm.toFixed(1)),mm*P[R.mesada])}
  if(R.luz==='si')add('Luz LED',P.luz);
  if(R.retiro==='si')add('Retiro de muebles viejos',P.retiro);
- if(R.zona==='cerca')add('Flete y colocación',P.flete);else if(R.zona==='lejos')add('Flete y colocación',P.fleteLejos);else L.push(['Flete y colocación','a consultar']);
+ if(R.zona==='cerca')add('Flete y colocación',P.flete);else if(R.zona==='lejos')add('Flete y colocación',P.fleteLejos);else{L.push(['Flete y colocación','a consultar']);N.push({texto:'Flete y colocación (a consultar: falta el precio)',precio:0})}
  return {L,N,lo:r10(t*.9),hi:r10(t*1.15)};
 }
 
@@ -742,7 +742,7 @@ function enviar(e){
  L.push('Nombre: '+n);if(tel)L.push('Celular: '+tel);
  const txt=L.join('\n');
  const mueble=(Q.tipo.ops.find(o=>o.v===R.tipo)||{t:''}).t;
- pedirPresupuesto($('#cot-form'),{origen:'cotizador',nombre:n,telefono:tel,mueble,detalle:resumen().slice(1),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
+ pedirPresupuesto($('#cot-form'),{origen:'cotizador',item:R.tipo,nombre:n,telefono:tel,mueble,detalle:resumen().slice(1),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
 }
 
 function abrir(pre,ir){
