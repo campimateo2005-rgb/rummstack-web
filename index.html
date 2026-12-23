@@ -81,7 +81,7 @@
    "@id": "https://rummstack.com/#faq",
    "mainEntity": [
     {"@type": "Question", "name": "¿Cuánto sale un mueble a medida?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de las medidas, el color y lo que lleve. En el cotizador online respondés unas preguntas y ves un precio aproximado al momento; el precio final te lo pasamos después de medir."}},
-    {"@type": "Question", "name": "¿Qué incluye el precio y qué no?", "acceptedAnswer": {"@type": "Answer", "text": "El precio aproximado incluye materiales, armado, flete y colocación en nuestra zona, y la mesada si la elegís. No incluye pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad."}},
+    {"@type": "Question", "name": "¿Qué incluye el precio y qué no?", "acceptedAnswer": {"@type": "Answer", "text": "El precio aproximado incluye materiales, armado, flete y colocación en nuestra zona, y la mesada laminada si la elegís. No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad."}},
     {"@type": "Question", "name": "¿Cuánto tarda?", "acceptedAnswer": {"@type": "Answer", "text": "Te contestamos en el día hábil. Con la medida tomada, el diseño aprobado y la seña, lo fabricamos y entregamos en menos de dos semanas. Las primeras entregas son en febrero de 2027. Si lleva mesada de granito, la hace un marmolero sobre el mueble ya colocado y suma unos días."}},
     {"@type": "Question", "name": "¿De qué material son los muebles?", "acceptedAnswer": {"@type": "Answer", "text": "Melamina de 18 mm con canto de PVC pegado a máquina en todos los bordes a la vista, correderas telescópicas en los cajones y bisagras regulables. El cierre suave es opcional y lo elegís en el cotizador."}},
     {"@type": "Question", "name": "¿La melamina se arruina con el agua?", "acceptedAnswer": {"@type": "Answer", "text": "Las salpicaduras y la limpieza de todos los días no le hacen nada. Lo que la daña es el agua estancada: si entra por un borde sin sellar, la placa se hincha. Por eso pegamos canto en los bordes a la vista y conviene secar los derrames y arreglar rápido cualquier pérdida."}},
@@ -292,6 +292,7 @@ body.cot-abierto{overflow:hidden}
 .detalle li span:last-child{color:var(--ink2);text-align:right}
 .cot-form{display:grid;gap:10px;margin-top:6px;background:none;box-shadow:none;padding:0}
 .cot-form .row2{gap:8px}
+.seguir{width:100%;margin-top:14px}
 .exacta{display:flex;gap:8px;align-items:end;margin-top:14px;padding:0;background:none;box-shadow:none}.exacta label{flex:1}.exacta .btn{padding:12px 20px}
 .no-incluye{font-size:13px;color:var(--ink2);margin:0 0 12px}
 .compartir{display:block;width:100%;margin:0 0 14px}
@@ -458,7 +459,7 @@ body.cot-abierto{overflow:hidden}
   <h2>Antes de encargar</h2>
   <div style="margin-top:22px">
    <details><summary>¿Cuánto sale un mueble a medida?</summary><p>Depende de las medidas, el color y lo que lleve. En el cotizador online respondés unas preguntas y ves un precio aproximado al momento; el precio final te lo pasamos después de medir.</p></details>
-   <details><summary>¿Qué incluye el precio y qué no?</summary><p>El precio aproximado incluye materiales, armado, flete y colocación en nuestra zona, y la mesada si la elegís. No incluye pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p></details>
+   <details><summary>¿Qué incluye el precio y qué no?</summary><p>El precio aproximado incluye materiales, armado, flete y colocación en nuestra zona, y la mesada laminada si la elegís. No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p></details>
    <details><summary>¿Cuánto tarda?</summary><p>Te contestamos en el día hábil. Con la medida tomada, el diseño aprobado y la seña, lo fabricamos y entregamos en menos de dos semanas. Las primeras entregas son en febrero de 2027. Si lleva mesada de granito, la hace un marmolero sobre el mueble ya colocado y suma unos días.</p></details>
    <details><summary>¿De qué material son los muebles?</summary><p>Melamina de 18 mm con canto de PVC pegado a máquina en todos los bordes a la vista, correderas telescópicas en los cajones y bisagras regulables. El cierre suave es opcional y lo elegís en el cotizador.</p></details>
    <details><summary>¿La melamina se arruina con el agua?</summary><p>Las salpicaduras y la limpieza de todos los días no le hacen nada. Lo que la daña es el agua estancada: si entra por un borde sin sellar, la placa se hincha. Por eso pegamos canto en los bordes a la vista y conviene secar los derrames y arreglar rápido cualquier pérdida.</p></details>
@@ -642,9 +643,13 @@ if(grid){pintarBanio('');
  $('#banio-mas').addEventListener('click',()=>{todos=true;pintarBanio(grupo);const n=grid.children[4];if(n)n.querySelector('a').focus({preventScroll:true})});
 }
 
-/* ---- Precios de referencia (pesos, dic 2026, con materiales, armado y colocación). Cambiar acá. ---- */
-const P={granito:190000,laminado:95000,retiro:60000,luz:55000,espejo:90000,cajonera:150000,rack:320000,escritorio:280000,bajo:420000,alacena:300000,torre:550000,placard:260000,interior:190000,lavadero:380000,flete:80000,fleteLejos:120000};
-const COLOR={blanco:['Blanco',1],madera:['Madera (nogal o roble)',1.12],liso:['Gris grafito o negro',1.08],nose:['Que me asesoren',1.06]};
+/* ---- Precios de referencia (pesos, dic 2026, sin IVA, con materiales, armado y colocación). Cambiar acá.
+   Cocina, placard y lavadero salen del costo real (placas, herrajes y horas) más 50 %. ---- */
+const P={laminado:95000,retiro:60000,luz:55000,espejo:90000,cajonera:150000,rack:320000,escritorio:280000,bajo:510000,alacena:460000,torre:650000,placard:270000,interior:190000,vestidor:205000,lavadero:480000,cajones:340000,cajonSuave:240000,torreSuave:120000,flete:120000,fleteLejos:180000};
+/* Herrajes especiales de cocina: se eligen de a uno y se suman al precio. La despensa trae su mueble. */
+const EQUIPO={magic:800000,despensa:1500000,tachos:360000,especiero:180000,elevable:350000};
+/* Nombre, cuánto suma si todo el mueble es de color, y cuánto si sólo son los frentes (cocina, placard, lavadero). */
+const COLOR={blanco:['Blanco',1,1],madera:['Madera (nogal o roble)',1.12,1.06],liso:['Gris grafito o negro',1.08,1.06],nose:['Que me asesoren',1.06,1.04]};
 const ALTO_PLACARD=2.4;
 
 /* Íconos simples (planta vista desde arriba / frente) */
@@ -696,7 +701,8 @@ const Q={
  cajones:{q:'¿Cuántos cajones querés?',sub:'Los cajones son más cómodos que las puertas, pero suman.',ops:[{v:'pocos',t:'Pocos',s:'Casi todo con puertas'},{v:'cajonera',t:'Una cajonera',s:'3 o 4 cajones juntos'},{v:'muchos',t:'Muchos cajones',s:'Más cajones que puertas'}]},
  frente:{q:'¿Cómo querés abrir puertas y cajones?',ops:[{v:'manijas',t:'Con manijas',s:'Las elegimos juntos'},{v:'gola',t:'Sin manijas, con perfil de aluminio',s:'Se ve todo liso, más moderno'},{v:'nose',t:'No sé, que me asesoren'}]},
  herrajes:{q:'¿Querés cierre suave?',sub:'Bisagras y correderas que frenan solas: no golpean.',ops:[{v:'suave',t:'Sí, cierre suave',s:'Lo que más recomendamos'},{v:'comun',t:'No, herrajes comunes'}]},
- mesada:{q:'¿Necesitás mesada?',sub:'La de granito la hace un marmolero con el que trabajamos.',ops:[{v:'granito',t:'Sí, de granito'},{v:'laminado',t:'Sí, laminada',s:'Más económica'},{v:'no',t:'No, ya tengo o la consigo yo'}]},
+ mesada:{q:'¿Necesitás mesada?',sub:'La de piedra la cotiza y la coloca un marmolero, después de los muebles.',ops:[{v:'granito',t:'Sí, de piedra',s:'Granito o cuarzo, con precio aparte'},{v:'laminado',t:'Sí, laminada',s:'Más económica'},{v:'no',t:'No, ya tengo o la consigo yo'}]},
+ equipo:{q:'¿Le sumamos herrajes especiales?',sub:'Podés elegir más de uno, o ninguno.',multi:1,ops:[{v:'magic',t:'Esquinero con canastos',s:'Salen hacia afuera y se aprovecha el rincón'},{v:'despensa',t:'Despensa extraíble',s:'Una columna angosta que sale entera'},{v:'tachos',t:'Tachos de basura extraíbles',s:'Escondidos en el bajo mesada'},{v:'especiero',t:'Especiero extraíble',s:'Para aceites y condimentos, al lado del anafe'},{v:'elevable',t:'Puerta que abre hacia arriba',s:'En una alacena, queda abierta sola'}]},
  retiro:{q:'¿Hay que sacar muebles viejos?',ops:[{v:'no',t:'No, el lugar está vacío'},{v:'si',t:'Sí, hay que desarmarlos y retirarlos'}]},
  cuando:{q:'¿Para cuándo lo necesitás?',sub:'Así te podemos reservar lugar en el taller.',ops:[{v:'ya',t:'Lo antes posible'},{v:'mes',t:'En uno o dos meses'},{v:'averiguo',t:'Estoy averiguando precios'}]},
  palto:{q:'¿Qué alto tiene el techo?',sub:'El placard va de piso a techo.',ops:[{v:2.4,t:'Normal',s:'Unos 2,40 m'},{v:2.6,t:'Un poco más alto',s:'Unos 2,60 m'},{v:2.8,t:'Alto',s:'2,80 m o más'}]},
@@ -708,12 +714,12 @@ const Q={
  bespejo:{q:'¿Le sumás un espejo con luz LED?',ops:[{v:'si',t:'Sí, quiero espejo LED'},{v:'no',t:'No, ya tengo espejo'}]},
  bcoloca:{q:'¿Te lo colocamos?',ops:[{v:'si',t:'Sí, con colocación',s:'Lo llevamos y lo instalamos'},{v:'no',t:'No, sólo el mueble'}]},
  color:{q:'¿De qué color?',dos:1,ops:[{v:'blanco',t:'Blanco',i:'cBlanco'},{v:'madera',t:'Madera',s:'Nogal o roble',i:'cMadera'},{v:'liso',t:'Gris o negro',i:'cLiso'},{v:'nose',t:'No sé',s:'Que me asesoren',i:'cNose'}]},
- zona:{q:'¿Dónde es?',sub:'Para calcular el flete y la colocación.',ops:[{v:'cerca',t:'Zona norte u oeste',s:'San Miguel, Pilar, Moreno, Tigre, San Isidro…'},{v:'lejos',t:'CABA o resto del GBA'},{v:'otra',t:'Otra zona',s:'Te decimos si llegamos'}]},
+ zona:{q:'¿Dónde es?',sub:'Para calcular el flete.',ops:[{v:'cerca',t:'Zona norte u oeste',s:'San Miguel, Pilar, Moreno, Tigre, San Isidro…'},{v:'lejos',t:'CABA o resto del GBA'},{v:'otra',t:'Otra zona',s:'Te decimos si llegamos'}]},
  btipo:{q:'¿Qué buscás para el baño?',ops:[{v:'pie',t:'Vanitory de pie',s:'Apoyado en el piso'},{v:'aereo',t:'Vanitory colgado',s:'Flotante, amurado a la pared'},{v:'alto',t:'Vanitory compacto',s:'Colgado y angosto, para baños chicos o toilettes'},{v:'espejo',t:'Espejo con luz LED'}]},
  modelo:{q:'¿Cuál te gusta más?',sub:'Tocá «Ver en 3D» para girarlo y cambiarle el color.',dos:1,fotos:1},
  medida:{q:'¿Qué medida?',med:1}
 };
-const FLUJO={cocina:['tipo','forma','pared','alacena','torre','cajones','frente','herrajes','mesada','color','retiro','zona','cuando'],placard:['tipo','pancho','palto','puertas','interior','espejo','frente','herrajes','color','retiro','zona','cuando'],lavadero:['tipo','lmetros','lavarropas','lalacena','mesada','herrajes','color','retiro','zona','cuando'],rack:['tipo','rancho','rarriba','rguardado','luz','frente','herrajes','color','zona','cuando'],escritorio:['tipo','eancho','etipo','ecajon','luz','color','zona','cuando'],biblio:['tipo','bancho','balto','bpuertas','luz','herrajes','color','retiro','zona','cuando'],banio:['tipo','btipo','modelo','medida','bespejo','bcoloca','zona','cuando']};
+const FLUJO={cocina:['tipo','forma','pared','alacena','torre','cajones','frente','herrajes','equipo','mesada','color','retiro','zona','cuando'],placard:['tipo','pancho','palto','puertas','interior','espejo','frente','herrajes','color','retiro','zona','cuando'],lavadero:['tipo','lmetros','lavarropas','lalacena','mesada','herrajes','color','retiro','zona','cuando'],rack:['tipo','rancho','rarriba','rguardado','luz','frente','herrajes','color','zona','cuando'],escritorio:['tipo','eancho','etipo','ecajon','luz','color','zona','cuando'],biblio:['tipo','bancho','balto','bpuertas','luz','herrajes','color','retiro','zona','cuando'],banio:['tipo','btipo','modelo','medida','bespejo','bcoloca','zona','cuando']};
 const SALTA={espejo:()=>R.puertas==='sin',frente:()=>R.puertas==='sin'||(R.tipo==='rack'&&R.rguardado==='abierto'),herrajes:()=>(R.tipo==='rack'&&R.rguardado==='abierto')||(R.tipo==='biblio'&&R.bpuertas==='abierta')||(R.tipo==='placard'&&R.puertas==='sin'),bespejo:()=>R.btipo==='espejo'};
 
 let R={},paso=0,abierto=false,ocupado=false,volverA=null;
@@ -726,6 +732,8 @@ function modeloSel(){return CAMPI_MODELOS.find(x=>x.id===R.modelo)}
 function opciones(k){
  if(k==='modelo')return CAMPI_MODELOS.filter(x=>x.g===R.btipo).map(x=>({v:x.id,t:x.n.replace(/^(Vanitory|Mueble aéreo|Espejo LED) /,''),img:IMG(x.id),d3:x}));
  if(k==='medida'){const x=modeloSel();return x?x.m.map(v=>({v,t:v,s:x.g==='espejo'?'cm':'cm de frente'})):[]}
+ /* El esquinero sólo va si la cocina dobla; la puerta que sube, sólo si hay alacenas. */
+ if(k==='equipo')return Q.equipo.ops.filter(o=>(o.v!=='magic'||R.forma==='L'||R.forma==='U')&&(o.v!=='elevable'||R.alacena!=='no'));
  return Q[k].ops;
 }
 
@@ -733,23 +741,27 @@ function opciones(k){
 const FAMILIA={blanco:'blanco',roble:'madera',nogal:'madera',grafito:'liso',negro:'liso'};
 const vigentes=()=>Object.fromEntries(flujo().filter(k=>k in R).map(k=>[k,R[k]]));
 function calcular(){
- const R=vigentes(),L=[],N=[];let t=0;const c=COLOR[R.color]||COLOR.blanco;
+ const R=vigentes(),L=[],N=[];let t=0;const c=COLOR[R.color]||COLOR.blanco,suave=R.herrajes==='suave';let cs=0;
  const add=(txt,val)=>{val=Math.round(val/1000)*1000;L.push([txt,$$p(val)]);N.push({texto:txt,precio:val});t+=val};
  if(R.tipo==='cocina'){
-  const f={recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1;let bajo=+(R.pared*f).toFixed(1);
-  add('Bajo mesada '+m(bajo),bajo*P.bajo*c[1]*({cajonera:1.07,muchos:1.15}[R.cajones]||1));
-  if(R.forma==='isla')add('Isla '+m(1.5),1.5*P.bajo*c[1]);
-  const al=+(bajo*{toda:.8,parte:.45,no:0}[R.alacena]).toFixed(1);if(al)add('Alacenas '+m(al),al*P.alacena*c[1]);
-  if(+R.torre)add((+R.torre===1?'Una torre':'Dos torres')+' de horno o heladera',R.torre*P.torre*c[1]);
+  const f={recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1;/* Las torres ocupan parte de la pared: ahí no va bajo mesada. */
+  const bajo=+Math.max(.6,R.pared*f-.65*(+R.torre||0)).toFixed(1),isla=R.forma==='isla'?1.5:0;
+  add('Bajo mesada '+m(bajo),bajo*P.bajo*c[2]);
+  if(isla)add('Isla '+m(isla),isla*P.bajo*c[2]);
+  const mc=R.cajones==='muchos'?(bajo+isla)*.5:R.cajones==='cajonera'?Math.min(.75,bajo):0;
+  if(mc)add(R.cajones==='muchos'?'La mitad con cajones':'Una cajonera',mc*P.cajones);
+  cs=mc*P.cajonSuave+(+R.torre||0)*P.torreSuave;
+  const al=+(bajo*{toda:.8,parte:.45,no:0}[R.alacena]).toFixed(1);if(al)add('Alacenas '+m(al),al*P.alacena*c[2]);
+  if(+R.torre)add((+R.torre===1?'Una torre':'Dos torres')+' de horno o heladera',R.torre*P.torre*c[2]);
  }else if(R.tipo==='placard'){
-  const alto=+R.palto||ALTO_PLACARD,fr=R.pancho*alto;const base=R.puertas==='sin'?P.interior:P.placard;
-  add((R.puertas==='sin'?'Vestidor':'Placard')+' de '+m(R.pancho)+' × '+m(alto),fr*base*c[1]);
+  const alto=+R.palto||ALTO_PLACARD,fr=R.pancho*alto;const base=R.puertas==='sin'?P.vestidor:P.placard;
+  add((R.puertas==='sin'?'Vestidor':'Placard')+' de '+m(R.pancho)+' × '+m(alto),fr*base*c[2]);
   if(R.espejo==='si')add('Puerta con espejo',P.espejo);
-  if(R.puertas==='corredizas')add('Puertas corredizas',fr*base*.10*c[1]);
-  if(R.interior==='completo')add('Interior completo (cajones, zapatero)',fr*base*.18*c[1]);
+  if(R.puertas==='corredizas')add('Puertas corredizas',fr*base*.10*c[2]);
+  if(R.interior==='completo')add('Interior completo (cajones, zapatero)',fr*P.vestidor*.5*c[2]);
  }else if(R.tipo==='lavadero'){
-  add('Mueble bajo '+m(R.lmetros),R.lmetros*P.lavadero*c[1]);
-  if(R.lalacena==='si')add('Alacena '+m(R.lmetros),R.lmetros*P.alacena*c[1]);
+  add('Mueble bajo '+m(R.lmetros),R.lmetros*P.lavadero*c[2]);
+  if(R.lalacena==='si')add('Alacena '+m(R.lmetros),R.lmetros*P.alacena*c[2]);
  }else if(R.tipo==='rack'){
   add('Rack de '+m(R.rancho),R.rancho*P.rack*c[1]*({cajones:1.1,mix:1.05,abierto:.85}[R.rguardado]||1));
   if(R.rarriba==='estantes')add('Estantes o alacenas arriba',R.rancho*.6*P.alacena*c[1]);
@@ -765,11 +777,13 @@ function calcular(){
  }
  const mueb=t;
  if(R.frente==='gola')add('Perfil de aluminio sin manijas',mueb*.08);
- if(R.herrajes==='suave')add('Cierre suave',mueb*.06);
- if(R.mesada==='granito'||R.mesada==='laminado'){const mm=R.tipo==='cocina'?+(R.pared*({recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1)).toFixed(1)+(R.forma==='isla'?1.5:0):+R.lmetros;add('Mesada '+(R.mesada==='granito'?'de granito ':'laminada ')+m(+mm.toFixed(1)),mm*P[R.mesada])}
+ if(suave)add('Cierre suave',R.tipo==='cocina'?mueb*.04+cs:mueb*.06);
+ if(R.tipo==='cocina')opciones('equipo').filter(o=>(R.equipo||[]).includes(o.v)).forEach(o=>add(o.t,EQUIPO[o.v]));
+ if(R.mesada==='laminado'){const mm=R.tipo==='cocina'?R.pared*({recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1)-.65*(+R.torre||0)+(R.forma==='isla'?1.5:0):+R.lmetros;add('Mesada laminada '+m(+Math.max(.6,mm).toFixed(1)),mm*P.laminado)}
+ if(R.mesada==='granito'){L.push(['Mesada de piedra','aparte']);N.push({texto:'Mesada de piedra (aparte: la cotiza el marmolero)',precio:0})}
  if(R.luz==='si')add('Luz LED',P.luz);
  if(R.retiro==='si')add('Retiro de muebles viejos',P.retiro);
- if(R.zona==='cerca')add('Flete y colocación',P.flete);else if(R.zona==='lejos')add('Flete y colocación',P.fleteLejos);else{L.push(['Flete y colocación','a consultar']);N.push({texto:'Flete y colocación (a consultar: falta el precio)',precio:0})}
+ if(R.zona==='cerca')add('Flete',P.flete);else if(R.zona==='lejos')add('Flete',P.fleteLejos);else{L.push(['Flete','a consultar']);N.push({texto:'Flete (a consultar: falta el precio)',precio:0})}
  return {L,N,flete:R.zona!=='otra',lo:r10(t*.9),hi:r10(t*1.15)};
 }
 
@@ -780,6 +794,7 @@ function leerMedida(k,t){let n=parseFloat(String(t).replace(',','.').replace(/[^
 function resumen(){
  const tq=Q.tipo.ops.find(o=>o.v===R.tipo);const out=['Mueble: '+(tq?tq.t:'')];
  flujo().slice(1).forEach(k=>{if(k==='modelo'){const x=modeloSel();if(x)out.push('Modelo: '+x.n+' (Campi)');return}
+  if(Q[k].multi){const e=opciones(k).filter(o=>(R[k]||[]).includes(o.v)).map(o=>o.t);out.push('Herrajes especiales: '+(e.join(', ')||'ninguno'));return}
   const o=opciones(k).find(o=>String(o.v)===String(R[k]))||(LIMITE[k]&&R[k]?{t:m(R[k])}:null);if(o)out.push(Q[k].q.replace(/[¿?]/g,'')+': '+o.t+(k==='medida'&&o.s?' '+o.s:''))});
  if(R.tono&&vis3d)out.push('Tono elegido: '+vis3d.m.TONOS[R.tono].n);
  return out;
@@ -828,9 +843,9 @@ function pintar(dir,igual3d){
    if(x)h+='<div class="precio"><small>Elegiste</small><strong>'+esc(x.n)+'</strong><small>'+esc(R.medida)+' '+(x.g==='espejo'?'cm':'cm de frente')+' · <a href="'+link3d(x)+'" target="_blank" rel="noopener" style="color:#f3d3ae">'+(x.d3?'verlo en 3D':'ver el modelo')+'</a></small></div>';
   }else{
    const r=calcular();
-   h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>'+(r.flete?'con materiales, armado, flete y colocación':'con materiales y armado; el flete y la colocación van aparte')+'</small></div>';
+   h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>'+(r.flete?'con materiales, armado, flete y colocación':'con materiales, armado y colocación; el flete va aparte')+'</small></div>';
    h+='<ul class="detalle">'+r.L.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></li>').join('')+'<li><span>Color</span><span>'+esc(R.tono&&vis3d?vis3d.m.TONOS[R.tono].n:(COLOR[R.color]||COLOR.blanco)[0])+'</span></li></ul>';
-   h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm. El precio final te lo pasamos después de medir.</p><p class="no-incluye">No incluye pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p>';
+   h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm y sin IVA. El precio final te lo pasamos después de medir.</p><p class="no-incluye">No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p>';
   }
   if(R.tipo!=='banio'&&!sin3d)h+='<p class="aprox3d">El 3D es una idea de cómo puede quedar: el dibujo final lo hacemos después de medir.</p>';
   h+='<button type="button" class="btn alt compartir" data-compartir>Compartir por WhatsApp</button>';
@@ -843,10 +858,11 @@ function pintar(dir,igual3d){
   h+='<h2 id="cot-q">'+esc(q.q)+'</h2>'+(q.sub?'<p class="sub">'+esc(q.sub)+'</p>':'');
   const cls=q.fotos?'ops dos':q.med?'ops medidas':q.dos?'ops dos':'ops';
   h+='<div class="'+cls+'" role="group" aria-labelledby="cot-q">'+ops.map((o,n)=>{
-   const sel=String(R[k])===String(o.v)?' elegida':'';
+   const on=q.multi?(R[k]||[]).includes(o.v):String(R[k])===String(o.v),sel=on?' elegida':'';
    if(q.fotos)return '<div class="op foto'+sel+'" role="button" tabindex="0" data-k="'+k+'" data-v="'+esc(o.v)+'"><img src="'+o.img+'" alt="" loading="lazy"><span><b>'+esc(o.t)+'</b><small>'+esc(medTxt(o.d3))+'</small></span><a href="'+link3d(o.d3)+'" target="_blank" rel="noopener" data-no>'+(o.d3.d3?'Ver en 3D ↗':'Ver modelo ↗')+'</a></div>';
-   return '<button type="button" class="op'+sel+'" data-k="'+k+'" data-v="'+esc(o.v)+'">'+(o.i?ico[o.i]:(q.med?'':'<span class="l">'+'ABCDEF'[n]+'</span>'))+'<span><b>'+esc(o.t)+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</span></button>';
+   return '<button type="button" class="op'+sel+'"'+(q.multi?' aria-pressed="'+on+'"':'')+' data-k="'+k+'" data-v="'+esc(o.v)+'">'+(o.i?ico[o.i]:(q.med?'':'<span class="l">'+'ABCDEF'[n]+'</span>'))+'<span><b>'+esc(o.t)+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</span></button>';
   }).join('')+'</div>';
+  if(q.multi)h+='<button type="button" class="btn seguir" data-seguir="'+k+'">'+((R[k]||[]).length?'Seguir':'Seguir sin sumar nada')+'</button>';
   if(LIMITE[k]){const propia=R[k]&&!ops.some(o=>o.v===R[k]);h+='<form class="exacta" data-exacta="'+k+'" novalidate><label>¿Sabés la medida? Escribila<input id="cot-exacta" inputmode="decimal" autocomplete="off" placeholder="Ej: 2,85 m" value="'+(propia?esc(String(R[k]).replace('.',',')):'')+'"></label><button class="btn" type="submit">Seguir</button></form>'}
   h+='<div class="cot-pie">'+(paso>0?'<button type="button" data-atras>‹ Volver</button>':'<span></span>')+(paso>0?'<button type="button" class="nose" data-reiniciar>Empezar de nuevo</button>':'')+'</div>';
  }
@@ -858,6 +874,11 @@ function pintar(dir,igual3d){
  if(dir&&card.innerHTML){card.classList.add(dir>0?'sale':'atras');ocupado=true;setTimeout(poner,280)}else poner();
 }
 
+/* Preguntas donde se puede elegir más de una: tocar marca o desmarca, y se avanza con «Seguir». */
+function marcar(b){
+ const k=b.dataset.k,v=b.dataset.v,l=R[k]||[],on=!l.includes(v);R[k]=on?l.concat(v):l.filter(x=>x!==v);
+ b.classList.toggle('elegida',on);b.setAttribute('aria-pressed',on);card.querySelector('[data-seguir]').textContent=R[k].length?'Seguir':'Seguir sin sumar nada';
+}
 function elegir(k,v,exacta){
  /* Un segundo toque mientras cambia la pregunta no cuenta: si no, se salteaba una. */
  if(ocupado)return;
@@ -868,7 +889,7 @@ function elegir(k,v,exacta){
  if(k==='tipo'&&prev!==o.v){R={tipo:o.v}}
  if(k==='btipo'&&prev!==o.v){delete R.modelo;delete R.medida}
  if(k==='modelo'&&prev!==o.v){delete R.medida;const x=modeloSel();if(x&&x.m.length===1)R.medida=x.m[0]}
- card.querySelectorAll('.op').forEach(b=>b.classList.toggle('elegida',b.dataset.v===String(v)));
+ if(!Q[k].multi)card.querySelectorAll('.op').forEach(b=>b.classList.toggle('elegida',b.dataset.v===String(v)));
  try{gtag('event','cotizador_paso',{paso:k,valor:String(o.v)})}catch(e){}
  paso++;
  if(flujo()[paso]==='medida'&&R.medida&&modeloSel().m.length===1)paso++;
@@ -921,7 +942,9 @@ card.addEventListener('submit',e=>{const f=e.target.closest('[data-exacta]');if(
 card.addEventListener('click',e=>{
  if(ocupado||e.target.closest('[data-no]'))return;
  if(e.target.closest('[data-compartir]')){compartir();return}
- const o=e.target.closest('.op');if(o){elegir(o.dataset.k,o.dataset.v);return}
+ const sg=e.target.closest('[data-seguir]');if(sg){const k=sg.dataset.seguir;elegir(k,R[k]||[],true);return}
+ const o=e.target.closest('.op');if(o&&Q[o.dataset.k].multi){marcar(o);return}
+ if(o){elegir(o.dataset.k,o.dataset.v);return}
  if(e.target.closest('[data-atras]')){paso=Math.max(0,paso-1);const f=flujo();if(f[paso]==='medida'&&modeloSel()&&modeloSel().m.length===1)paso--;pintar(-1);return}
  if(e.target.closest('[data-reiniciar]')){R={};paso=0;pintar(-1)}
 });
@@ -933,7 +956,7 @@ addEventListener('popstate',()=>{if(abierto&&location.hash!=='#cotizar')cerrar()
 /* /?tipo=cocina&pared=3…#cotizar (viene de /3d/): arranca con eso contestado. Sólo se aceptan opciones que existen. */
 function delEnlace(){
  const q=new URLSearchParams(location.search),t=q.get('tipo');if(!Object.hasOwn(ANCHO3D,t||''))return null;
- const r={tipo:t};FLUJO[t].slice(1).forEach(k=>{const v=q.get(k);if(v===null)return;const o=Q[k].ops.find(o=>String(o.v)===v);if(o)r[k]=o.v;else if(LIMITE[k]&&leerMedida(k,v)!==null)r[k]=leerMedida(k,v)});
+ const r={tipo:t};FLUJO[t].slice(1).forEach(k=>{const v=q.get(k);if(v===null||Q[k].multi)return;const o=Q[k].ops.find(o=>String(o.v)===v);if(o)r[k]=o.v;else if(LIMITE[k]&&leerMedida(k,v)!==null)r[k]=leerMedida(k,v)});
  const c=q.get('tono');if(Object.hasOwn(FAMILIA,c||'')){r.tono=c;r.color=FAMILIA[c]}
  return r;
 }
