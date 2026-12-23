@@ -217,13 +217,8 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
 .cot-band ol{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px}
 .cot-band li{display:flex;gap:12px;align-items:center}
 .cot-band li b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--wood);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:15px}
-.cot-mock{position:relative;background:var(--card);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:rotate(-2deg)}
-.cot-mock small{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sage)}
-.cot-mock .bar{height:5px;background:var(--line);border-radius:9px;margin:8px 0 14px}.cot-mock .bar i{display:block;height:100%;width:40%;background:var(--wood);border-radius:9px}
-.cot-mock h3{font-size:20px}
-.cot-mock div{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;font-weight:600;font-size:15px}
-.cot-mock div.on{border-color:var(--wood);background:#f7e8d8}
-@media(max-width:860px){.cot-band{grid-template-columns:1fr;padding:28px 22px}.cot-mock{display:none}}
+@media(max-width:860px){.cot-band{grid-template-columns:1fr;padding:28px 22px}}
+.cot-3d{position:relative;display:block;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}.cot-3d img{display:block;width:100%;height:auto}.cot-3d span{position:absolute;left:14px;bottom:14px;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;border-radius:999px;padding:9px 16px}
 /* baño */
 #banio{background:var(--card)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
@@ -303,8 +298,16 @@ body.cot-abierto{overflow:hidden}
 .listo{background:var(--sage2);border-radius:16px;padding:18px}.listo b{display:block;font:600 21px/1.25 Fraunces,serif;margin-bottom:6px}.listo p{margin:0;font-size:16px}
 .cot-ok{display:none;background:var(--sage2);border-radius:12px;padding:12px 14px;font-size:15px}
 @media(max-width:520px){.cot-card{padding:22px 16px 16px;border-radius:20px}.ops.dos{grid-template-columns:1fr 1fr}.op{padding:12px}.op svg{width:36px;height:36px}.ops.dos .op:not(.foto){flex-direction:column;align-items:flex-start;gap:8px}}
+/* cotizador con el mueble en 3D: al lado en la compu, arriba en el celular */
+#cot3d{display:none}
+#cot.con3d #cot3d{display:block}
+@media(min-width:900px){#cot.con3d .escena{gap:24px;align-items:stretch;padding:4px 24px 24px;max-width:1500px;margin:0 auto}#cot.con3d #cot3d{flex:1.35;min-width:0;height:calc(100svh - 92px);min-height:420px;position:sticky;top:64px}#cot.con3d .cot-card{flex:1;max-width:500px;align-self:center}}
+@media(max-width:899px){#cot.con3d .top{background:#2a221c;padding:8px 14px}#cot.con3d .escena{flex-direction:column;justify-content:flex-start;padding:0 10px 24px;gap:10px}#cot.con3d #cot3d{width:100%;flex:none;height:36svh;min-height:210px;position:sticky;top:54px;z-index:2;border-radius:18px}#cot.con3d.fin #cot3d{position:relative;top:0;height:46svh}#cot.con3d .escena:has(input:focus) #cot3d{position:relative;top:0}#cot.con3d .cot-card{padding-top:16px}#cot.con3d .cot-card h2{margin-top:10px}}
+#cot.con3d .escena:has(.grande){z-index:4}
+.aprox3d{font-size:13px;color:var(--ink2);margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){.cot-card,#cot .trazo path,.obra img{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/css/visor3d.css">
 </head>
 <body id="top">
 <header>
@@ -383,14 +386,10 @@ body.cot-abierto{overflow:hidden}
    <div>
     <span class="eyebrow">Cotizador online</span>
     <h2>¿Cuánto sale tu mueble?</h2>
-    <p>Elegís forma, medidas, puertas, cajones y color, y te mostramos un precio aproximado con el detalle de cada parte. Sin dejar tus datos.</p>
+    <p>Elegís forma, medidas, puertas, cajones y color, y el mueble se va armando en 3D: lo girás, le abrís las puertas y le cambiás el color. Al final ves el precio aproximado con el detalle. Sin dejar tus datos.</p>
     <button class="btn" type="button" data-cotizar>Empezar a cotizar</button>
    </div>
-   <div class="cot-mock" aria-hidden="true">
-    <small>COCINA</small><div class="bar" style="border:0;padding:0;margin:8px 0 14px"><i></i></div>
-    <h3>¿Qué forma tiene tu cocina?</h3>
-    <div>Recta, en una pared</div><div class="on">En L, en dos paredes</div><div>En U, en tres paredes</div>
-   </div>
+   <a class="cot-3d" href="/3d/"><img src="/fotos/cotizador-3d.webp" alt="Cocina en L dibujada en 3D, con sus medidas" width="1200" height="900" loading="lazy"><span>Girá esta cocina en 3D</span></a>
   </div>
  </div>
 </section>
@@ -537,7 +536,7 @@ body.cot-abierto{overflow:hidden}
   <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="1.5" fill="#c46a46"/><rect x="17" y="2" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="2" y="17" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="18.25" y="18.25" width="10.5" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Rummstack</span>
   <button class="salir" type="button" id="cot-salir">Salir ✕</button>
  </div>
- <div class="escena"><div class="cot-card" id="cot-card" aria-live="polite"></div></div>
+ <div class="escena"><div class="v3" id="cot3d"></div><div class="cot-card" id="cot-card" aria-live="polite"></div></div>
 </div>
 
 <script>
@@ -731,6 +730,7 @@ function opciones(k){
 }
 
 /* Sólo las respuestas de preguntas que siguen en el recorrido: si alguien vuelve atrás y cambia algo, lo que ya no aplica no suma. */
+const FAMILIA={blanco:'blanco',roble:'madera',nogal:'madera',grafito:'liso',negro:'liso'};
 const vigentes=()=>Object.fromEntries(flujo().filter(k=>k in R).map(k=>[k,R[k]]));
 function calcular(){
  const R=vigentes(),L=[],N=[];let t=0;const c=COLOR[R.color]||COLOR.blanco;
@@ -781,14 +781,44 @@ function resumen(){
  const tq=Q.tipo.ops.find(o=>o.v===R.tipo);const out=['Mueble: '+(tq?tq.t:'')];
  flujo().slice(1).forEach(k=>{if(k==='modelo'){const x=modeloSel();if(x)out.push('Modelo: '+x.n+' (Campi)');return}
   const o=opciones(k).find(o=>String(o.v)===String(R[k]))||(LIMITE[k]&&R[k]?{t:m(R[k])}:null);if(o)out.push(Q[k].q.replace(/[¿?]/g,'')+': '+o.t+(k==='medida'&&o.s?' '+o.s:''))});
+ if(R.tono&&vis3d)out.push('Tono elegido: '+vis3d.m.TONOS[R.tono].n);
  return out;
 }
+const enlace3d=()=>vis3d&&vis3d.m.hay3D(R)?'https://rummstack.com/3d/?'+vis3d.m.aEnlace({...vigentes(),tono:R.tono}):'';
 
 function trazar(){const f=flujo();const p=abierto?Math.min(1,(paso+(paso>=f.length?0:.35))/f.length):0;trazo.style.strokeDashoffset=String(1000*(1-p))}
 
-function pintar(dir){
+/* ---- El mueble en 3D, que se va armando con las respuestas. Se baja recién acá; si el celular no puede, el cotizador sigue igual que siempre. ---- */
+const ANCHO3D={cocina:'pared',placard:'pancho',lavadero:'lmetros',rack:'rancho',escritorio:'eancho',biblio:'bancho'};
+let vis3d=null,sin3d=false,pidiendo=null;
+const quitar3d=()=>{sin3d=true;cot.classList.remove('con3d','fin')};
+function bajar3d(){return pidiendo=pidiendo||import('/js/mueble3d.js').catch(quitar3d)}
+async function ver3d(){
+ const k=ANCHO3D[R.tipo],si=!sin3d&&!!(k&&R[k]);
+ if(k&&!sin3d)bajar3d();
+ cot.classList.toggle('con3d',si);cot.classList.toggle('fin',si&&paso>=flujo().length);
+ if(!si)return;
+ if(!vis3d){
+  const caja=$('#cot3d');if(!caja.firstChild)caja.innerHTML='<span class="v3-carga">Armando tu mueble en 3D…</span>';
+  const mod=await pidiendo;if(!mod||!abierto)return;
+  if(!vis3d)try{vis3d={m:mod,...mod.crearMandos(caja,{alTono:cambiarTono,alAgrandar:g=>{card.inert=g}})};try{gtag('event','cotizador_3d',{tipo:R.tipo})}catch(e){}}
+  catch(e){quitar3d();return}
+ }
+ if(!R[ANCHO3D[R.tipo]])return;
+ try{vis3d.armar({...vigentes(),tono:R.tono})}catch(e){quitar3d()}
+}
+/* Elegir el color en el 3D también contesta la pregunta del color y actualiza el precio. */
+function cambiarTono(t){
+ R.tono=t;R.color=FAMILIA[t];try{gtag('event','cotizador_3d_color',{valor:t})}catch(e){}
+ if(ocupado)return;
+ if(flujo()[paso]==='color')card.querySelectorAll('.op').forEach(b=>b.classList.toggle('elegida',b.dataset.v===R.color));
+ if(paso>=flujo().length&&!card.querySelector('.listo')){const C=['#cot-name','#cot-tel','#cot-loc'],d=C.map(s=>$(s).value),y=cot.scrollTop;pintar(0,true);C.forEach((s,i)=>{$(s).value=d[i]});cot.scrollTop=y}
+}
+
+function pintar(dir,igual3d){
  const f=flujo();trazar();
  const fin=paso>=f.length;
+ if(!igual3d)ver3d();
  let h='';
  if(fin){
   const x=R.tipo==='banio'?modeloSel():null;
@@ -799,9 +829,10 @@ function pintar(dir){
   }else{
    const r=calcular();
    h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>'+(r.flete?'con materiales, armado, flete y colocación':'con materiales y armado; el flete y la colocación van aparte')+'</small></div>';
-   h+='<ul class="detalle">'+r.L.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></li>').join('')+'<li><span>Color</span><span>'+esc((COLOR[R.color]||COLOR.blanco)[0])+'</span></li></ul>';
+   h+='<ul class="detalle">'+r.L.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></li>').join('')+'<li><span>Color</span><span>'+esc(R.tono&&vis3d?vis3d.m.TONOS[R.tono].n:(COLOR[R.color]||COLOR.blanco)[0])+'</span></li></ul>';
    h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm. El precio final te lo pasamos después de medir.</p><p class="no-incluye">No incluye pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p>';
   }
+  if(R.tipo!=='banio'&&!sin3d)h+='<p class="aprox3d">El 3D es una idea de cómo puede quedar: el dibujo final lo hacemos después de medir.</p>';
   h+='<button type="button" class="btn alt compartir" data-compartir>Compartir por WhatsApp</button>';
   h+='<form class="cot-form" id="cot-form" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><b>¿Querés el presupuesto exacto? Mandánoslo:</b><div class="row2"><label>Tu nombre<input id="cot-name" autocomplete="name" required></label><label>Tu celular<input id="cot-tel" type="tel" autocomplete="tel" required placeholder="11 2345 6789"></label></div><label>Localidad<input id="cot-loc" autocomplete="address-level2" placeholder="Ej: San Miguel"></label><button class="btn" type="submit">Pedir presupuesto exacto</button><p class="cot-ok" id="cot-ok" data-ok role="status"></p><small style="color:var(--ink2)">Usamos tus datos sólo para responderte. <a href="/privacy/" target="_blank" rel="noopener">Privacidad</a>.</small></form>';
   h+='<div class="cot-pie"><button type="button" data-atras>‹ Volver</button><button type="button" class="nose" data-reiniciar>Cotizar otro mueble</button></div>';
@@ -833,6 +864,7 @@ function elegir(k,v,exacta){
  const o=exacta?{v}:opciones(k).find(o=>String(o.v)===String(v));if(!o)return;
  ocupado=true;
  const prev=R[k];R[k]=o.v;
+ if(k==='color'&&R.tono&&FAMILIA[R.tono]!==o.v)delete R.tono;
  if(k==='tipo'&&prev!==o.v){R={tipo:o.v}}
  if(k==='btipo'&&prev!==o.v){delete R.modelo;delete R.medida}
  if(k==='modelo'&&prev!==o.v){delete R.medida;const x=modeloSel();if(x&&x.m.length===1)R.medida=x.m[0]}
@@ -850,16 +882,17 @@ function enviar(e){
  if(!celularOk($('#cot-tel')))return;
  const L=['Hola Rummstack, hice el cotizador de la web y quiero el presupuesto exacto.'].concat(resumen());
  const r=R.tipo!=='banio'?calcular():null;
+ if(enlace3d())L.push('Ver en 3D: '+enlace3d());
  if(r){L.push('Precio aproximado: entre '+$$p(r.lo)+' y '+$$p(r.hi))}
  L.push('Nombre: '+n);if(tel)L.push('Celular: '+tel);const loc=$('#cot-loc').value.trim();if(loc)L.push('Localidad: '+loc);
  const txt=L.join('\n');
  const mueble=(Q.tipo.ops.find(o=>o.v===R.tipo)||{t:''}).t;
- pedirPresupuesto($('#cot-form'),{origen:'cotizador',item:R.tipo,nombre:n,telefono:tel,localidad:loc,mueble,detalle:resumen().slice(1),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
+ pedirPresupuesto($('#cot-form'),{origen:'cotizador',item:R.tipo,nombre:n,telefono:tel,localidad:loc,mueble,detalle:resumen().slice(1).concat(enlace3d()?['Ver en 3D: '+enlace3d()]:[]),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
 }
 
 function compartir(){
  const r=R.tipo!=='banio'?calcular():null;
- const t=['Mirá lo que coticé en Rummstack:'].concat(resumen(),r?['Precio aproximado: entre '+$$p(r.lo)+' y '+$$p(r.hi)]:[],['https://rummstack.com/#cotizar']).join('\n');
+ const t=['Mirá lo que coticé en Rummstack:'].concat(resumen(),r?['Precio aproximado: entre '+$$p(r.lo)+' y '+$$p(r.hi)]:[],[enlace3d()?'Miralo en 3D: '+enlace3d():'https://rummstack.com/#cotizar']).join('\n');
  try{gtag('event','cotizador_compartir',{tipo:R.tipo})}catch(e){}
  open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
 }
@@ -874,7 +907,7 @@ function abrir(pre,ir){
  if(location.hash!=='#cotizar')history.pushState({cot:1},'','#cotizar');
  try{gtag('event','cotizador_abrir',{desde:pre&&pre.tipo||'web'})}catch(e){}
 }
-function cerrar(){abierto=false;fondo.forEach(x=>{x.inert=false});if(volverA&&volverA.focus)volverA.focus({preventScroll:true});cot.classList.remove('on');cot.hidden=true;document.body.classList.remove('cot-abierto');trazo.style.strokeDashoffset='1000'}
+function cerrar(){abierto=false;if(vis3d)vis3d.agrandar(false);cot.classList.remove('con3d','fin');fondo.forEach(x=>{x.inert=false});if(volverA&&volverA.focus)volverA.focus({preventScroll:true});cot.classList.remove('on');cot.hidden=true;document.body.classList.remove('cot-abierto');trazo.style.strokeDashoffset='1000'}
 function salir(){if(history.state&&history.state.cot)history.back();else{cerrar();history.replaceState(null,'',location.pathname)}}
 
 document.addEventListener('click',e=>{
@@ -894,10 +927,17 @@ card.addEventListener('click',e=>{
 });
 card.addEventListener('keydown',e=>{const o=e.target.closest('.op.foto');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();elegir(o.dataset.k,o.dataset.v)}});
 $('#cot-salir').addEventListener('click',salir);
-document.addEventListener('keydown',e=>{if(!abierto)return;if(e.key==='Escape')salir();
+document.addEventListener('keydown',e=>{if(!abierto)return;if(vis3d&&vis3d.grande()){if(e.key==='Escape')vis3d.agrandar(false);return}if(e.key==='Escape')salir();
  if(/^[a-f]$/i.test(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const ops=card.querySelectorAll('.op');const b=ops['abcdef'.indexOf(e.key.toLowerCase())];if(b)b.click()}});
 addEventListener('popstate',()=>{if(abierto&&location.hash!=='#cotizar')cerrar();else if(!abierto&&location.hash==='#cotizar')abrir()});
-if(location.hash==='#cotizar'){history.replaceState({cot:1},'','#cotizar');abrir()}
+/* /?tipo=cocina&pared=3…#cotizar (viene de /3d/): arranca con eso contestado. Sólo se aceptan opciones que existen. */
+function delEnlace(){
+ const q=new URLSearchParams(location.search),t=q.get('tipo');if(!Object.hasOwn(ANCHO3D,t||''))return null;
+ const r={tipo:t};FLUJO[t].slice(1).forEach(k=>{const v=q.get(k);if(v===null)return;const o=Q[k].ops.find(o=>String(o.v)===v);if(o)r[k]=o.v;else if(LIMITE[k]&&leerMedida(k,v)!==null)r[k]=leerMedida(k,v)});
+ const c=q.get('tono');if(Object.hasOwn(FAMILIA,c||'')){r.tono=c;r.color=FAMILIA[c]}
+ return r;
+}
+if(location.hash==='#cotizar'){const r=delEnlace();history.replaceState(null,'','/#cotizar');if(r){R=r;const f=flujo(),i=f.findIndex(k=>!(k in r));abrir(r,i<0?f.length:i)}else abrir()}
 }
 </script>
 </body>
