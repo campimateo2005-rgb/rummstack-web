@@ -444,7 +444,7 @@ body.cot-abierto{overflow:hidden}
    <button class="chip" type="button" data-g="" aria-pressed="true">Todos</button>
    <button class="chip" type="button" data-g="pie" aria-pressed="false">De pie</button>
    <button class="chip" type="button" data-g="aereo" aria-pressed="false">Colgados</button>
-   <button class="chip" type="button" data-g="alto" aria-pressed="false">Muebles altos</button>
+   <button class="chip" type="button" data-g="alto" aria-pressed="false">Para baños chicos</button>
    <button class="chip" type="button" data-g="espejo" aria-pressed="false">Espejos LED</button>
   </div>
   <div class="banio-grid" id="banio-grid"></div>
@@ -600,29 +600,30 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
 {
 const $=s=>document.querySelector(s);
 const CAMPI='https://amoblamientoscampi.com.ar';
-const IMG=f=>CAMPI+'/wp-content/uploads/'+f;
-/* Modelos de Campi (dic 2026). g: pie | aereo | alto | espejo. d3: línea del visor 3D de Campi (vacío = sin 3D, va a la ficha). */
+/* Copias achicadas en /fotos/banio: desde el servidor de Campi a veces no cargaban. */
+const IMG=id=>'/fotos/banio/'+id+'.webp';
+/* Modelos de Campi (dic 2026). g: pie | aereo | alto (compactos colgados, 45-50 cm) | espejo. d3: línea del visor 3D de Campi (vacío = sin 3D, va a la ficha). */
 const CAMPI_MODELOS=[
- {id:'deck',n:'Vanitory Deck',g:'pie',m:['60','80','100'],img:'Deck-100-gris-portada.webp',d3:'deck'},
- {id:'curve',n:'Vanitory Curve',g:'pie',m:['60','80','100'],img:'curve-blanco-portada.webp',d3:'curve'},
- {id:'iron',n:'Vanitory Iron',g:'pie',m:['50','60','80','100'],img:'banner-iron.webp',d3:'iron'},
- {id:'oak',n:'Vanitory Oak',g:'pie',m:['60','80'],img:'oak-portada.webp',d3:'oak'},
- {id:'folk',n:'Vanitory Folk',g:'pie',m:['60','90'],img:'folk-90-portada.webp',d3:'folk'},
- {id:'zamba-alto',n:'Vanitory Zamba Alto',g:'pie',m:['60','80'],img:'banner-zamba-alto.webp',d3:'zamba-alto'},
- {id:'tango_alto',n:'Vanitory Tango Alto',g:'pie',m:['50','60'],img:'tango-alto-portada-1.webp',d3:'tango-alto'},
- {id:'jazz',n:'Vanitory Jazz',g:'pie',m:['70','90'],img:'JAZZ-GRIS-RENDER-portada.webp',d3:''},
- {id:'circle',n:'Vanitory Circle',g:'aereo',m:['60','80'],img:'circle-portADO.webp',d3:'circle'},
- {id:'zamba-aereo',n:'Vanitory Zamba Aéreo',g:'aereo',m:['60','80'],img:'ZAMBA-60-PORTADA.webp',d3:'zamba-aereo'},
- {id:'tango-aereo',n:'Vanitory Tango Aéreo',g:'aereo',m:['50','60'],img:'TANGO-AEREO-PORTADA.webp',d3:'tango-aereo'},
- {id:'bossa',n:'Vanitory Bossa',g:'aereo',m:['60','80'],img:'BOSSA-80-PORTADDA.webp',d3:'bossa'},
- {id:'shape',n:'Mueble aéreo Shape',g:'alto',m:['45'],img:'SHAPE-45-PORTADA.webp',d3:'shape'},
- {id:'house',n:'Mueble aéreo House',g:'alto',m:['50'],img:'house-render-banner.webp',d3:'house'},
- {id:'espejo-led-circular',n:'Espejo LED circular',g:'espejo',m:['Ø 60','Ø 80'],img:'espejo-led-circular.webp',d3:''},
- {id:'espejo-led-punta-redondeada',n:'Espejo LED punta redondeada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],img:'espejo-led-punta-redondeada-1.webp',d3:''},
- {id:'espejo-led-punta-cuadrada',n:'Espejo LED punta cuadrada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],img:'banner-espejo-punta-cuadrada.webp',d3:''},
- {id:'espejo-led-ovalado',n:'Espejo LED ovalado',g:'espejo',m:['50 × 80'],img:'espejo-ovalado-led.webp',d3:''}
+ {id:'deck',n:'Vanitory Deck',g:'pie',m:['60','80','100'],d3:'deck'},
+ {id:'curve',n:'Vanitory Curve',g:'pie',m:['60','80','100'],d3:'curve'},
+ {id:'iron',n:'Vanitory Iron',g:'pie',m:['50','60','80','100'],d3:'iron'},
+ {id:'oak',n:'Vanitory Oak',g:'pie',m:['60','80'],d3:'oak'},
+ {id:'folk',n:'Vanitory Folk',g:'pie',m:['60','90'],d3:'folk'},
+ {id:'zamba-alto',n:'Vanitory Zamba Alto',g:'pie',m:['60','80'],d3:'zamba-alto'},
+ {id:'tango_alto',n:'Vanitory Tango Alto',g:'pie',m:['50','60'],d3:'tango-alto'},
+ {id:'jazz',n:'Vanitory Jazz',g:'pie',m:['70','90'],d3:''},
+ {id:'circle',n:'Vanitory Circle',g:'aereo',m:['60','80'],d3:'circle'},
+ {id:'zamba-aereo',n:'Vanitory Zamba Aéreo',g:'aereo',m:['60','80'],d3:'zamba-aereo'},
+ {id:'tango-aereo',n:'Vanitory Tango Aéreo',g:'aereo',m:['50','60'],d3:'tango-aereo'},
+ {id:'bossa',n:'Vanitory Bossa',g:'aereo',m:['60','80'],d3:'bossa'},
+ {id:'shape',n:'Mueble aéreo Shape',g:'alto',m:['45'],d3:'shape'},
+ {id:'house',n:'Mueble aéreo House',g:'alto',m:['50'],d3:'house'},
+ {id:'espejo-led-circular',n:'Espejo LED circular',g:'espejo',m:['Ø 60','Ø 80'],d3:''},
+ {id:'espejo-led-punta-redondeada',n:'Espejo LED punta redondeada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],d3:''},
+ {id:'espejo-led-punta-cuadrada',n:'Espejo LED punta cuadrada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],d3:''},
+ {id:'espejo-led-ovalado',n:'Espejo LED ovalado',g:'espejo',m:['50 × 80'],d3:''}
 ];
-const GRUPO={pie:'De pie',aereo:'Colgado',alto:'Mueble alto',espejo:'Espejo LED'};
+const GRUPO={pie:'De pie',aereo:'Colgado',alto:'Compacto, colgado',espejo:'Espejo LED'};
 const link3d=x=>x.d3?CAMPI+'/3d/?linea='+x.d3:CAMPI+'/'+x.id+'/';
 const medTxt=x=>x.g==='espejo'?x.m.join(', ')+' cm':x.m.join(', ')+' cm de frente';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -635,7 +636,7 @@ function pintarBanio(g){
  /* De entrada, uno de cada tipo: la lista entera se abre con el botón. */
  const V=g||todos?L:['deck','circle','shape','espejo-led-circular'].map(id=>L.find(x=>x.id===id));
  mas.hidden=V.length===L.length;mas.style.display=mas.hidden?'none':'';mas.textContent='Ver los '+L.length+' modelos';
- grid.innerHTML=V.map(x=>'<article class="bm"><img src="'+IMG(x.img)+'" alt="'+esc(x.n)+' de Campi" loading="lazy" width="400" height="400"><div class="in"><h3>'+esc(x.n.replace(/^(Vanitory|Mueble aéreo) /,''))+'</h3><p>'+GRUPO[x.g]+' · '+esc(medTxt(x))+'</p><div class="acc"><a class="btn alt" href="'+link3d(x)+'" target="_blank" rel="noopener">'+(x.d3?'Ver en 3D':'Ver modelo')+'</a><button class="btn" type="button" data-banio="'+x.id+'">Pedir precio</button></div></div></article>').join('');
+ grid.innerHTML=V.map(x=>'<article class="bm"><img src="'+IMG(x.id)+'" alt="'+esc(x.n)+' de Campi" loading="lazy" width="400" height="400"><div class="in"><h3>'+esc(x.n.replace(/^(Vanitory|Mueble aéreo) /,''))+'</h3><p>'+GRUPO[x.g]+' · '+esc(medTxt(x))+'</p><div class="acc"><a class="btn alt" href="'+link3d(x)+'" target="_blank" rel="noopener">'+(x.d3?'Ver en 3D':'Ver modelo')+'</a><button class="btn" type="button" data-banio="'+x.id+'">Pedir precio</button></div></div></article>').join('');
 }
 if(grid){pintarBanio('');
  document.querySelectorAll('#banio .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#banio .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));grupo=b.dataset.g;pintarBanio(grupo)}));
@@ -709,7 +710,7 @@ const Q={
  bcoloca:{q:'¿Te lo colocamos?',ops:[{v:'si',t:'Sí, con colocación',s:'Lo llevamos y lo instalamos'},{v:'no',t:'No, sólo el mueble'}]},
  color:{q:'¿De qué color?',dos:1,ops:[{v:'blanco',t:'Blanco',i:'cBlanco'},{v:'madera',t:'Madera',s:'Nogal o roble',i:'cMadera'},{v:'liso',t:'Gris o negro',i:'cLiso'},{v:'nose',t:'No sé',s:'Que me asesoren',i:'cNose'}]},
  zona:{q:'¿Dónde es?',sub:'Para calcular el flete y la colocación.',ops:[{v:'cerca',t:'Zona norte u oeste',s:'San Miguel, Pilar, Moreno, Tigre, San Isidro…'},{v:'lejos',t:'CABA o resto del GBA'},{v:'otra',t:'Otra zona',s:'Te decimos si llegamos'}]},
- btipo:{q:'¿Qué buscás para el baño?',ops:[{v:'pie',t:'Vanitory de pie',s:'Apoyado en el piso'},{v:'aereo',t:'Vanitory colgado',s:'Flotante, amurado a la pared'},{v:'alto',t:'Mueble alto',s:'Para arriba del inodoro o al costado'},{v:'espejo',t:'Espejo con luz LED'}]},
+ btipo:{q:'¿Qué buscás para el baño?',ops:[{v:'pie',t:'Vanitory de pie',s:'Apoyado en el piso'},{v:'aereo',t:'Vanitory colgado',s:'Flotante, amurado a la pared'},{v:'alto',t:'Vanitory compacto',s:'Colgado y angosto, para baños chicos o toilettes'},{v:'espejo',t:'Espejo con luz LED'}]},
  modelo:{q:'¿Cuál te gusta más?',sub:'Tocá «Ver en 3D» para girarlo y cambiarle el color.',dos:1,fotos:1},
  medida:{q:'¿Qué medida?',med:1}
 };
@@ -724,7 +725,7 @@ const r10=n=>Math.round(n/10000)*10000;
 function modeloSel(){return CAMPI_MODELOS.find(x=>x.id===R.modelo)}
 
 function opciones(k){
- if(k==='modelo')return CAMPI_MODELOS.filter(x=>x.g===R.btipo).map(x=>({v:x.id,t:x.n.replace(/^(Vanitory|Mueble aéreo|Espejo LED) /,''),img:IMG(x.img),d3:x}));
+ if(k==='modelo')return CAMPI_MODELOS.filter(x=>x.g===R.btipo).map(x=>({v:x.id,t:x.n.replace(/^(Vanitory|Mueble aéreo|Espejo LED) /,''),img:IMG(x.id),d3:x}));
  if(k==='medida'){const x=modeloSel();return x?x.m.map(v=>({v,t:v,s:x.g==='espejo'?'cm':'cm de frente'})):[]}
  return Q[k].ops;
 }
