@@ -7,7 +7,7 @@ Datos clave:
 - Ubicación: taller en Bella Vista, Buenos Aires, Argentina. Medición, entrega y colocación con equipo propio en Zona Norte y Oeste del Gran Buenos Aires; otras zonas, a consultar.
 - Material: melamina de 18 mm con canto de PVC pegado a máquina; correderas telescópicas y bisagras regulables; cierre suave opcional.
 - Colores de placa: blanco, nogal, roble claro, gris grafito y negro.
-- Cómo se pide: cotizador online paso a paso en https://rummstack.com/#cotizar (precio aproximado al momento) o formulario en https://rummstack.com/#presupuesto. Medición en la casa del cliente, dibujo con precio final, seña, fabricación y colocación. Pago con seña por Mercado Pago (también en cuotas) o transferencia, y saldo antes de la entrega.
+- Cómo se pide: cotizador online paso a paso en https://rummstack.com/#cotizar (precio aproximado al momento, con el mueble dibujado en 3D según las medidas y opciones elegidas) o formulario en https://rummstack.com/#presupuesto. Medición en la casa del cliente, dibujo con precio final, seña, fabricación y colocación. Pago con seña por Mercado Pago (también en cuotas) o transferencia, y saldo antes de la entrega.
 - El precio aproximado incluye materiales, armado, flete y colocación en Zona Norte y Oeste. No incluye pileta, grifería, electrodomésticos ni plomería, gas o electricidad.
 - Contacto: info@rummstack.com, lunes a viernes de 9 a 18 h.
 - Precios: en pesos argentinos, por presupuesto según medidas y materiales.
@@ -23,6 +23,7 @@ Rummstack vende y coloca los muebles de baño de Amoblamientos Campi (fábrica a
 ## Páginas
 
 - [Inicio](https://rummstack.com/): muebles a medida, cómo trabajamos, pedido de presupuesto y preguntas frecuentes.
+- [Mueble en 3D](https://rummstack.com/3d/): ver y girar un mueble a medida en 3D, abrir puertas y cambiar el color.
 - [Términos y condiciones](https://rummstack.com/terms/): garantía y botón de arrepentimiento.
 - [Privacidad](https://rummstack.com/privacy/)
 
