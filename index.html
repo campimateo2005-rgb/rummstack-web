@@ -20,8 +20,8 @@
 <meta property="og:description" content="Cocinas, placares, lavaderos y muebles a medida, hechos en nuestro taller de Bella Vista y entregados en menos de dos semanas.">
 <meta property="og:url" content="https://rummstack.com/">
 <meta property="og:image" content="https://rummstack.com/fotos/medida-cocina.jpg">
-<meta property="og:image:width" content="1225">
-<meta property="og:image:height" content="919">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="Cocina en L en roble claro y blanco (imagen ilustrativa)">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,7 +114,8 @@ h2{font-size:clamp(28px,4.2vw,40px)}
 h3{font-size:21px}
 p{margin:0 0 1em}
 a{color:var(--wood2)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:root{--lado:clamp(20px,4vw,88px)}
+.wrap{max-width:1960px;margin:0 auto;padding:0 var(--lado)}
 section{padding:64px 0}
 .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:10px}
 .lead{font-size:19px;color:var(--ink2);max-width:640px}
@@ -172,6 +173,7 @@ nav .btn{padding:9px 18px;font-size:15px;color:#fff}
 .mat-lista li{counter-increment:m;position:relative;padding-left:52px;color:var(--ink2);font-size:16px}
 .mat-lista li::before{content:counter(m);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--wood);color:var(--wood2);font:600 16px/31px Fraunces,serif;text-align:center}
 .mat-lista strong{display:block;color:var(--ink);font-size:18px}
+.canal{margin-top:56px}.canal h3{font-size:clamp(24px,2.2vw,38px)}.canal p{color:var(--ink2)}
 .col-t{margin:44px 0 14px}
 .colores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;font-weight:600;font-size:15px}
 .colores span{display:block;aspect-ratio:3/2;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(47,39,33,.14);margin-bottom:8px}
@@ -307,6 +309,29 @@ body.cot-abierto{overflow:hidden}
 #cot.con3d .escena:has(.grande){z-index:4}
 .aprox3d{font-size:13px;color:var(--ink2);margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){.cot-card,#cot .trazo path,.obra img{transition:none!important}html{scroll-behavior:auto}}
+/* compu: la página ocupa todo el ancho; los textos crecen un poco para acompañar */
+@media(min-width:1100px){
+ body{font-size:18px}
+ section{padding:84px 0}
+ h1{font-size:clamp(54px,4.6vw,88px)}h2{font-size:clamp(38px,3vw,56px)}
+ .lead{font-size:clamp(19px,1.35vw,24px);max-width:38em}
+ header .wrap{height:76px}[id]{scroll-margin-top:76px}
+ nav,.menu{gap:clamp(22px,2.4vw,44px)}nav a{font-size:17px}
+ .hero{padding:0 0 28px}
+ .hero .wrap:not(.datos){max-width:none;margin:0;padding-right:0;padding-left:max(var(--lado),calc((100vw - 1960px)/2 + var(--lado)));grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4vw,80px)}
+ .hero .art{border-radius:0 0 0 36px;aspect-ratio:auto;height:clamp(520px,calc(100vh - 220px),860px)}
+ .hero .wrap.datos{margin-top:36px}
+ .datos b{font-size:26px}.datos span{font-size:17px}
+ .obras{gap:clamp(18px,1.6vw,32px);margin-top:36px}
+ .obra-t{padding:20px 24px 22px}.obra b{font-size:24px}.obra small,.obra i{font-size:17px}
+ .steps{gap:clamp(24px,3vw,60px)}.steps p{font-size:17px}
+ .cot-band{padding:clamp(44px,4.5vw,88px)}
+ .mat{gap:clamp(40px,5vw,100px);grid-template-columns:1.2fr .8fr}.mat.canal{grid-template-columns:.8fr 1.2fr;margin-top:84px}.canal p{font-size:19px}.mat-lista li{font-size:18px}.mat-lista strong{font-size:21px}
+ .colores span{aspect-ratio:2/1}
+ .banio-grid{grid-template-columns:repeat(4,1fr);gap:22px}.banio-grid:has(.bm:nth-child(7)){grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+ .pedido{grid-template-columns:.9fr 1.1fr;gap:clamp(44px,6vw,120px)}.pedido form{padding:32px}
+ #preguntas .wrap{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);column-gap:clamp(40px,6vw,120px)}
+}
 </style>
 <link rel="stylesheet" href="/css/visor3d.css">
 </head>
@@ -341,7 +366,7 @@ body.cot-abierto{overflow:hidden}
    </div>
    <p class="agenda"><i></i><span><b>Ya tomamos pedidos.</b> Primeras entregas en febrero de 2027.</span></p>
   </div>
-  <div class="art"><img src="/fotos/medida-cocina.webp" srcset="/fotos/medida-cocina-640.webp 640w, /fotos/medida-cocina.webp 1225w" sizes="(max-width:860px) 92vw, 520px" alt="Cocina a medida en L, en roble claro y blanco" width="1225" height="919" fetchpriority="high"></div>
+  <div class="art"><img src="/fotos/portada-cocina-1600.webp" srcset="/fotos/portada-cocina-960.webp 960w, /fotos/portada-cocina-1600.webp 1600w, /fotos/portada-cocina-2400.webp 2400w" sizes="(max-width:860px) 92vw, (min-width:1100px) 85vw, 60vw" alt="Cocina a medida en L, en roble claro y blanco, sin manijas ni perfiles de aluminio" width="2400" height="1350" fetchpriority="high"></div>
  </div>
  <div class="wrap datos">
   <div><b>18 mm</b><span>de placa, con canto de PVC pegado a máquina</span></div>
@@ -356,12 +381,12 @@ body.cot-abierto{overflow:hidden}
   <h2>Elegí el mueble y mirá cuánto sale</h2>
   <p class="lead">Tocá el que más se parece a lo que buscás. Son unas preguntas cortas y no hace falta que tengas las medidas exactas.</p>
   <div class="obras">
-   <button type="button" class="obra" data-cotizar="cocina"><img src="/fotos/medida-cocina.webp" srcset="/fotos/medida-cocina-640.webp 640w, /fotos/medida-cocina.webp 1225w" sizes="(max-width:640px) 50vw, 360px" alt="Cocina en L en roble claro y blanco, con mesada de granito" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Cocinas</b><small>Bajo mesada, alacenas y torres</small><i>Ver precio aproximado</i></span></button>
-   <button type="button" class="obra" data-cotizar="placard"><img src="/fotos/medida-placard.webp" srcset="/fotos/medida-placard-640.webp 640w, /fotos/medida-placard.webp 1225w" sizes="(max-width:640px) 50vw, 360px" alt="Placard de pared a pared con puertas corredizas e interior nogal" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Placares y vestidores</b><small>De pared a pared y hasta el techo</small><i>Ver precio aproximado</i></span></button>
-   <button type="button" class="obra" data-cotizar="lavadero"><img src="/fotos/medida-lavadero.webp" srcset="/fotos/medida-lavadero-640.webp 640w, /fotos/medida-lavadero.webp 1225w" sizes="(max-width:640px) 50vw, 360px" alt="Mueble de lavadero con lugar para el lavarropas y alacenas gris grafito" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Lavaderos</b><small>Con el hueco justo para el lavarropas</small><i>Ver precio aproximado</i></span></button>
-   <button type="button" class="obra" data-cotizar="rack"><img src="/fotos/medida-rack.webp" srcset="/fotos/medida-rack-640.webp 640w, /fotos/medida-rack.webp 1225w" sizes="(max-width:640px) 50vw, 360px" alt="Rack de TV en roble claro con estantes y dos puertas" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Racks y living</b><small>El largo que pida tu pared</small><i>Ver precio aproximado</i></span></button>
-   <button type="button" class="obra" data-cotizar="biblio"><img src="/fotos/medida-biblioteca.webp" srcset="/fotos/medida-biblioteca-640.webp 640w, /fotos/medida-biblioteca.webp 1225w" sizes="(max-width:640px) 50vw, 360px" alt="Biblioteca de piso a techo alrededor de una puerta, con escritorio integrado" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Bibliotecas y escritorios</b><small>Hasta alrededor de una puerta</small><i>Ver precio aproximado</i></span></button>
-   <button type="button" class="obra" data-cotizar="placard"><img src="/fotos/medida-placard-infantil.webp" srcset="/fotos/medida-placard-infantil-640.webp 640w, /fotos/medida-placard-infantil.webp 1225w" sizes="(max-width:640px) 50vw, 360px" alt="Placard para dormitorio infantil con frentes verde salvia" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Dormitorios de chicos</b><small>Lugar para ropa y juguetes</small><i>Ver precio aproximado</i></span></button>
+   <button type="button" class="obra" data-cotizar="cocina"><img src="/fotos/medida-cocina.webp" srcset="/fotos/medida-cocina-640.webp 640w, /fotos/medida-cocina.webp 1200w" sizes="(max-width:640px) 50vw, 32vw" alt="Cocina en L en roble claro y blanco, con mesada de granito" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Cocinas</b><small>Bajo mesada, alacenas y torres</small><i>Ver precio aproximado</i></span></button>
+   <button type="button" class="obra" data-cotizar="placard"><img src="/fotos/medida-placard.webp" srcset="/fotos/medida-placard-640.webp 640w, /fotos/medida-placard.webp 1200w" sizes="(max-width:640px) 50vw, 32vw" alt="Placard de pared a pared con puertas corredizas e interior nogal" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Placares y vestidores</b><small>De pared a pared y hasta el techo</small><i>Ver precio aproximado</i></span></button>
+   <button type="button" class="obra" data-cotizar="lavadero"><img src="/fotos/medida-lavadero.webp" srcset="/fotos/medida-lavadero-640.webp 640w, /fotos/medida-lavadero.webp 1200w" sizes="(max-width:640px) 50vw, 32vw" alt="Mueble de lavadero con lugar para el lavarropas y alacenas gris grafito" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Lavaderos</b><small>Con el hueco justo para el lavarropas</small><i>Ver precio aproximado</i></span></button>
+   <button type="button" class="obra" data-cotizar="rack"><img src="/fotos/medida-rack.webp" srcset="/fotos/medida-rack-640.webp 640w, /fotos/medida-rack.webp 1225w" sizes="(max-width:640px) 50vw, 32vw" alt="Rack de TV en roble claro con estantes y dos puertas" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Racks y living</b><small>El largo que pida tu pared</small><i>Ver precio aproximado</i></span></button>
+   <button type="button" class="obra" data-cotizar="biblio"><img src="/fotos/medida-biblioteca.webp" srcset="/fotos/medida-biblioteca-640.webp 640w, /fotos/medida-biblioteca.webp 1225w" sizes="(max-width:640px) 50vw, 32vw" alt="Biblioteca de piso a techo alrededor de una puerta, con escritorio integrado" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Bibliotecas y escritorios</b><small>Hasta alrededor de una puerta</small><i>Ver precio aproximado</i></span></button>
+   <button type="button" class="obra" data-cotizar="placard"><img src="/fotos/medida-placard-infantil.webp" srcset="/fotos/medida-placard-infantil-640.webp 640w, /fotos/medida-placard-infantil.webp 1200w" sizes="(max-width:640px) 50vw, 32vw" alt="Placard para dormitorio infantil con frentes verde salvia" width="1225" height="919" loading="lazy"><span class="obra-t"><b>Dormitorios de chicos</b><small>Lugar para ropa y juguetes</small><i>Ver precio aproximado</i></span></button>
   </div>
   <p class="nota-vid">Fotos ilustrativas. ¿Buscás otra cosa? <a href="#presupuesto">Contanos tu idea</a>.</p>
  </div>
@@ -401,7 +426,7 @@ body.cot-abierto{overflow:hidden}
   <h2>Lo que no se ve en la foto</h2>
   <p class="lead">Dos muebles iguales por fuera pueden durar muy distinto. Esto es lo que lleva el tuyo.</p>
   <div class="mat">
-   <div class="mat-foto"><img src="/fotos/medida-cajon.webp" srcset="/fotos/medida-cajon-640.webp 640w, /fotos/medida-cajon.webp 1225w" sizes="(max-width:860px) 92vw, 560px" alt="Cajón de cocina abierto: placa de 18 mm, canto, corredera telescópica y organizador de cubiertos" width="1225" height="919" loading="lazy">
+   <div class="mat-foto"><img src="/fotos/medida-cajon.webp" srcset="/fotos/medida-cajon-640.webp 640w, /fotos/medida-cajon.webp 1225w" sizes="(max-width:860px) 92vw, 55vw" alt="Cajón de cocina abierto: placa de 18 mm, canto, corredera telescópica y organizador de cubiertos" width="1225" height="919" loading="lazy">
     <i style="left:74%;top:69%">1</i><i style="left:50.5%;top:71%">2</i><i style="left:33%;top:63%">3</i><i style="left:47%;top:42%">4</i></div>
    <ol class="mat-lista">
     <li><strong>Placa de 18 mm</strong>Melamina gruesa, para que los estantes no se venzan y los tornillos agarren bien.</li>
@@ -409,6 +434,12 @@ body.cot-abierto{overflow:hidden}
     <li><strong>Correderas telescópicas</strong>El cajón corre suave aunque esté cargado. Si querés, con cierre suave.</li>
     <li><strong>Interior a tu medida</strong>Cajones, estantes, barrales y divisiones según lo que vas a guardar.</li>
    </ol>
+  </div>
+  <div class="mat canal">
+   <div><h3>Sin manijas y sin aluminio</h3>
+    <p>Los frentes se abren desde un canal hundido, hecho con la misma placa y el mismo color que el mueble. Queda todo de un solo material, sin perfiles metálicos que corten la vista.</p>
+    <p>¿Preferís manijas? También: lo elegís en el cotizador.</p></div>
+   <div class="mat-foto"><img src="/fotos/medida-canal.webp" srcset="/fotos/medida-canal-640.webp 640w, /fotos/medida-canal.webp 1200w" sizes="(max-width:860px) 92vw, 55vw" alt="Cajonera de cocina en roble claro con canal de la misma placa en lugar de manijas" width="1200" height="900" loading="lazy"></div>
   </div>
   <h3 class="col-t">Colores</h3>
   <ul class="colores">
@@ -454,10 +485,10 @@ body.cot-abierto{overflow:hidden}
 </section>
 
 <section id="preguntas">
- <div class="wrap" style="max-width:820px">
-  <span class="eyebrow">Preguntas frecuentes</span>
-  <h2>Antes de encargar</h2>
-  <div style="margin-top:22px">
+ <div class="wrap">
+  <div><span class="eyebrow">Preguntas frecuentes</span>
+  <h2>Antes de encargar</h2></div>
+  <div class="faq">
    <details><summary>¿Cuánto sale un mueble a medida?</summary><p>Depende de las medidas, el color y lo que lleve. En el cotizador online respondés unas preguntas y ves un precio aproximado al momento; el precio final te lo pasamos después de medir.</p></details>
    <details><summary>¿Qué incluye el precio y qué no?</summary><p>El precio aproximado incluye materiales, armado, flete y colocación en nuestra zona, y la mesada laminada si la elegís. No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p></details>
    <details><summary>¿Cuánto tarda?</summary><p>Te contestamos en el día hábil. Con la medida tomada, el diseño aprobado y la seña, lo fabricamos y entregamos en menos de dos semanas. Las primeras entregas son en febrero de 2027. Si lleva mesada de granito, la hace un marmolero sobre el mueble ya colocado y suma unos días.</p></details>
@@ -699,7 +730,7 @@ const Q={
  balto:{q:'¿Qué alto?',ops:[{v:1,t:'Bajo',s:'Hasta 1 m, tipo rack o aparador'},{v:1.8,t:'Mediano',s:'Hasta 1,80 m'},{v:2.5,t:'De piso a techo',s:'Unos 2,50 m'}]},
  bpuertas:{q:'¿Con puertas o abierto?',ops:[{v:'abierta',t:'Abierto',s:'Sólo estantes'},{v:'abajo',t:'Puertas abajo',s:'Estantes arriba y guardado abajo'},{v:'todas',t:'Todo con puertas'}]},
  cajones:{q:'¿Cuántos cajones querés?',sub:'Los cajones son más cómodos que las puertas, pero suman.',ops:[{v:'pocos',t:'Pocos',s:'Casi todo con puertas'},{v:'cajonera',t:'Una cajonera',s:'3 o 4 cajones juntos'},{v:'muchos',t:'Muchos cajones',s:'Más cajones que puertas'}]},
- frente:{q:'¿Cómo querés abrir puertas y cajones?',ops:[{v:'manijas',t:'Con manijas',s:'Las elegimos juntos'},{v:'gola',t:'Sin manijas, con perfil de aluminio',s:'Se ve todo liso, más moderno'},{v:'nose',t:'No sé, que me asesoren'}]},
+ frente:{q:'¿Cómo querés abrir puertas y cajones?',ops:[{v:'manijas',t:'Con manijas',s:'Las elegimos juntos'},{v:'gola',t:'Sin manijas, con canal de madera',s:'Hecho con la misma placa: se ve todo liso, sin aluminio'},{v:'nose',t:'No sé, que me asesoren'}]},
  herrajes:{q:'¿Querés cierre suave?',sub:'Bisagras y correderas que frenan solas: no golpean.',ops:[{v:'suave',t:'Sí, cierre suave',s:'Lo que más recomendamos'},{v:'comun',t:'No, herrajes comunes'}]},
  mesada:{q:'¿Necesitás mesada?',sub:'La de piedra la cotiza y la coloca un marmolero, después de los muebles.',ops:[{v:'granito',t:'Sí, de piedra',s:'Granito o cuarzo, con precio aparte'},{v:'laminado',t:'Sí, laminada',s:'Más económica'},{v:'no',t:'No, ya tengo o la consigo yo'}]},
  equipo:{q:'¿Le sumamos herrajes especiales?',sub:'Podés elegir más de uno, o ninguno.',multi:1,ops:[{v:'magic',t:'Esquinero con canastos',s:'Salen hacia afuera y se aprovecha el rincón'},{v:'despensa',t:'Despensa extraíble',s:'Una columna angosta que sale entera'},{v:'tachos',t:'Tachos de basura extraíbles',s:'Escondidos en el bajo mesada'},{v:'especiero',t:'Especiero extraíble',s:'Para aceites y condimentos, al lado del anafe'},{v:'elevable',t:'Puerta que abre hacia arriba',s:'En una alacena, queda abierta sola'}]},
@@ -776,7 +807,7 @@ function calcular(){
   add('Mueble de '+m(R.bancho)+' × '+m(R.balto),fr*P.interior*k*c[1]);
  }
  const mueb=t;
- if(R.frente==='gola')add('Perfil de aluminio sin manijas',mueb*.08);
+ if(R.frente==='gola')add('Canal de la misma placa, sin manijas',mueb*.08);
  if(suave)add('Cierre suave',R.tipo==='cocina'?mueb*.04+cs:mueb*.06);
  if(R.tipo==='cocina')opciones('equipo').filter(o=>(R.equipo||[]).includes(o.v)).forEach(o=>add(o.t,EQUIPO[o.v]));
  if(R.mesada==='laminado'){const mm=R.tipo==='cocina'?R.pared*({recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1)-.65*(+R.torre||0)+(R.forma==='isla'?1.5:0):+R.lmetros;add('Mesada laminada '+m(+Math.max(.6,mm).toFixed(1)),mm*P.laminado)}

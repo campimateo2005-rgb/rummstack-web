@@ -207,20 +207,24 @@ function fundir(G) {
 }
 
 /* ---- Armado ---- */
-const E = 1.8, LUZ = .2; // espesor de placa y luz de cada lado del frente
+const E = 1.8, CANAL = 4, LUZ = .2; // espesor de placa y luz de cada lado del frente
 function taller(R) {
   const raiz = new T.Group(), moviles = [], cotas = [], frente = M.tono(tonoDe(R)), gola = R.frente === 'gola';
   const grupo = (x = 0, y = 0, z = 0, giro = 0, de = raiz) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = giro; de.add(g); return g; };
 
+  /* Canal hundido de la misma placa, con la sombra que le hace lo que tiene arriba */
+  const canal = (G, x, y, w, z, mat) => { caja(G, w, CANAL + LUZ, .6, x, y, z - .5, mat, { canto: 0, acostada: true }); caja(G, w, 1.5, .1, x, y + CANAL + LUZ - 1.5, z + .1, M.oscuro(), { canto: 0 }); };
   /* tir: dónde se agarra ('arriba', 'abajo', 'lado') */
   function puerta(G, x, y, w, h, z, { der = false, tir = 'arriba', mat = frente, espejo = false } = {}) {
     const P = grupo(der ? x + w - LUZ : x + LUZ, y, z, 0, G), a = w - 2 * LUZ, b = h - 2 * LUZ, x0 = der ? -a : 0;
-    caja(P, a, b, E, x0, LUZ, 0, mat);
+    // Sin manijas: el frente se acorta y deja a la vista un canal hundido de la misma placa, por donde se agarra.
+    const cl = gola && tir === 'lado' ? CANAL / 2 : 0, cv = gola && tir !== 'lado' ? CANAL : 0;
+    caja(P, a - cl, b - cv, E, x0 + (der ? cl : 0), LUZ + (tir === 'abajo' ? cv : 0), 0, mat);
     if (espejo) caja(P, a - 6, b - 6, .5, x0 + 3, LUZ + 3, E, M.espejo(), { canto: 0 });
     const xl = der ? x0 : x0 + a;
     if (gola) {
-      if (tir === 'lado') caja(P, 2.4, b, .5, der ? xl : xl - 2.4, LUZ, E, M.alu(), { canto: 0 });
-      else caja(P, a, 2.4, .5, x0, tir === 'arriba' ? LUZ + b - 2.4 : LUZ, E, M.alu(), { canto: 0 });
+      if (tir === 'lado') caja(G, CANAL / 2 + LUZ, h, .6, der ? x : x + w - CANAL / 2 - LUZ, y, z - .5, frente, { canto: 0 });
+      else canal(G, x, tir === 'arriba' ? y + h - CANAL - LUZ : y, w, z, mat);
     } else {
       const largo = tir === 'lado' ? Math.min(32, b * .3) : Math.min(16, b * .4), xm = der ? xl + 4 : xl - 5;
       const ym = tir === 'arriba' ? LUZ + b - largo - 5 : tir === 'abajo' ? LUZ + 5 : Math.max(LUZ + 5, Math.min(100 - y, LUZ + b - largo - 5) - largo / 2);
@@ -234,11 +238,11 @@ function taller(R) {
     puerta(G, x, y, w / 2, h, z, o); puerta(G, x + w / 2, y, w / 2, h, z, { ...o, der: true, espejo: false });
   }
   function cajon(G, x, y, w, h, z, prof, mat = frente) {
-    const C = grupo(x, y, z, 0, G), a = w - 2 * LUZ, b = h - 2 * LUZ, d = Math.min(prof - 4, 50), ch = Math.max(5, b - 7), i = M.interior();
-    caja(C, a, b, E, LUZ, LUZ, 0, mat, { acostada: false });
+    const C = grupo(x, y, z, 0, G), a = w - 2 * LUZ, b = h - 2 * LUZ, d = Math.min(prof - 4, 50), ch = Math.max(5, b - (gola ? 10 : 7)), i = M.interior();
+    caja(C, a, gola ? b - CANAL : b, E, LUZ, LUZ, 0, mat, { acostada: false });
     const x0 = E + 1.4, wi = w - 2 * x0;
     caja(C, wi, 1.2, d, x0, 2.4, -d, i, { canto: 0 }); caja(C, 1.4, ch, d, x0, 2.4, -d, i, { canto: 0 }); caja(C, 1.4, ch, d, x0 + wi - 1.4, 2.4, -d, i, { canto: 0 }); caja(C, wi, ch, 1.4, x0, 2.4, -d, i, { canto: 0 });
-    if (gola) caja(C, a, 2.4, .5, LUZ, LUZ + b - 2.4, E, M.alu(), { canto: 0 });
+    if (gola) canal(G, x, y + h - CANAL - LUZ, w, z, mat);
     else { const l = Math.min(20, a * .5), ym = LUZ + b - Math.min(5.5, b * .45); caja(C, l, 1, 1, w / 2 - l / 2, ym, E + 2, M.manija(), { canto: .3 }); [w / 2 - l / 2 + 1.5, w / 2 + l / 2 - 2.3].forEach(q => caja(C, .8, .8, 2.2, q, ym + .1, E, M.manija(), { canto: 0 })); }
     moviles.push({ o: C, t: 'z', base: z, v: d * (.42 + .22 * azar()) });
   }
