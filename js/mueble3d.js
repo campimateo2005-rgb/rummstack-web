@@ -3,6 +3,8 @@
    Todo en centímetros. Cada tramo se dibuja mirando de frente: x a lo largo de la pared, y para arriba, z hacia el que mira.
    Lo que todavía no se contestó no se dibuja (alacenas, torres, luz) o va con lo más común (cajones, mesada). */
 import * as T from './three-rummstack.min.js';
+import './modulos.js'; // deja MODULOS: qué módulo va en cada lugar, y los agujeros
+const Mo = globalThis.MODULOS;
 
 export const TONOS = {
   blanco:  { n: 'Blanco',       fam: 'blanco', css: '#f7f4ee', base: [244, 241, 235] },
@@ -15,38 +17,56 @@ const DE_FAMILIA = { blanco: 'blanco', madera: 'roble', liso: 'grafito', nose: '
 export const tonoDe = R => TONOS[R.tono] ? R.tono : DE_FAMILIA[R.color] || 'roble';
 
 /* ---- Enlace para compartir: /3d/?tipo=cocina&forma=L&pared=3… ---- */
-const NUM = { pared: [1, 12], pancho: [.4, 8], lmetros: [.5, 8], rancho: [.6, 8], eancho: [.5, 6], bancho: [.3, 10], palto: [2.4, 2.8], balto: [1, 2.5], torre: [0, 2], ecajon: [0, 2] };
+const NUM = { pared: [1, 12], pancho: [.4, 8], lmetros: [.5, 8], rancho: [.6, 8], eancho: [.5, 6], bancho: [.3, 10], palto: [2.4, 2.8], balto: [1, 2.5], vancho: [.4, 4], vfondo: [.3, .6], torre: [0, 2], ecajon: [0, 2] };
 const OPC = {
   forma: ['recta', 'L', 'U', 'isla'], alacena: ['toda', 'parte', 'no'], cajones: ['pocos', 'cajonera', 'muchos'], frente: ['manijas', 'gola', 'nose'],
   mesada: ['granito', 'laminado', 'no'], puertas: ['corredizas', 'batientes', 'sin'], interior: ['basico', 'completo'], espejo: ['si', 'no'],
   lavarropas: ['frontal', 'superior', 'no'], lalacena: ['si', 'no'], rarriba: ['nada', 'estantes', 'panel'], rguardado: ['puertas', 'cajones', 'mix', 'abierto'],
-  luz: ['si', 'no'], etipo: ['simple', 'biblio', 'L'], bpuertas: ['abierta', 'abajo', 'todas'], tono: Object.keys(TONOS),
+  luz: ['si', 'no'], etipo: ['simple', 'biblio', 'L'], bpuertas: ['abierta', 'abajo', 'todas'], vapoyo: ['colgado', 'patas', 'zocalo'], vbacha: ['apoyo', 'bajo', 'integrada', 'tengo'], vbachas: ['1', '2'], vlugar: ['centro', 'izq', 'der'], vmesada: ['piedra', 'placa', 'tengo'], tono: Object.keys(TONOS),
 };
 const CLAVES = {
   cocina: ['forma', 'pared', 'alacena', 'torre', 'cajones', 'frente', 'mesada'], placard: ['pancho', 'palto', 'puertas', 'interior', 'espejo', 'frente'],
   lavadero: ['lmetros', 'lavarropas', 'lalacena', 'mesada'], rack: ['rancho', 'rarriba', 'rguardado', 'luz', 'frente'],
   escritorio: ['eancho', 'etipo', 'ecajon', 'luz'], biblio: ['bancho', 'balto', 'bpuertas', 'luz'],
+  vanitory: ['vancho', 'vapoyo', 'vfondo', 'vbacha', 'vbachas', 'vlugar', 'vmesada', 'vextra', 'frente'],
 };
-export const ANCHO = { cocina: 'pared', placard: 'pancho', lavadero: 'lmetros', rack: 'rancho', escritorio: 'eancho', biblio: 'bancho' };
+const EXTRAS = ['espejo', 'botiquin', 'luz', 'toallero'];
+export const ANCHO = { cocina: 'pared', placard: 'pancho', lavadero: 'lmetros', rack: 'rancho', escritorio: 'eancho', biblio: 'bancho', vanitory: 'vancho' };
 export const hay3D = R => !!(ANCHO[R.tipo] && R[ANCHO[R.tipo]]);
 export function aEnlace(R) {
   const q = new URLSearchParams({ tipo: R.tipo });
-  CLAVES[R.tipo].concat('tono').forEach(k => { const v = k === 'tono' ? tonoDe(R) : R[k]; if (v !== undefined) q.set(k, v); });
+  CLAVES[R.tipo].concat('tono').forEach(k => { const v = k === 'tono' ? tonoDe(R) : R[k]; if (Array.isArray(v)) { if (v.length) q.set(k, v.join('_')); } else if (v !== undefined) q.set(k, v); });
+  const T0 = Mo.plan(R).tramos, mods = T0.flatMap(t => t.todos.filter(m => Mo.cambiado(R, m)).map(m => m.id + '-' + Mo.texto(Mo.est(R, m))));
+  if (R.mods) q.set('mods', mods.join('_')); if (R.pasos) q.set('pasos', Mo.pasos(R).map(p => [p.tr, p.k, p.x, p.y].join('.')).join('_'));
   return q.toString();
+}
+/* El mismo enlace, corto: el sistema interno guarda hasta 200 letras por renglón. Las respuestas van en el orden de CLAVES (medida, o número de opción).
+   Si con todo lo cambiado no entra, van sin los agujeros y, si tampoco, sin los módulos: igual están escritos en el pedido. */
+const orden = t => CLAVES[t].concat('tono');
+export function aCorto(R, tope) {
+  const q = new URLSearchParams(aEnlace(R)), cod = k => { const v = q.get(k); return v === null ? '' : NUM[k] ? v : k === 'vextra' ? v : OPC[k].indexOf(v); };
+  const base = 'https://rummstack.com/3d/?z=' + [R.tipo].concat(orden(R.tipo).map(cod)).join('~'), mods = q.get('mods') ? '&mods=' + q.get('mods') : '', pasos = q.get('pasos') ? '&pasos=' + q.get('pasos') : '';
+  return [base + mods + pasos, base + mods, base].find(x => x.length <= tope) || base;
+}
+function deCorto(q) {
+  const [t, ...v] = (q.get('z') || '').split('~'); if (!Object.hasOwn(CLAVES, t)) return q;
+  const r = new URLSearchParams({ tipo: t }); orden(t).forEach((k, i) => { const x = v[i]; if (x) r.set(k, NUM[k] || k === 'vextra' ? x : OPC[k][x] || ''); });
+  ['mods', 'pasos'].forEach(k => { if (q.has(k)) r.set(k, q.get(k)); }); return r;
 }
 /* Lo que llega por el enlace lo pudo escribir cualquiera: sólo pasan opciones conocidas y medidas dentro del límite. */
 export function deEnlace(texto) {
-  const q = new URLSearchParams(texto), R = {}, t = q.get('tipo');
+  const q = deCorto(new URLSearchParams(texto)), R = {}, t = q.get('tipo');
   if (!Object.hasOwn(CLAVES, t || '')) return null;
   R.tipo = t;
   CLAVES[t].concat('tono').forEach(k => {
     const v = q.get(k); if (v === null) return;
+    if (k === 'vextra') { R[k] = EXTRAS.filter(x => v.split('_').includes(x)); return; }
     if (NUM[k]) { const n = Number(v); if (v !== '' && n >= NUM[k][0] && n <= NUM[k][1]) R[k] = n; }
     else if (OPC[k].includes(v)) R[k] = v;
   });
   if (!hay3D(R)) return null;
   if (R.tono) R.color = TONOS[R.tono].fam;
-  return R;
+  return Object.assign(R, Mo.deEnlace(R, q));
 }
 const num = n => String(n).replace('.', ',') + ' m';
 export function titulo(R) {
@@ -56,6 +76,7 @@ export function titulo(R) {
     placard: () => (R.puertas === 'sin' ? 'Vestidor' : 'Placard') + ' de ' + w + ' × ' + num(R.palto || 2.4),
     lavadero: () => 'Lavadero de ' + w, rack: () => 'Rack de TV de ' + w,
     escritorio: () => 'Escritorio ' + (R.etipo === 'L' ? 'en L ' : '') + 'de ' + w,
+    vanitory: () => 'Vanitory de ' + w,
     biblio: () => 'Biblioteca de ' + w + ' × ' + num(R.balto || 1.8),
   }[R.tipo]();
 }
@@ -148,6 +169,8 @@ const M = {
   zocalo: () => una('zoc', () => std(0x8f8b85, .5, { metalness: .3 })),
   granito: () => una('gra', () => std(0xffffff, .22, { map: mapa(granito(), 60) })),
   laminado: () => una('lam', () => std(0xe4dccf, .42)),
+  loza: () => una('loz', () => { const m = std(0xfbfaf7, .16); m.side = 2; return m; }),
+  pvc: () => una('pvc', () => std(0xe9e6df, .5)),
   fantasma: () => una('fan', () => { const m = std(0xffffff, .3, { transparent: true, opacity: .3, depthWrite: false }); m.userData.liviano = true; return m; }),
   espejo: () => una('esp', () => std(0xf2f6f8, .05, { metalness: 1, envMapIntensity: 2 })),
   pared: () => una('par', () => std(0xece7de, .95)),
@@ -248,9 +271,9 @@ function taller(R) {
   }
   function cajonera(G, x, y, w, h, z, prof, n) { for (let i = 0; i < n; i++) { cajon(G, x, y + h / n * i, w, h / n, z, prof); if (i) caja(G, w - 1, 1.4, .3, x + .5, y + h / n * i - .7, z - .4, M.oscuro(), { canto: 0 }); } }
   /* Caja abierta al frente */
-  function cuerpo(G, x, y, w, h, d, { mat = M.interior(), estantes = 0, fondo = mat } = {}) {
+  function cuerpo(G, x, y, w, h, d, { mat = M.interior(), estantes = 0, fondo = mat, techo = true } = {}) {
     caja(G, E, h, d, x, y, 0, mat, { canto: 0 }); caja(G, E, h, d, x + w - E, y, 0, mat, { canto: 0 });
-    caja(G, w - 2 * E, E, d, x + E, y, 0, mat, { canto: 0, acostada: true }); caja(G, w - 2 * E, E, d, x + E, y + h - E, 0, mat, { canto: 0, acostada: true });
+    caja(G, w - 2 * E, E, d, x + E, y, 0, mat, { canto: 0, acostada: true }); if (techo) caja(G, w - 2 * E, E, d, x + E, y + h - E, 0, mat, { canto: 0, acostada: true });
     caja(G, w - 2 * E, h - 2 * E, .6, x + E, y + E, .2, fondo, { canto: 0 });
     if (mat !== frente) [[x, E, h, y], [x + w - E, E, h, y], [x, w, E, y], [x, w, E, y + h - E]].forEach(([a, b, c, q]) => caja(G, b, c, .4, a, q, d - .3, frente, { canto: 0 })); // canto del color del frente
     for (let i = 1; i <= estantes; i++) caja(G, w - 2 * E, E, d - 2, x + E, y + h * i / (estantes + 1) - E / 2, .5, mat, { canto: 0, acostada: true });
@@ -285,37 +308,51 @@ function taller(R) {
   /* Tapa a la vista en la punta de un tramo */
   const costado = (G, x, y, h, d) => caja(G, E, h, d, x, y, 0, frente);
 
-  /* Bajo mesada de x0 a x1. fn: {pileta, anafe, horno, cajonera, vacia:[a,b]}. Devuelve dónde quedaron. */
-  function bajo(G, x0, x1, fn = {}, punta = [1, 1]) {
-    const F = 58, d = F - E, y = 10, h = 77, L = partir(x0, x1, 60), n = L.length, r = {};
-    let ip = fn.pileta ? Math.min(n - 1, Math.floor(n * (fn.anafe ? .28 : .5))) : -1, ia = fn.anafe ? Math.floor(n * (fn.pileta ? .74 : .5)) : -1;
-    if (ia === ip && ia >= 0) { if (n > 1) ia = ip + 1; else ia = -1; }
-    const libres = L.map((_, i) => i).filter(i => i !== ip && i !== ia);
-    let conHorno = fn.horno && ia >= 0, ic = libres.length ? libres[libres.length > 1 && ia > 0 && libres.includes(ia - 1) ? libres.indexOf(ia - 1) : 0] : -1;
-    if (ic < 0 && fn.cajonera && R.cajones && R.cajones !== 'pocos') { conHorno = false; ic = ia >= 0 ? ia : -1; }
-    caja(G, x1 - x0, 10, 1.5, x0, 0, F - 7, M.zocalo(), { canto: 0 });
-    L.forEach(([x, w], i) => {
-      if (i === ip) r.pileta = x + w / 2; if (i === ia) r.anafe = [x, w];
-      cuerpo(G, x, y, w, h, d, { estantes: i === ip || (i === ia && conHorno) ? 0 : 1 });
-      if (i === ia && conHorno) { const o = Math.min(w, 60); if (w > 60.5) caja(G, w - o, h, E, x + o, y, d, frente); horno(G, x, y + h - 60, o, d + E); cajon(G, x, y, o, h - 60.5, d, d); return; }
-      if (R.cajones === 'muchos' && i !== ip) return cajonera(G, x, y, w, h, d, d, 3);
-      if (i === ic && fn.cajonera && R.cajones === 'cajonera') return cajonera(G, x, y, w, h, d, d, 4);
-      if (i === ic && fn.cajonera) { cajon(G, x, y + h - 18, w, 18, d, d); return puertas(G, x, y, w, h - 18, d); }
-      puertas(G, x, y, w, h, d, { der: i % 2 === 1 });
-    });
-    if (punta[0]) costado(G, x0 - .1, 0, 87, F); if (punta[1]) costado(G, x1 - E + .1, 0, 87, F);
-    return r;
+  /* Un módulo con lo que se eligió para él. d: fondo de la caja; mat: interior; deco: qué se apoya en lo abierto */
+  function modulo(G, m, d, { mat = M.interior(), deco } = {}) {
+    const s = Mo.est(R, m), { x, y, w, h } = m, der = s.l === 'd', tir = m.z === 'a' ? 'abajo' : h > 113 ? 'lado' : 'arriba', o = { der, tir }, f = Mo.mitad(m), pil = m.fn === 'pileta' || m.fn === 'bacha', techo = !(m.fn === 'bacha' && ['bajo', 'integrada'].includes(R.vbacha)); // la bacha que va por debajo ocupa el lugar del techo
+    const abierto = (a, b, c, e, n) => { cuerpo(G, a, b, c, e, d + E - .3, { techo, mat: frente, estantes: n }); if (deco) for (let i = 0; i <= n; i++) deco(G, a + E, b + (i ? e * i / (n + 1) + E / 2 : E), c - 2 * E, e / (n + 1) - 2, d + E); };
+    const cajones = (a, b, c, e, n) => cajonera(G, a, b, c, e, d, d, n), dos = (a, b, c, e, q) => { puerta(G, a, b, c / 2, e, d, { ...q, der: false }); puerta(G, a + c / 2, b, c / 2, e, d, { ...q, der: true }); };
+    ({
+      p1() { cuerpo(G, x, y, w, h, d, { techo, mat, estantes: s.n }); puerta(G, x, y, w, h, d, o); },
+      p2() { cuerpo(G, x, y, w, h, d, { techo, mat, estantes: s.n }); dos(x, y, w, h, o); },
+      pe() { const a = der ? x + w - f : x; cuerpo(G, a, y, f, h, d, { techo, mat, estantes: pil ? 0 : 1 }); puerta(G, a, y, f, h, d, o); abierto(der ? x : x + f, y, w - f, h, s.n); },
+      pc() { const a = der ? x + w - f : x, b = der ? x : x + f; cuerpo(G, a, y, f, h, d, { techo, mat, estantes: pil ? 0 : 1 }); puerta(G, a, y, f, h, d, o); cuerpo(G, b, y, w - f, h, d, { techo, mat }); cajones(b, y, w - f, h, s.n); },
+      cp() { const c = Mo.altoCajon(m, s); cuerpo(G, x, y, w, h, d, { techo, mat }); caja(G, w - 2 * E, E, d - 2, x + E, y + (h - c) / 2, .5, mat, { canto: 0, acostada: true }); cajones(x, y + h - c, w, c, s.n); puertas(G, x, y, w, h - c, d); },
+      c() { cuerpo(G, x, y, w, h, d, { techo, mat }); cajones(x, y, w, h, s.n); },
+      ab() { abierto(x, y, w, h, s.n); },
+      lv() { caja(G, w - .6, y + h - 1.5, d - 2, x + .3, .5, 1, M.oscuro(), { canto: 0 }); caja(G, w - .6, h - 1, 2, x + .3, y + .5, d - .8, M.acero()); caja(G, w - 14, 1.6, 1.6, x + 7, y + h - 9, d + 3.4, M.acero(), { canto: .5 }); },
+      ho() { cuerpo(G, x, y, w, h, d, { techo, mat }); const a = Math.min(w, 60); if (w > 60.5) caja(G, w - a, h, E, x + a, y, d, frente); horno(G, x, y + h - 60, a, d + E); cajon(G, x, y, a, h - 60.5, d, d); },
+    }[s.k])();
   }
-  function alacena(G, x0, x1, hueco, punta = [1, 1]) {
-    const y = 147, h = 70, d = 33, S = hueco && hueco[0] >= x0 - 1 && hueco[0] + hueco[1] <= x1 + 1 ? hueco : null;
-    const tramo = (a, b, yy, hh) => { if (b - a < 8) { if (b - a > .5) caja(G, b - a, hh, d + E, a, yy, 0, frente); return; } partir(a, b, 52).forEach(([x, w], i) => { cuerpo(G, x, yy, w, hh, d, { estantes: hh > 50 ? 1 : 0 }); puertas(G, x, yy, w, hh, d, { der: i % 2 === 1, tir: 'abajo' }); }); };
-    if (S) {
-      const [a, w] = S; tramo(x0, a, y, h); tramo(a, a + w, y + 20, h - 20); tramo(a + w, x1, y, h);
-      caja(G, w - 1, 5, 47, a + .5, y + 14.5, 0, M.acero(), { canto: .4 }); caja(G, w - 12, .5, 34, a + 6, y + 14.2, 8, M.oscuro(), { canto: 0 });
-    } else tramo(x0, x1, y, h);
+  /* Bajo mesada de un tramo del plano (modulos.js) */
+  function bajo(G, t, punta = [1, 1]) {
+    const F = 58, x0 = t.b0, x1 = t.b1;
+    caja(G, x1 - x0, 10, 1.5, x0, 0, F - 7, M.zocalo(), { canto: 0 });
+    t.mods.forEach(m => modulo(G, m, F - E));
+    if (punta[0]) costado(G, x0 - .1, 0, 87, F); if (punta[1]) costado(G, x1 - E + .1, 0, 87, F);
+    return t;
+  }
+  function alacena(G, { x0, x1, S, mods, rell }, punta = [1, 1]) {
+    const y = 147, h = 70, d = 33;
+    rell.forEach(([a, w, b, c]) => caja(G, w, c, d + E, a, b, 0, frente)); mods.forEach(m => modulo(G, m, d));
+    if (S) { const [a, w] = S; caja(G, w - 1, 5, 47, a + .5, y + 14.5, 0, M.acero(), { canto: .4 }); caja(G, w - 12, .5, 34, a + 6, y + 14.2, 8, M.oscuro(), { canto: 0 }); }
     if (tonoDe(R) !== 'blanco') caja(G, x1 - x0, .5, d + E, x0, y + h, 0, frente, { canto: 0, acostada: true });
     if (punta[0]) costado(G, x0 - .1, S && Math.abs(S[0] - x0) < 1 ? y + 20 : y, S && Math.abs(S[0] - x0) < 1 ? h - 20 : h, d + E);
     if (punta[1]) { const c = S && Math.abs(S[0] + S[1] - x1) < 1; costado(G, x1 - E + .1, c ? y + 20 : y, c ? h - 20 : h, d + E); }
+  }
+  /* Agujeros previstos de un tramo. zf: dónde está el fondo. Va el recorte oscuro y adentro lo que hay en la pared. */
+  function agujeros(G, id, zf = .9) {
+    const n = M.oscuro(), p = M.pvc(), s = M.acero(), marco = M.liso(0xc46a46, .5);
+    const recorte = (x, y, w, h) => { caja(G, w + 1.6, h + 1.6, .25, x - w / 2 - .8, y - h / 2 - .8, zf, marco, { canto: 0 }); caja(G, w, h, .2, x - w / 2, y - h / 2, zf + .15, n, { canto: 0 }); };
+    Mo.pasos(R).filter(q => q.tr === id).forEach(({ k, x, y }) => {
+      if (k === 'en') { recorte(x, y, 13, 9); caja(G, 11, 7, .8, x - 5.5, y - 3.5, zf + .3, p, { canto: .3 }); [-2.6, 2.6].forEach(a => [-1, 1].forEach(b => caja(G, .5, 1.6, .2, x + a + b * .8 - .25, y - .8, zf + 1.05, n, { canto: 0 }))); }
+      if (k === 'dp') { recorte(x, y, 9, 9); cilindro(G, 2.6, 2.6, 7, x, y, zf + 3.6, p, 'z'); cilindro(G, 1.9, 1.9, .2, x, y, zf + 7.2, n, 'z'); }
+      if (k === 'ds') { cilindro(G, 5.4, 5.4, .4, x, 12, 25, marco); cilindro(G, 2.6, 2.6, 18, x, 9, 25, p); cilindro(G, 1.9, 1.9, .2, x, 18.1, 25, n); }
+      if (k === 'ag') { recorte(x, y, 17, 7); [-5, 5].forEach((a, i) => { cilindro(G, 1.2, 1.2, 4, x + a, y, zf + 2.2, s, 'z', 16); cilindro(G, 1.7, 1.7, 1.2, x + a, y, zf + 4.4, M.liso(i ? 0x3c6fa8 : 0xb8402f, .5), 'z', 16); }); }
+      if (k === 'ga') { recorte(x, y, 8, 8); cilindro(G, 1.4, 1.4, 5, x, y, zf + 2.6, M.liso(0xd9a92e, .5), 'z', 16); }
+      if (k === 'ca') { if (R.tipo === 'escritorio') { cilindro(G, 3.6, 3.6, .5, x, 75.2, 10, M.manija()); cilindro(G, 2.5, 2.5, .2, x, 75.5, 10, n); } else { recorte(x, y, 8, 5); } }
+    });
   }
   function torre(G, x, w, tipo) {
     const F = 60, d = F - E, H = 217;
@@ -377,38 +414,32 @@ function taller(R) {
   const armado = {
     cocina() {
       const forma = R.forma || 'recta', corto = forma === 'U' ? 180 : forma === 'L' ? 120 : 100, W = Math.max(corto, R.pared * 100), izq = -W / 2, der = W / 2;
-      const lado = forma === 'L' || forma === 'U' ? Math.min(Math.max(W, 130), W * .6 + 62) : 0, nt = +R.torre || 0, al = R.alacena;
-      const G = grupo(izq), C = 65; // C: esquina ocupada por el otro tramo
-      const cuantas = L => Math.max(0, Math.min(nt, Math.floor((L - 60) / 62)));
-      const aT = t => t === 1 ? 70 : 60;
+      const nt = +R.torre || 0, al = R.alacena, Pl = Mo.plan(R), lado = Pl.lado, A = Pl.tramos[0];
+      const G = grupo(izq), C = Pl.C; // C: esquina ocupada por el otro tramo
       cuarto(forma === 'L' ? izq : izq - (forma === 'U' ? 0 : 45), der + (forma === 'U' ? 0 : 45), Math.max(lado + 45, forma === 'isla' ? 330 : 190), 255, { izq: lado, der: forma === 'U' ? lado : 0, azulejo: 57 });
       if (forma === 'recta' || forma === 'isla') {
-        let n = cuantas(W), t = n === 2 && W < 230 ? [60, 60] : [60, 70].slice(0, n), fin = W - t.reduce((a, b) => a + b, 0);
-        const p = bajo(G, 0, fin, { pileta: 1, anafe: 1, horno: !n, cajonera: 1 }, [1, !n]); mesada(G, 0, fin, p.pileta); if (p.anafe) anafe(G, p.anafe[0] + p.anafe[1] / 2);
+        const t = Pl.torres, n = t.length, fin = A.b1; bajo(G, A, [1, !n]); mesada(G, 0, fin, A.pileta); if (A.anafe) anafe(G, A.anafe[0] + A.anafe[1] / 2);
         t.forEach((w, i) => { torre(G, fin + t.slice(0, i).reduce((a, b) => a + b, 0), w, i ? 'heladera' : 'horno'); });
-        if (al === 'toda') alacena(G, 0, fin, p.anafe, [1, !n]); if (al === 'parte') { const a = p.anafe || [0, fin], q = Math.max(0, Math.min(a[0], fin - W * .45)); alacena(G, q, Math.min(fin, Math.max(a[0] + a[1], q + W * .45)), p.anafe, [1, !n]); }
+        if (A.al) alacena(G, A.al, [1, !n]); agujeros(G, 'A');
         planta(G, Math.min(14, fin * .1), 90, 16, .9);
       } else {
-        const U = forma === 'U', Gi = grupo(izq, 0, lado, Math.PI / 2), li = lado - C; // en Gi, x=0 es la punta y x=li la esquina
+        const U = forma === 'U', Gi = grupo(izq, 0, lado, Math.PI / 2), li = Pl.li; // en Gi, x=0 es la punta y x=li la esquina
         const Gd = U ? grupo(der, 0, 0, -Math.PI / 2) : null;
-        let n = nt, tA = 0, tD = 0, t2 = 0;
-        if (!U) { tA = cuantas(W - C) ? 1 : 0; t2 = nt > 1 && W - C > 200 ? 1 : 0; } else { tA = nt && li > 118 ? 1 : 0; t2 = nt > 1 && li > 165 ? 1 : 0; tD = nt > 1 && !t2 && li > 128 ? 1 : 0; }
-        const finA = U ? W - C : W - (tA ? 60 : 0) - (t2 ? 70 : 0);
+        const { tA, tD, t2, finA, i0 } = Pl, B = Pl.tramos[1], Dd = Pl.tramos[2], p = A;
         /* fondo */
-        const p = bajo(G, C, finA, U ? { pileta: 1, cajonera: li < 100 } : { anafe: 1, horno: !tA, cajonera: 1 }, [0, !U && !tA]);
+        if (A.mods.length) bajo(G, A, [0, !U && !tA]);
         caja(G, 5, 87, 58, 60, 0, 0, frente); caja(G, 60, 77, 60, 0, 10, 0, frente, { canto: 0 }); if (U) { caja(G, 5, 87, 58, W - C, 0, 0, frente); caja(G, 60, 77, 60, W - 60, 10, 0, frente, { canto: 0 }); }
         mesada(G, 0, U ? W : finA, p.pileta); if (p.anafe) anafe(G, p.anafe[0] + p.anafe[1] / 2);
         if (!U) { if (tA) torre(G, finA, 60, 'horno'); if (t2) torre(G, finA + 60, 70, 'heladera'); }
         /* costado izquierdo */
-        const i0 = U && tA ? (t2 ? 130 : 60) : 0, q = bajo(Gi, i0, li, U ? { cajonera: 1 } : { pileta: 1 }, [!i0, 0]); caja(Gi, 5, 87, 58, li, 0, 0, frente); mesada(Gi, i0, lado - 62, q.pileta); if (i0) torre(Gi, i0 - 60, 60, 'horno'); if (U && t2) torre(Gi, 0, 70, 'heladera');
-        let r = {};
-        if (U) { const f = li + C - (tD ? 70 : 0); r = bajo(Gd, C, f, { anafe: 1, horno: !tA, cajonera: 0 }, [0, !tD]); caja(Gd, 5, 87, 58, 60, 0, 0, frente); mesada(Gd, 62, f); if (r.anafe) anafe(Gd, r.anafe[0] + r.anafe[1] / 2); if (tD) torre(Gd, f, 70, 'heladera'); if (al === 'toda') alacena(Gd, 40, f, r.anafe, [0, !tD]); }
-        if (al) { if (al !== 'no') { alacena(G, U ? 40 : 0, U ? W - 40 : finA, p.anafe, [0, !U && !tA]); if (U) { caja(G, 40, 70, 35, 0, 147, 0, frente); caja(G, 40, 70, 35, W - 40, 147, 0, frente); } } if (al === 'toda') { alacena(Gi, i0, lado - 40, null, [!i0, 0]); caja(Gi, 5, 70, 35, lado - 40, 147, 0, frente); } }
-        planta(G, 30, 90, 28, 1);
+        const q = B; if (B.mods.length) bajo(Gi, B, [!i0, 0]); caja(Gi, 5, 87, 58, li, 0, 0, frente); mesada(Gi, i0, lado - 62, q.pileta); if (i0) torre(Gi, i0 - 60, 60, 'horno'); if (U && t2) torre(Gi, 0, 70, 'heladera');
+        if (U) { const f = Dd.fin, r = Dd; if (Dd.mods.length) bajo(Gd, Dd, [0, !tD]); caja(Gd, 5, 87, 58, 60, 0, 0, frente); mesada(Gd, 62, f); if (r.anafe) anafe(Gd, r.anafe[0] + r.anafe[1] / 2); if (tD) torre(Gd, f, 70, 'heladera'); if (Dd.al) alacena(Gd, Dd.al, [0, !tD]); agujeros(Gd, 'D'); }
+        if (al) { if (al !== 'no') { alacena(G, A.al, [0, !U && !tA]); if (U) { caja(G, 40, 70, 35, 0, 147, 0, frente); caja(G, 40, 70, 35, W - 40, 147, 0, frente); } } if (B.al) { alacena(Gi, B.al, [!i0, 0]); caja(Gi, 5, 70, 35, lado - 40, 147, 0, frente); } }
+        agujeros(G, 'A'); agujeros(Gi, 'B'); planta(G, 30, 90, 28, 1);
       }
       if (forma === 'isla') {
         const I = grupo(75, 0, 255, Math.PI), d = 60; // los frentes miran a la cocina
-        partir(0, 150, 50).forEach(([x, w]) => { cuerpo(I, x, 10, w, 77, d - E, { estantes: 1 }); if (R.cajones === 'muchos') cajonera(I, x, 10, w, 77, d - E, d, 3); else puertas(I, x, 10, w, 77, d - E); });
+        Pl.tramos[1].mods.forEach(m => modulo(I, m, d - E)); agujeros(I, 'I');
         caja(I, 150, 10, d - 8, 0, 0, 2, M.zocalo(), { canto: 0 }); costado(I, -.1, 0, 87, d); costado(I, 150 - E + .1, 0, 87, d); caja(I, 150, 87, E, 0, 0, -E, frente);
         const mat = R.mesada === 'no' ? M.fantasma() : R.mesada === 'laminado' ? M.laminado() : M.granito(); caja(I, 154, 3, 92, -2, 87, -30, mat, { canto: .3 });
         [38, 112].forEach(x => { const z = -34, m = M.manija(); cilindro(I, 17, 16, 4, x, 65, z, M.tono('roble'), 'y', 32); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const g = new T.CylinderGeometry(.9, .9, 64, 8).toNonIndexed(); g.rotateZ(-a * .11); g.rotateX(b * .11); g.translate(x + a * 13, 32, z + b * 13); I.add(new T.Mesh(g, m)); }); });
@@ -424,18 +455,20 @@ function taller(R) {
       const d = sin ? D : corr ? D - 8 : D - E, y0 = 8, mal = H - 42;
       caja(G, W, y0, 1.5, 0, 0, d - 4, frente, { canto: 0, acostada: true }); caja(G, W, E, d, 0, y0, 0, frente, { canto: 0, acostada: true }); caja(G, W, 3, D, 0, H - 3, 0, frente, { canto: 0, acostada: true }); caja(G, W, H, .6, 0, 0, .2, frente, { canto: 0 });
       const S = partir(0, W, 90); S.forEach(([x], i) => { if (i) caja(G, E, H - 11, d, x - E / 2, y0, 0, frente, { canto: 0 }); }); caja(G, E, H, D, 0, 0, 0, frente, { canto: 0 }); caja(G, E, H, D, W - E, 0, 0, frente, { canto: 0 });
+      const Mp = Mo.plan(R).tramos[0].mods;
       S.forEach(([x, w], i) => {
         const a = x + E, b = w - 2 * E, est = y => caja(G, b, E, d - 3, a, y, .5, frente, { canto: 0, acostada: true }), piso0 = y0 + E;
         est(mal); if (comp && b > 40) for (let q = 5; q + 34 < b; q += 40) caja(G, 34, 24, 34, a + q, mal + E, d - 42, M.liso(i % 2 ? 0xd9c9ae : 0xc4b393, .9), { canto: .8 }); else doblada(G, a, mal + E, b, d);
-        const tipo = comp ? ['cajones', 'estantes', 'doble', 'cajones', 'doble'][i % 5] : S.length > 1 && i === S.length - 1 ? 'estantes' : 'barral';
-        if (tipo === 'barral') { ropa(G, a, mal - 7, b, d, 100); if (S.length === 1) { est(58); est(34); doblada(G, a, 34 + E, b, d); } }
-        if (tipo === 'doble') { ropa(G, a, mal - 7, b, d, 78); est((mal + y0) / 2); ropa(G, a, (mal + y0) / 2 - 7, b, d, 70); }
-        if (tipo === 'cajones') { const h = 66; est(piso0 + h); const f = sin ? d - E : d - 3 - E; cajonera(G, a, piso0, b, h, f, f - 4, 3); ropa(G, a, mal - 7, b, d, 92); if (S.length === 1) doblada(G, a, piso0 + h + E, b * .6, d); }
-        if (tipo === 'estantes') {
-          const z = comp ? 62 : piso0, n = 4; if (comp) { est(z); [18, 42].forEach(y => { const t = grupo(a, y, 6, 0, G); t.rotation.x = .32; caja(t, b, E, d - 14, 0, 0, 0, frente, { canto: 0, acostada: true }); for (let q = 5; q + 9 < b; q += 11) caja(t, 8.5, 6, 26, q, E, d - 44, M.liso([0x3b3a39, 0xb48a63, 0xe9e4da, 0x7a4b34][Math.floor(q / 22) % 4], .7), { canto: 1.8 }); }); }
+        const s = Mo.est(R, Mp[i]);
+        if (s.k === 'bar') { ropa(G, a, mal - 7, b, d, 100); if (S.length === 1) { est(58); est(34); doblada(G, a, 34 + E, b, d); } }
+        if (s.k === 'dob') { ropa(G, a, mal - 7, b, d, 78); est((mal + y0) / 2); ropa(G, a, (mal + y0) / 2 - 7, b, d, 70); }
+        if (s.k === 'caj') { const h = 22 * s.n; est(piso0 + h); const f = sin ? d - E : d - 3 - E; cajonera(G, a, piso0, b, h, f, f - 4, s.n); ropa(G, a, mal - 7, b, d, 92); if (S.length === 1) doblada(G, a, piso0 + h + E, b * .6, d); }
+        if (s.k === 'est' || s.k === 'zap') {
+          const zap = s.k === 'zap', z = zap ? 14 + 24 * s.n : piso0, n = zap ? 4 : s.n + 1; if (zap) { est(z); Array.from({ length: s.n }, (_, q) => 18 + 24 * q).forEach(y => { const t = grupo(a, y, 6, 0, G); t.rotation.x = .32; caja(t, b, E, d - 14, 0, 0, 0, frente, { canto: 0, acostada: true }); for (let q = 5; q + 9 < b; q += 11) caja(t, 8.5, 6, 26, q, E, d - 44, M.liso([0x3b3a39, 0xb48a63, 0xe9e4da, 0x7a4b34][Math.floor(q / 22) % 4], .7), { canto: 1.8 }); }); }
           for (let k = 0; k < n; k++) { const y = z + (mal - z) * k / n; if (k) est(y); doblada(G, a, y + E, b, d); }
         }
       });
+      agujeros(G, 'A');
       if (corr) {
         const n = W <= 240 ? 2 : Math.ceil(W / 120), w = W / n, a = w + (n > 1 ? 2.5 : 0);
         caja(G, W, 1, 7, 0, y0 + E - .2, d + .5, M.alu(), { canto: 0 }); caja(G, W, 4, 7.6, 0, H - 7, d + .4, M.alu(), { canto: 0 });
@@ -453,15 +486,14 @@ function taller(R) {
     },
 
     lavadero() {
-      const W = R.lmetros * 100, G = grupo(-W / 2), lv = R.lavarropas, F = 58; let a = 0;
+      const Pl = Mo.plan(R), { W, con, a, hueco } = Pl, p = Pl.tramos[0], G = grupo(-W / 2), lv = R.lavarropas, F = 58;
       cuarto(-W / 2 - 40, W / 2 + 40, 180, 255, { azulejo: 57 });
-      const hueco = lv === 'superior' ? 44 : 62, con = lv && lv !== 'no' && W >= hueco;
-      if (con) { a = hueco; lavarropas(G, lv === 'superior' ? 2 : 1.6, lv === 'superior'); if (lv === 'frontal') costado(G, 0, 0, 87, F); }
-      let p = {};
-      if (W - a >= 25) { p = bajo(G, a, W, { pileta: W - a >= 40, cajonera: 0 }); } else if (con && lv === 'frontal') { costado(G, W - E, 0, 87, F); }
+      if (con) { lavarropas(G, lv === 'superior' ? 2 : 1.6, lv === 'superior'); if (lv === 'frontal') costado(G, 0, 0, 87, F); }
+      if (W - a >= 25) { bajo(G, p); } else if (con && lv === 'frontal') { costado(G, W - E, 0, 87, F); }
       if (lv === 'superior' && con) { if (W - a >= 25) mesada(G, a, W, p.pileta); } else mesada(G, 0, W, p.pileta);
-      if (R.lalacena === 'si') { alacena(G, 0, W); [0, 1, 2].forEach(i => { if (W > 90) cilindro(G, 3.4, 3.6, 17 + i * 3, W - 14 - i * 9, 98 + i * 1.5, 16, M.liso([0xe9e2d4, 0x8fa58a, 0xc9a273][i], .5)); }); }
+      if (R.lalacena === 'si') { alacena(G, p.al); [0, 1, 2].forEach(i => { if (W > 90) cilindro(G, 3.4, 3.6, 17 + i * 3, W - 14 - i * 9, 98 + i * 1.5, 16, M.liso([0xe9e2d4, 0x8fa58a, 0xc9a273][i], .5)); }); }
       else if (W > 90) planta(G, W - 16, 90, 18, 1);
+      agujeros(G, 'A');
       cota(V(-W / 2, 0, 74), V(W / 2, 0, 74), num(R.lmetros));
       return { az: .42, el: .22, alto: R.lalacena === 'si' ? 217 : 118 };
     },
@@ -471,11 +503,7 @@ function taller(R) {
       cuarto(-W / 2 - 50, W / 2 + 50, 170, 255); const Gm = zp ? grupo(0, 0, zp, 0, G) : G;
       if (panel) partir(0, W, 60).forEach(([x, w]) => caja(G, w - .3, 255, E, x + .15, 0, .6, frente, { canto: .2 }));
       caja(Gm, W - 12, y, D - 12, 6, 0, 3, M.oscuro(), { canto: 0 }); caja(Gm, W, E, D, 0, y + h, 0, frente, { acostada: true });
-      const L = partir(0, W, 60); L.forEach(([x, w], i) => {
-        const caj = g === 'cajones' || (g === 'mix' && (L.length > 2 ? i > 0 && i < L.length - 1 : i % 2)), ab = g === 'abierto';
-        cuerpo(Gm, x, y, w, h, ab ? D - .3 : d, { mat: frente, estantes: ab || !caj ? 1 : 0 });
-        if (ab) { libros(Gm, x + E, y + E, w - 2 * E, h / 2 - 2, D); } else if (caj) cajonera(Gm, x, y, w, h, d, d, 2); else puertas(Gm, x, y, w, h, d, { der: i >= L.length / 2 });
-      });
+      Mo.plan(R).tramos[0].mods.forEach(m => modulo(Gm, m, d, { mat: frente, deco: libros })); agujeros(Gm, 'A');
       if (g && g !== 'abierto') { costado(Gm, -.1, y, h, D); costado(Gm, W - E + .1, y, h, D); }
       const wt = Math.max(60, Math.min(145, W * (arr === 'estantes' && W >= 200 ? .52 : .68))), ht = wt * .565, yt = 78;
       tele(Gm, W / 2, yt, wt, panel ? 1 : 3);
@@ -503,25 +531,58 @@ function taller(R) {
       else if (led) tira(G, 4, H + .4, W - 8, .4, 34);
       /* monitor, teclado y lámpara */
       const cx = iz || !der ? W / 2 : (W - wc) / 2 + 4, mw = Math.min(56, W * .5); caja(G, mw, mw * .56, 2, cx - mw / 2, H + 12, 18, M.oscuro(), { canto: .4 }); caja(G, mw - 2, mw * .56 - 2, .3, cx - mw / 2 + 1, H + 13, 20, M.vidrio(), { canto: 0 }); caja(G, 5, 14, 1.5, cx - 2.5, H, 16.5, M.alu()); caja(G, 22, 1, 16, cx - 11, H, 11, M.alu(), { canto: .3 }); caja(G, 42, 1.4, 13, cx - 21, H, 36, M.liso(0xe7e5e1, .5), { canto: .4 });
-      if (W > 110) planta(G, W - 16, H, 18, 1);
+      agujeros(G, 'A', .2); if (W > 110) planta(G, W - 16, H, 24, 1);
       cota(V(-W / 2, 0, D + lado + 14), V(W / 2, 0, D + lado + 14), num(R.eancho));
       return { az: L ? .5 : .42, el: .26, alto: R.etipo === 'biblio' ? 214 : 112 };
     },
 
+    vanitory() {
+      const Pl = Mo.plan(R), { W, y, h, D, piso: apoyo, bachas } = Pl, G = grupo(-W / 2), d = D - E, x0 = -W / 2 - 45, x1 = W / 2 + 45, ex = R.vextra || [], tipo = R.vbacha || 'apoyo', s = M.acero(), loza = M.loza();
+      cuarto(x0, x1, 170, 255); plano(raiz, x1 - x0, 255, 0, 0, V(x0, 0, .3), 0, M.azulejo());
+      Pl.tramos[0].mods.forEach(m => modulo(G, m, d, { deco: (g, a, b, c, e, f) => { if (e > 9 && c > 16) for (let i = 0; i < Math.min(3, Math.floor((e - 2) / 5)); i++) caja(g, Math.min(c - 5, 34), 4.6, f - 9, a + 2.5, b + i * 4.8, 3, M.liso([0xf4f0e8, 0xcdb89a, 0x8fa58a][i], .95), { canto: 1.6 }); } }));
+      costado(G, -.1, y, h, D); costado(G, W - E + .1, y, h, D);
+      if (apoyo === 'patas') [4, W - 7].concat(W > 130 ? [W / 2 - 1.5] : []).forEach(x => [5, D - 9].forEach(z => cilindro(G, 1.5, 1.1, y, x + 1.5, y / 2, z, M.manija(), 'y', 16)));
+      if (apoyo === 'zocalo') caja(G, W, y, 1.5, 0, 0, D - 7, frente, { canto: 0, acostada: true });
+      /* tapa: con hueco si la bacha va por debajo o es de una pieza */
+      const mat = tipo === 'integrada' ? loza : R.vmesada === 'placa' ? frente : R.vmesada === 'tengo' ? M.fantasma() : M.granito(), yt = 84, e = R.vmesada === 'placa' && tipo !== 'integrada' ? 3.6 : 2.5, alto = yt + e, F = D + 1, wb = Math.min(46, W / bachas.length - 8), z0 = Math.max(9, D * .26), z1 = D - 4, c0 = { canto: 0, acostada: true };
+      if (tipo === 'apoyo' || tipo === 'tengo') caja(G, W, e, F, 0, yt, 0, mat, { canto: .3, acostada: true });
+      else {
+        let a = 0; bachas.forEach(b => { const i = b - wb / 2; caja(G, i - a, e, F, a, yt, 0, mat, c0); caja(G, wb, e, z0, i, yt, 0, mat, c0); caja(G, wb, e, F - z1, i, yt, z1, mat, c0); a = i + wb; const f = 12, q = { canto: 0 };
+          caja(G, wb, .8, z1 - z0, i, alto - .6 - f, z0, loza, q); caja(G, .6, f, z1 - z0, i, alto - .6 - f, z0, loza, q); caja(G, .6, f, z1 - z0, i + wb - .6, alto - .6 - f, z0, loza, q); caja(G, wb, f, .6, i, alto - .6 - f, z0, loza, q); caja(G, wb, f, .6, i, alto - .6 - f, z1 - .6, loza, q); cilindro(G, 2, 2, .3, b, alto + .4 - f, (z0 + z1) / 2, s); });
+        caja(G, W - a, e, F, a, yt, 0, mat, c0);
+      }
+      bachas.forEach(b => {
+        const zb = (z0 + z1) / 2, r = Math.min(18, wb / 2, (D - 10) / 2), ap = tipo === 'apoyo'; if (tipo === 'tengo') return;
+        if (ap) { const g = new T.CylinderGeometry(r, r * .74, 12, 48, 1, true).toNonIndexed(); g.translate(b, alto + 6, zb); G.add(new T.Mesh(g, loza)); cilindro(G, r * .75, r * .74, 1, b, alto + .6, zb, loza, 'y', 48); const t = new T.TorusGeometry(r, .5, 10, 48).toNonIndexed(); t.rotateX(Math.PI / 2); t.translate(b, alto + 12, zb); G.add(new T.Mesh(t, loza)); cilindro(G, 1.8, 1.8, .3, b, alto + 1.3, zb, s); }
+        const ha = ap ? 25 : 13, zg = Math.max(4, zb - r - 4); cilindro(G, 1.3, 1.5, ha, b, alto + ha / 2, ap ? 3.6 : Math.min(zg, z0 - 3), s); caja(G, 2, 1.4, 14, b - 1, alto + ha - 2.4, ap ? 3 : Math.min(zg, z0 - 3), s, { canto: .4 }); caja(G, 1, .8, 6, b - .5, alto + ha + .6, ap ? 1.5 : 3, s, { canto: .2 });
+      });
+      /* extras */
+      const ws = Math.min(W, ex.includes('botiquin') ? 80 : 120), xs = W / 2 - ws / 2, bot = ex.includes('botiquin'), ye = alto + 30;
+      if (bot) { const B = grupo(xs, 0, .5, 0, G); cuerpo(B, 0, ye, ws, 70, 12, { mat: frente, estantes: 2 }); [0, 1].forEach(i => { const P = grupo(i ? ws : 0, ye, 12, 0, B); caja(P, ws / 2 - .4, 69.6, E, i ? -ws / 2 + .2 : .2, .2, 0, M.espejo(), { canto: 0 }); moviles.push({ o: P, t: 'giro', v: (i ? 1 : -1) * 1.5 }); }); }
+      if (ex.includes('espejo') && !bot) { caja(G, ws, 75, 2, xs, ye, 1, M.espejo(), { canto: 0 }); [[xs, ye, ws, 1.2], [xs, ye + 73.8, ws, 1.2], [xs, ye, 1.2, 75], [xs + ws - 1.2, ye, 1.2, 75]].forEach(([a, b, c, f]) => caja(G, c, f, .3, a, b, 3, M.led(), { canto: 0 })); }
+      if (ex.includes('luz')) tira(G, 4, y - .8, W - 8, D - 10, 26);
+      if (ex.includes('toallero')) { caja(G, 1.2, 1.2, D - 14, W + 5, 74, 7, M.manija(), { canto: .3 }); [8, D - 10].forEach(z => caja(G, 5.5, 1.2, 1.2, W, 74, z, M.manija(), { canto: 0 })); caja(G, 1.8, 34, D - 24, W + 4.7, 42, 12, M.liso(0xcdb89a, .95), { canto: .6 }); }
+      agujeros(G, 'A');
+      if (W > 75) planta(G, W - 11, alto, 13, .7);
+      cota(V(-W / 2, 0, D + 14), V(W / 2, 0, D + 14), num(R.vancho));
+      return { az: .42, el: .2, alto: bot || ex.includes('espejo') ? 195 : 125 };
+    },
+
     biblio() {
-      const W = R.bancho * 100, H = (R.balto || 1.8) * 100, G = grupo(-W / 2), D = H <= 100 ? 40 : 33, d = D - E, z = 7, led = R.luz === 'si', p = R.bpuertas, corte = p === 'abajo' ? (H <= 100 ? H * .55 : 78) : p === 'todas' ? H : 0;
+      const W = R.bancho * 100, H = (R.balto || 1.8) * 100, G = grupo(-W / 2), D = H <= 100 ? 40 : 33, d = D - E, z = 7, led = R.luz === 'si';
       cuarto(-W / 2 - (H > 240 ? 30 : 50), W / 2 + (H > 240 ? 30 : 50), 160, 255);
       caja(G, W - 1, z, D - 6, .5, 0, 1, frente, { canto: 0, acostada: true });
-      partir(0, W, 70).forEach(([x, w], i, T0) => {
-        const n = Math.max(1, Math.round((H - z) / 36)), h = (H - z - E) / n; cuerpo(G, x, z, w, H - z, d, { mat: frente });
-        for (let k = 0; k < n; k++) {
-          const y = z + h * k; if (k) caja(G, w - 2 * E, E, d - .5, x + E, y, .5, frente, { canto: 0, acostada: true });
-          if (y + h * .5 > corte) { libros(G, x + E, y + E, w - 2 * E, h - 3, d); if (led) tira(G, x + 3, y + h - .8, w - 6, 1.2, 20); }
-        }
-        const k0 = Math.round((corte - z) / h), top = p === 'abajo' ? z + h * Math.max(1, k0) + E : H, o = { der: i >= T0.length / 2 };
-        if (p === 'abajo') puertas(G, x, z, w, top - z, d, { ...o, tir: 'arriba' });
-        if (p === 'todas') { if (H > 200) { puertas(G, x, z, w, 200 - z, d, { ...o, tir: 'lado' }); puertas(G, x, 200, w, H - 200, d, { ...o, tir: 'abajo' }); } else puertas(G, x, z, w, H - z, d, { ...o, tir: H > 120 ? 'lado' : 'arriba' }); }
-      });
+      Mo.plan(R).tramos[0].mods.forEach(m => {
+        const s = Mo.est(R, m), { x, w } = m, o = { der: s.l === 'd' }; if (H <= 100 && ['pe', 'pc', 'c'].includes(s.k)) return modulo(G, m, d, { mat: frente, deco: libros });
+        const c = s.k === 'pa' || s.k === 'ca' ? Mo.corteBajo(m) : s.k === 'pt' ? m.h : 0, alto = m.h - c, ne = s.k === 'ca' ? Math.max(1, Math.round(alto / 36) - 1) : s.k === 'pa' ? Math.max(0, s.n - 2) : s.n;
+        cuerpo(G, x, z, w, H - z, d, { mat: frente }); const estante = y => caja(G, w - 2 * E, E, d - .5, x + E, y, .5, frente, { canto: 0, acostada: true });
+        if (c && s.k !== 'pt') estante(z + c - E); if (s.k === 'pa') estante(z + c / 2);
+        const y0 = s.k === 'pt' ? z : z + c, hh = (H - y0) / (ne + 1);
+        for (let k = 0; k <= ne; k++) { const y = y0 + hh * k; if (k) estante(y); if (s.k !== 'pt') { libros(G, x + E, y + (k ? E : c ? 0 : E), w - 2 * E, hh - 3, d); if (led) tira(G, x + 3, y + hh - .8 - (k === ne ? E : 0), w - 6, 1.2, 20); } }
+        if (s.k === 'pa') puertas(G, x, z, w, c, d, { ...o, tir: 'arriba' });
+        if (s.k === 'ca') cajonera(G, x, z, w, c, d, d, s.n);
+        if (s.k === 'pt') { if (H > 200) { puertas(G, x, z, w, 200 - z, d, { ...o, tir: 'lado' }); puertas(G, x, 200, w, H - 200, d, { ...o, tir: 'abajo' }); } else puertas(G, x, z, w, H - z, d, { ...o, tir: H > 120 ? 'lado' : 'arriba' }); }
+      }); agujeros(G, 'A');
       if (H < 200) planta(G, W - Math.min(16, W * .3), H, 16, 1.1);
       cota(V(-W / 2, 0, 50), V(W / 2, 0, 50), num(R.bancho)); cota(V(W / 2 + 8, 0, D), V(W / 2 + 8, H, D), num(R.balto || 1.8));
       return { az: .4, el: H <= 100 ? .24 : .12, alto: H };
@@ -636,13 +697,14 @@ export function crearMandos(donde, { alTono, alAgrandar, agrandable = true } = {
       R = { ...r }; visor.armar(R); const t = tonoDe(R); donde.querySelectorAll('[data-tono]').forEach(b => marca(b, b.dataset.tono === t));
       $('[data-v=abrir]').hidden = !visor.seAbre();
     },
+    abrir(si) { const b = $('[data-v=abrir]'); marca(b, si); b.textContent = si ? 'Cerrar' : 'Abrir'; visor.abrir(si); },
     agrandar(si) { if (!agrandable) return; donde.classList.toggle('grande', si); const b = $('[data-v=grande]'); marca(b, si); b.setAttribute('aria-label', si ? 'Achicar' : 'Ver en grande'); if (alAgrandar) alAgrandar(si); },
     grande: () => donde.classList.contains('grande'),
   };
   donde.addEventListener('click', e => {
     const t = e.target.closest('[data-tono]'); if (t) { R.tono = t.dataset.tono; api.armar(R); if (alTono) alTono(R.tono); return; }
     const b = e.target.closest('[data-v]'); if (!b) return; const si = b.getAttribute('aria-pressed') !== 'true';
-    if (b.dataset.v === 'abrir') { marca(b, si); b.textContent = si ? 'Cerrar' : 'Abrir'; visor.abrir(si); }
+    if (b.dataset.v === 'abrir') api.abrir(si);
     if (b.dataset.v === 'medidas') { marca(b, si); visor.medidas(si); }
     if (b.dataset.v === 'grande') api.agrandar(si);
   });
