@@ -5,6 +5,8 @@
    Un agujero, igual: «tramo.tipo.x.alto». R.pasos = ['A.en.120.40']. Vienen también en el enlace para compartir: se validan siempre con est() y pasos(). */
 (function (g) {
   'use strict';
+  /* Celulares con iOS anterior a 15.4 o WebView viejo. */
+  if (!Object.hasOwn) Object.hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const E = 1.8, partir = (a, b, ideal) => { const n = Math.max(1, Math.round((b - a) / ideal)), w = (b - a) / n; return Array.from({ length: n }, (_, i) => [a + w * i, w]); };
   const tope = (v, a, b) => Math.min(b, Math.max(a, v));
 
