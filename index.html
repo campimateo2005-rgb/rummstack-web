@@ -293,8 +293,8 @@ body.cot-abierto{overflow:hidden}
 .detalle li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .detalle li span:last-child{color:var(--ink2);text-align:right}
 .cot-form{display:grid;gap:10px;margin-top:6px;background:none;box-shadow:none;padding:0}
-.cot-form .row2{gap:8px}
-.seguir{width:100%;margin-top:14px}#alz~.seguir{position:sticky;bottom:12px;z-index:1;box-shadow:0 0 0 6px var(--card)}
+.cot-form .row2{gap:8px}.row2{align-items:start}
+.seguir{width:100%;margin-top:14px}@media(max-width:899px) and (min-height:521px){#alz~.seguir{position:sticky;bottom:12px;z-index:1;box-shadow:0 0 0 6px var(--card)}}
 .err{color:#a3341a;font-size:14px;font-weight:600;line-height:1.35}.exacta+.err{display:block;margin-top:8px}[aria-invalid=true]{border-color:#a3341a}
 .aviso-dib{margin:12px 0;padding:10px 14px;border-radius:14px;background:#f7e8d8;font-size:14px}.alla{width:100%;margin:0 0 14px}
 .exacta{display:flex;gap:8px;align-items:end;margin-top:14px;padding:0;background:none;box-shadow:none}.exacta label{flex:1}.exacta .btn{padding:12px 20px}
@@ -644,7 +644,7 @@ window.pedirPresupuesto=async(form,datos,texto,asunto)=>{
 /* Con código de área son 10 números o más; "15…" sin el área no sirve para escribirle. */
 /* El aviso va escrito en la página: el globito del navegador no aparece dentro de algunas apps. */
 window.avisarEn=(campo,txt,donde=campo)=>{const viejo=donde.nextElementSibling;if(viejo&&viejo.classList.contains('err'))viejo.remove();if(!txt){campo.removeAttribute('aria-invalid');return}
- const s=document.createElement('small');s.className='err';s.setAttribute('role','alert');s.textContent=txt;donde.after(s);campo.setAttribute('aria-invalid','true');campo.focus();campo.addEventListener('input',()=>{s.remove();campo.removeAttribute('aria-invalid')},{once:true})};
+ const s=document.createElement('small');s.className='err';s.setAttribute('role','alert');s.textContent=txt;donde.after(s);campo.setAttribute('aria-invalid','true');campo.focus();s.scrollIntoView({block:'nearest'});campo.addEventListener('input',()=>{s.remove();campo.removeAttribute('aria-invalid')},{once:true})};
 window.nombreOk=campo=>{const bien=!!campo.value.trim();avisarEn(campo,bien?'':'Poné tu nombre, así sabemos con quién hablamos.');return bien};
 window.celularOk=(campo)=>{const d=campo.value.replace(/\D/g,''),bien=d.length>=10&&!d.startsWith('15');avisarEn(campo,bien?'':'Poné tu celular con código de área y sin el 15. Ej: 11 2345 6789.');return bien};
 document.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(a)try{gtag('event','cta_click',{line:'muebles',label:a.textContent.trim().slice(0,60),target:a.getAttribute('href')})}catch(x){}});
@@ -721,7 +721,7 @@ if(grid){pintarBanio('');
 }
 
 /* ---- Precios de referencia (pesos, dic 2026, sin IVA, con materiales, armado y colocación). Cambiar acá.
-   Cocina, placard y lavadero salen del costo real (placas, herrajes y horas) más 50 %. ---- */
+   Las cuentas de costo están en el sistema interno, no acá: este repo es público. ---- */
 const P={vanitory:520000,vanitoryBase:60000,espejoLed:160000,botiquin:230000,toallero:35000,estante:50000,division:30000,laminado:95000,retiro:60000,luz:55000,espejo:90000,cajonera:150000,rack:320000,escritorio:280000,bajo:510000,alacena:460000,torre:650000,placard:270000,interior:190000,vestidor:205000,lavadero:480000,cajones:340000,cajonSuave:240000,torreSuave:120000,flete:120000,fleteLejos:180000};
 /* Herrajes especiales de cocina: se eligen de a uno y se suman al precio. La despensa trae su mueble. */
 const EQUIPO={magic:800000,despensa:1500000,tachos:360000,especiero:180000,elevable:350000};
@@ -968,7 +968,9 @@ async function ver3d(){
  try{vis3d.armar({...vigentes(),tono:R.tono});const p=flujo()[paso];if(p!==pasoAnt){if(p==='pasos')vis3d.abrir(true);else if(pasoAnt==='pasos')vis3d.abrir(false);pasoAnt=p}}catch(e){quitar3d()}
 }
 /* Elegir el color en el 3D también contesta la pregunta del color y actualiza el precio. */
+const enviando=()=>!!card.querySelector('#cot-form [type=submit]:disabled');
 function cambiarTono(t){
+ if(enviando())return;
  R.tono=t;R.color=FAMILIA[t];try{gtag('event','cotizador_3d_color',{valor:t})}catch(e){}
  if(ocupado)return;
  if($('#alz'))pintarAlz();
@@ -1089,7 +1091,7 @@ function tocarAlz(e){
  }
  pintarAlz();if(cambio){guardar();ver3d()}
  /* Que se vean juntos el dibujo y las opciones del módulo tocado. */
- if(d.m){const o=card.querySelector('.alz-m');if(o&&o.getBoundingClientRect().bottom>innerHeight-80)cot.scrollBy({top:$('#alz').getBoundingClientRect().top-66,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ if((d.m||d.pa)&&innerWidth<900){const o=card.querySelector(d.m?'.alz-m':'.alz-e');if(o&&o.getBoundingClientRect().bottom>innerHeight-80)cot.scrollBy({top:$('#alz').getBoundingClientRect().top-66,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
  return true;
 }
 /* Mover un agujero: con el dedo, con el mouse o con las flechas del teclado. */
@@ -1098,10 +1100,10 @@ card.addEventListener('pointerdown',e=>{
  const b=e.target.closest('.pa');if(!b||e.button)return;const i=+b.dataset.pa,w=b.parentNode.getBoundingClientRect(),al=()=>{const t=MO.plan(R).tramos.find(q=>q.id===alz.tr);return t.alto+(R.tipo==='vanitory'?4:0)};let movio=false;const x0=e.clientX,y0=e.clientY;
  b.setPointerCapture(e.pointerId);
  const mv=ev=>{if(!movio&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<4)return;movio=true;const A=al(),t=MO.plan(R).tramos.find(q=>q.id===alz.tr),[p]=moverPaso(i,(ev.clientX-w.left)/w.width*t.ancho,A-(ev.clientY-w.top)/w.height*A);b.style.left=p.x/t.ancho*100+'%';b.style.top=(A-(p.k==='ds'?4:p.y))/A*100+'%';if(alz.sel===i){const X=card.querySelector('[data-pos=x]'),Y=card.querySelector('[data-pos=y]');if(X)X.value=p.x;if(Y)Y.value=p.y}};
- const fin=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',fin);b.removeEventListener('pointercancel',fin);if(movio){alz.sel=i;/* el toque que sigue al arrastre no hace falta */setTimeout(()=>{pintarAlz();ver3d()},0)}};
+ const fin=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',fin);b.removeEventListener('pointercancel',fin);if(movio){alz.sel=i;/* el toque que sigue al arrastre no hace falta */setTimeout(()=>{pintarAlz();guardar();ver3d()},0)}};
  b.addEventListener('pointermove',mv);b.addEventListener('pointerup',fin);b.addEventListener('pointercancel',fin);
 });
-card.addEventListener('keydown',e=>{const b=e.target.closest('.pa'),v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!b||!v)return;e.preventDefault();const i=+b.dataset.pa,p=MO.pasos(R)[i];alz.sel=i;moverPaso(i,p.x+v[0]*2,p.y+v[1]*2);pintarAlz();ver3d()});
+card.addEventListener('keydown',e=>{const b=e.target.closest('.pa'),v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!b||!v)return;e.preventDefault();const i=+b.dataset.pa,p=MO.pasos(R)[i];alz.sel=i;moverPaso(i,p.x+v[0]*2,p.y+v[1]*2);pintarAlz();guardar();ver3d()});
 card.addEventListener('change',e=>{const c=e.target.closest('[data-pos]');if(!c||alz.sel===null)return;const p=MO.pasos(R)[alz.sel],n=parseFloat(c.value.replace(',','.'));if(p&&n>=0)moverPaso(alz.sel,c.dataset.pos==='x'?n:p.x,c.dataset.pos==='y'?n:p.y);/* después del toque: si no, se pierde el campo que sigue */setTimeout(()=>{pintarAlz();guardar();ver3d()},0)});
 
 /* Preguntas donde se puede elegir más de una: tocar marca o desmarca, y se avanza con «Seguir». */
@@ -1150,7 +1152,7 @@ async function enviar(e){
  const txt=L.join('\n');
  const mueble=(Q.tipo.ops.find(o=>o.v===R.tipo)||{t:''}).t;
  const entro=await pedirPresupuesto($('#cot-form'),{origen:'cotizador',item:R.tipo,nombre:n,telefono:tel,localidad:loc,mueble,detalle:detalle(),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
- if(entro){enviado=true;guardar();card.querySelectorAll('[data-atras],[data-alla]').forEach(b=>{b.style.visibility='hidden'})}
+ if(entro&&card.querySelector('.listo')){enviado=true;guardar();card.querySelectorAll('[data-atras],[data-alla]').forEach(b=>{b.style.visibility='hidden'})}
 }
 
 async function compartir(){
@@ -1176,7 +1178,7 @@ function sanear(o,q){
  }finally{R=antes}
 }
 function recuperar(){
- try{const g=JSON.parse(localStorage.getItem(GUARDA));if(!g||!g.R||!(Date.now()-g.t<2592e5))return;
+ try{const g=JSON.parse(localStorage.getItem(GUARDA));if(!g||!g.R||!(Date.now()-g.t<2592e5)){localStorage.removeItem(GUARDA);return}
   const o=g.R,r=sanear(o,{get:k=>k==='mods'&&o.mods?Object.entries(o.mods).map(x=>x.join('-')).join('_'):k==='pasos'&&Array.isArray(o.pasos)?o.pasos.join('_'):null});
   if(r){R=r;paso=hasta(g.paso)}}catch(e){R={};paso=0}
 }
@@ -1211,7 +1213,7 @@ card.addEventListener('submit',e=>{const f=e.target.closest('[data-exacta]');if(
  if(n===null){avisarEn(c,'Poné una medida entre '+m(LIMITE[k][0])+' y '+m(LIMITE[k][1])+'.',f);return}
  elegir(k,n,true)});
 card.addEventListener('click',e=>{
- if(ocupado||e.target.closest('[data-no]'))return;
+ if(ocupado||enviando()||e.target.closest('[data-no]'))return;
  if(e.target.closest('[data-compartir]')){compartir();return}
  if(e.target.closest('[data-alla]')){const f=$('#cot-form');f.scrollIntoView({block:'center',behavior:'smooth'});$('#cot-name').focus({preventScroll:true});return}
  const sg=e.target.closest('[data-seguir]');if(sg){const k=sg.dataset.seguir;elegir(k,R[k]||[],true);return}
@@ -1229,13 +1231,13 @@ document.addEventListener('keydown',e=>{if(!abierto)return;if(vis3d&&vis3d.grand
  if(/^[a-f]$/i.test(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const ops=card.querySelectorAll('.op');const b=ops['abcdef'.indexOf(e.key.toLowerCase())];if(b)b.click()}});
 addEventListener('popstate',()=>{
  if(alVolver){alVolver();return}
- if(!abierto){if(location.hash==='#cotizar')abrir();return}
+ if(!abierto){if(location.hash==='#cotizar'){abrir();history.replaceState({...history.state,b:history.state.d},'')}return}
  if(location.hash!=='#cotizar'){cerrar();return}
  const s=history.state;if(!s||!s.cot)return;
  /* Con el 3D en grande, «atrás» sólo lo achica. */
  if(vis3d&&vis3d.grande()){vis3d.agrandar(false);if(s.p<paso){alVolver=()=>{alVolver=null};history.forward()}return}
  if(enviado){salir();return}
- const n=hasta(s.p);if(n!==paso){const d=n<paso?-1:1;paso=n;pintar(d)}
+ const n=hasta(s.p);if(n===paso&&s.p>n){history.back();return}if(n!==paso){const d=n<paso?-1:1;paso=n;pintar(d)}
 });
 /* /?tipo=cocina&pared=3…#cotizar (viene de /3d/): arranca con eso contestado. Sólo se aceptan opciones que existen. */
 function delEnlace(){
