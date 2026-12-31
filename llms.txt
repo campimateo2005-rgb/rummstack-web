@@ -17,6 +17,10 @@ Datos clave:
 
 Muebles de cocina, placares, muebles de lavadero y bibliotecas. Con seña, se entregan en menos de dos semanas. El cliente envía medidas, color y la idea desde el formulario de https://rummstack.com/#presupuesto y recibe respuesta en el día hábil; el precio final se pasa después de medir.
 
+## Cambio de puertas y frentes de cocina
+
+Si los muebles de la cocina están sanos (estantes derechos, base sin hinchar, bisagras firmes), Rummstack cambia sólo las puertas y los frentes de cajón, a la medida de cada hueco y con bisagras nuevas. La mesada y los muebles quedan. Precio aproximado contando puertas y cajones en https://rummstack.com/cotizar?tipo=frentes
+
 ## Muebles de baño
 
 Vanitorys a medida: se elige ancho, colgado o apoyado, bacha, y módulo por módulo si lleva puertas, cajones o estantes; se dejan hechos los agujeros para desagüe, agua y enchufes. Se cotizan online en https://rummstack.com/#cotizar
