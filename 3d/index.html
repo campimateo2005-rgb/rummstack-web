@@ -63,8 +63,9 @@ footer p{margin:2px 0 0;color:#6b5d51;font-size:14px}
 const $=s=>document.querySelector(s),caja=$('#v');
 try{
  const m=await import('/js/mueble3d.js');
- let R=m.deEnlace(location.search)||m.deEnlace('tipo=cocina&forma=L&pared=3.2&alacena=toda&torre=1&cajones=cajonera&frente=gola&mesada=granito&tono=roble');
- const rotulo=()=>{const t=m.titulo(R)+' · '+m.TONOS[m.tonoDe(R)].n,e=m.aEnlace(R);$('#t').textContent=t;document.title=t+' en 3D · Rummstack';$('#q').href='/?'+e+'#cotizar';return '/3d/?'+e};
+ const propio=m.deEnlace(location.search);
+ let R=propio||m.deEnlace('tipo=cocina&forma=L&pared=3.2&alacena=toda&torre=1&cajones=cajonera&frente=gola&mesada=granito&tono=roble');
+ const rotulo=()=>{const t=m.titulo(R)+' · '+m.TONOS[m.tonoDe(R)].n,e=m.aEnlace(R);$('#t').textContent=t;document.title=t+' en 3D · Rummstack';if(propio)$('#q').href='/?'+e+'#cotizar';else $('#q').textContent='Cotizar el mío';/* el de ejemplo no trae medidas de nadie */return '/3d/?'+e};
  m.crearMandos(caja,{agrandable:false,alTono:t=>{R.tono=t;R.color=m.TONOS[t].fam;history.replaceState(null,'',rotulo())}}).armar(R);rotulo();
  $('#c').hidden=false;
  $('#c').addEventListener('click',async()=>{const url='https://rummstack.com'+rotulo(),text=m.titulo(R)+' en 3D:';

@@ -614,7 +614,7 @@ export function crearVisor(caja3d, { alTocar } = {}) {
   lienzo3d.toneMapping = T.NeutralToneMapping; lienzo3d.toneMappingExposure = 1;
   const el = lienzo3d.domElement; el.setAttribute('role', 'img'); caja3d.prepend(el);
   const esc = new T.Scene(); esc.background = new T.Color(0xe6dccb);
-  const pm = new T.PMREMGenerator(lienzo3d); esc.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; esc.environmentIntensity = .5; pm.dispose();
+  const entorno = () => { const pm = new T.PMREMGenerator(lienzo3d); esc.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose(); }; entorno(); esc.environmentIntensity = .5;
   esc.add(new T.HemisphereLight(0xffffff, 0xcfc4b4, .5));
   const sol = new T.DirectionalLight(0xfff6ea, 1.55); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -.0006; sol.shadow.normalBias = 1.2; sol.shadow.radius = 5; esc.add(sol, sol.target);
   const cam = new T.PerspectiveCamera(30, 1, 10, 6000), ctr = new T.OrbitControls(cam, el);
@@ -623,6 +623,8 @@ export function crearVisor(caja3d, { alTocar } = {}) {
   let obra = null, cotas = null, conCotas = true, abre = 0, meta = 0, tocado = false, pedido = 0, vaiven = 0, vivo = true, fijo = null, antes = 0;
 
   const pedir = () => { if (vivo && !pedido) pedido = requestAnimationFrame(cuadro); };
+  /* Al volver de otra app el celular puede haber borrado la memoria de video: se rehace la luz y se dibuja de nuevo. */
+  el.addEventListener('webglcontextrestored', () => { if (!vivo) return; entorno(); lienzo3d.shadowMap.needsUpdate = true; pedir(); });
   function mover() {
     obra.moviles.forEach((m, i) => {
       const n = obra.moviles.length, r = n > 1 ? i / (n - 1) * .35 : 0, k = Math.min(1, Math.max(0, (abre - r) / .65)), s = k * k * (3 - 2 * k);
@@ -698,7 +700,7 @@ export function crearMandos(donde, { alTono, alAgrandar, agrandable = true } = {
       $('[data-v=abrir]').hidden = !visor.seAbre();
     },
     abrir(si) { const b = $('[data-v=abrir]'); marca(b, si); b.textContent = si ? 'Cerrar' : 'Abrir'; visor.abrir(si); },
-    agrandar(si) { if (!agrandable) return; donde.classList.toggle('grande', si); const b = $('[data-v=grande]'); marca(b, si); b.setAttribute('aria-label', si ? 'Achicar' : 'Ver en grande'); if (alAgrandar) alAgrandar(si); },
+    agrandar(si) { if (!agrandable) return; donde.classList.toggle('grande', si); const b = $('[data-v=grande]'); marca(b, si); b.setAttribute('aria-label', si ? 'Cerrar pantalla completa' : 'Ver en grande'); b.innerHTML = I3(si ? 'M6 6l12 12M18 6L6 18' : 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5'); if (alAgrandar) alAgrandar(si); },
     grande: () => donde.classList.contains('grande'),
   };
   donde.addEventListener('click', e => {
