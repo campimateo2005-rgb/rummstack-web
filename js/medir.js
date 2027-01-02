@@ -40,7 +40,7 @@ try{
   const e={q:que,p:pagina};if(d)e.d=String(d).slice(0,80);if(Number.isFinite(v)&&v>=0)e.v=Math.round(v);cola.push(e);if(!reloj)reloj=setTimeout(mandar,1200)};
  addEventListener('pagehide',mandar);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')mandar()});
 
- anotar('pagina');
+ anotar('pagina');mandar();/* la entrada sale ya: si se va enseguida, igual cuenta */
  /* En la tienda los avisos traen el código: se anota el nombre del producto, que es lo que se lee en el panel. */
  const enTienda=pagina==='/tienda/';
  const nombres=enTienda?fetch('/tienda/catalogo.json').then(r=>r.json()).then(c=>{const n={};c.productos.forEach(p=>{n[p.id]=p.n;p.v.forEach(x=>{n[x.sku]=p.n})});return n}).catch(()=>({})):Promise.resolve({});
