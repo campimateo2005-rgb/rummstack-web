@@ -1,24 +1,8 @@
 {
  "actualizado": "2027-01-02",
  "correo": {
-  "nota": "Estimado con la lista de MiCorreo de diciembre de 2026, a domicilio. Falta la cuenta.",
-  "tarifas": {
-   "1": {
-    "5": 17929,
-    "10": 23980,
-    "15": 37600
-   },
-   "2": {
-    "5": 20090,
-    "10": 28565,
-    "15": 44800
-   },
-   "3": {
-    "5": 22161,
-    "10": 34346,
-    "15": 53900
-   }
-  },
+  "nota": "Sin tarifas hasta tener la cuenta del correo: mientras tanto el envío se cotiza a mano.",
+  "tarifas": {},
   "provincias": {
    "CABA": 1,
    "Buenos Aires": 1,
@@ -558,7 +542,6 @@
    "med": "Para módulo de 400 mm",
    "dibujo": "cesto2",
    "envio": "correo",
-   "kg": 13,
    "colores": [],
    "v": [
     {
@@ -578,7 +561,6 @@
    "med": "Para módulo de 300 mm",
    "dibujo": "cesto1",
    "envio": "correo",
-   "kg": 10,
    "colores": [],
    "v": [
     {
@@ -598,7 +580,6 @@
    "med": "Para módulo de 300 mm",
    "dibujo": "cesto2",
    "envio": "correo",
-   "kg": 10,
    "colores": [],
    "v": [
     {
@@ -618,7 +599,6 @@
    "med": "Se elige según el módulo",
    "dibujo": "cubiertero",
    "envio": "correo",
-   "kg": 5,
    "colores": [],
    "v": [
     {
@@ -648,7 +628,6 @@
    "med": "700 mm",
    "dibujo": "secaplatos",
    "envio": "correo",
-   "kg": 5,
    "colores": [],
    "v": [
     {
@@ -668,7 +647,6 @@
    "med": "",
    "dibujo": "portaplatos",
    "envio": "correo",
-   "kg": 5,
    "colores": [],
    "v": [
     {
@@ -688,7 +666,6 @@
    "med": "Acero, negro",
    "dibujo": "granero",
    "envio": "correo",
-   "kg": null,
    "colores": [],
    "v": [
     {
@@ -723,7 +700,6 @@
    "med": "Hierro, negro",
    "dibujo": "patas",
    "envio": "correo",
-   "kg": null,
    "colores": [],
    "v": [
     {
@@ -743,7 +719,6 @@
    "med": "Hierro, negro",
    "dibujo": "patasbajas",
    "envio": "correo",
-   "kg": null,
    "colores": [],
    "v": [
     {
@@ -763,7 +738,6 @@
    "med": "Hierro macizo de 3,2 mm, negro",
    "dibujo": "perchero",
    "envio": "correo",
-   "kg": null,
    "colores": [],
    "v": [
     {
@@ -793,7 +767,6 @@
    "med": "31 × 14 cm, acero, negro",
    "dibujo": "organizador",
    "envio": "correo",
-   "kg": null,
    "colores": [],
    "v": [
     {

@@ -1,17 +1,20 @@
 /* Tienda de Rummstack. Productos y precios en catalogo.json: es lo único que hay que tocar para cambiarlos.
    Acá no van costos ni descuentos de proveedores: este repo es público. */
 (async()=>{
-/* 'prueba': no se cobra ni se guarda nada. 'cobro': el pedido va a la función de Supabase y de ahí a Mercado Pago. */
-const MODO='prueba';
+/* 'pedido': no se cobra; el pedido entra al sistema interno como una consulta y se contesta a mano. 'prueba': no se cobra ni se guarda nada.
+   'cobro': el pedido va a la función de Supabase y de ahí a Mercado Pago (antes, cargar los pesos y las tarifas en catalogo.json). */
+const MODO='pedido',PIDE=MODO==='pedido';
+/* La misma entrada que usa el formulario de la portada. La clave es pública a propósito: sólo deja agregar un pedido, no leer nada. */
+const PEDIR='https://xjcrasleagpxdsymotgz.supabase.co/rest/v1/rpc/pedir_presupuesto',CLAVE='sb_publishable_EvBGq-aiWGRq9aEHQNF_aw_myHDQm3k';
 const PAGO='https://xjcrasleagpxdsymotgz.supabase.co/functions/v1/tienda-pago';
 /* Retiro en el showroom: apagado hasta que abra. El descuento es para efectivo + retiro y sólo en lo de Campi. */
-const RETIRO=false,DESC_EFECTIVO=17.36;
+const RETIRO=false,DESC_EFECTIVO=0;/* se define al abrir */
 const $=(s,d=document)=>d.querySelector(s),$$=(s,d=document)=>[...d.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pesos=n=>'$'+Math.round(n).toLocaleString('es-AR');
 /* En algunas vistas previas no se puede tocar la dirección. */
 const ruta=u=>{try{history.replaceState(null,'',u)}catch(e){}};
-const medir=(ev,d)=>{try{(window.dataLayer=window.dataLayer||[]).push({event:ev,...d})}catch(e){}};
+const medir=(ev,d)=>{try{gtag('event',ev,d)}catch(e){}};
 let CAT;
 try{const r=await fetch('/tienda/catalogo.json');if(!r.ok)throw 0;CAT=await r.json()}
 catch(e){$$('.grilla').forEach(g=>g.innerHTML='<p>No pudimos cargar los productos. Probá de nuevo en un ratito.</p>');return}
@@ -50,12 +53,12 @@ function verProducto(id){
  const dib=()=>{
   const variosT=p.v.length>1;
   abrir('<div class="ficha">'+foto(p)+'<div class="tx"><small>'+esc(p.marca)+'</small><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p>'+
-   (v.p?'<div class="precio">'+pesos(v.p)+'</div><span class="nota">Precio final, en un pago. También en cuotas con tarjeta.</span>':'<div class="precio">Próximamente</div><span class="nota">Todavía no tenemos el precio de este producto.</span>')+
+   (v.p?'<div class="precio">'+pesos(v.p)+'</div><span class="nota">'+(PIDE?'Precio con IVA, sin el envío.':'Precio final, en un pago. También en cuotas con tarjeta.')+'</span>':'<div class="precio">Próximamente</div><span class="nota">Todavía no tenemos el precio de este producto.</span>')+
    (variosT?'<fieldset class="campo"><legend>'+(p.parte==='banio'?'Medida':'Modelo')+'</legend><div class="ops" data-k="v">'+p.v.map(x=>'<button type="button" data-v="'+esc(x.sku)+'" aria-pressed="'+(x===v)+'">'+esc(x.t)+'</button>').join('')+'</div></fieldset>':'')+
    (p.colores.length>1?'<fieldset class="campo"><legend>Color</legend><div class="ops" data-k="c">'+p.colores.map(x=>'<button type="button" data-v="'+esc(x)+'" aria-pressed="'+(x===col)+'">'+esc(x)+'</button>').join('')+'</div></fieldset>':'')+
    (v.p?'<button type="button" class="btn ancho" id="sumar">Agregar al carrito</button>':'<a class="btn ancho" href="mailto:info@rummstack.com?subject='+encodeURIComponent('Avisame cuando llegue: '+p.n)+'">Avisame cuando llegue</a>')+
    '<ul class="datos-p">'+(!variosT&&v.t?'<li><b>Medida:</b> '+esc(v.t)+'</li>':'')+(p.med?'<li><b>Detalle:</b> '+esc(p.med)+'</li>':'')+(p.colores.length===1?'<li><b>Color:</b> '+esc(p.colores[0])+'</li>':'')+
-   '<li><b>Código:</b> '+esc(v.sku)+'</li><li><b>Envío:</b> '+(p.envio==='correo'?'por correo a todo el país':'con flete; el costo depende de tu zona')+'</li>'+(p.foto?'':'<li>El dibujo es ilustrativo.</li>')+'</ul>'+
+   '<li><b>Código:</b> '+esc(v.sku)+'</li><li><b>Envío:</b> '+(p.envio==='correo'?'por correo a todo el país':PIDE?'lo coordinamos con vos':'con flete; el costo depende de tu zona')+'</li>'+(p.foto?'':'<li>El dibujo es ilustrativo.</li>')+'</ul>'+
    (p.d3?'<p style="margin:14px 0 0"><a href="https://amoblamientoscampi.com.ar/3d/?linea='+esc(p.d3)+'" target="_blank" rel="noopener">Verlo en 3D en la web de Campi</a></p>':'')+
    '<p class="cruce">'+cr[0]+' <a href="'+cr[2]+'">'+cr[1]+'</a>.</p></div></div>',false,p.n);
   $$('.ops',hoja).forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(o.dataset.k==='v')v=porSku[b.dataset.v].v;else col=b.dataset.v;const y=hoja.scrollTop;dib();hoja.scrollTop=y;$('[data-v="'+CSS.escape(b.dataset.v)+'"]',hoja).focus({preventScroll:true})}));
@@ -74,10 +77,45 @@ function correo(prov){const kg=carro.reduce((a,x)=>a+(porSku[x.sku].p.envio==='c
  const t=CAT.correo.tarifas[CAT.correo.provincias[prov]];if(!t)return null;const k=Object.keys(t).map(Number).sort((a,b)=>a-b).find(x=>kg<=x);return k?t[k]:null}
 const linea=(x,i)=>{const {p,v}=porSku[x.sku];return '<div class="linea">'+foto(p)+'<div><b>'+esc(p.n)+'</b><small>'+esc([v.t,x.col].filter(Boolean).join(' · '))+'</small><div class="cant"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button><span>'+x.n+'</span><button type="button" data-i="'+i+'" data-d="1" aria-label="Sumar uno">+</button></div></div><strong>'+pesos(v.p*x.n)+'</strong></div>'};
 function verCarro(){
- abrir('<h2>Tu carrito</h2>'+(carro.length?carro.map(linea).join('')+'<div class="totales"><div class="t"><span>Subtotal</span><span>'+pesos(subtotal())+'</span></div></div><p class="nota">El envío se suma en el paso siguiente.</p><button type="button" class="btn ancho" id="seguir">Continuar</button>':'<p>Todavía no agregaste nada.</p><button type="button" class="btn ancho" id="volver">Ver productos</button>'),true,'Tu carrito');
+ abrir('<h2>Tu carrito</h2>'+(carro.length?carro.map(linea).join('')+'<div class="totales"><div class="t"><span>Subtotal</span><span>'+pesos(subtotal())+'</span></div></div><p class="nota">'+(PIDE?'Todavía no pagás nada: dejanos tu pedido y te escribimos.':'El envío se suma en el paso siguiente.')+'</p><button type="button" class="btn ancho" id="seguir">Continuar</button>':'<p>Todavía no agregaste nada.</p><button type="button" class="btn ancho" id="volver">Ver productos</button>'),true,'Tu carrito');
  $$('.cant button',hoja).forEach(b=>b.addEventListener('click',()=>{const x=carro[b.dataset.i];x.n=Math.min(20,x.n+ +b.dataset.d);if(x.n<1)carro.splice(b.dataset.i,1);guardar();verCarro()}));
- const s=$('#seguir'),v=$('#volver');if(s)s.addEventListener('click',()=>{medir('begin_checkout',{value:subtotal()});verDatos()});if(v)v.addEventListener('click',cerrar)}
+ const s=$('#seguir'),v=$('#volver');if(s)s.addEventListener('click',()=>{medir('begin_checkout',{value:subtotal()});PIDE?verPedido():verDatos()});if(v)v.addEventListener('click',cerrar)}
 $('#ver-carro').addEventListener('click',verCarro);
+
+/* ---- Pedido sin cobro ---- */
+const Q={nombre:'',tel:'',mail:'',prov:'Buenos Aires',loc:'',nota:''};
+/* El mismo pedido mandado dos veces (doble toque, reintento) lleva la misma clave y entra una sola vez. */
+let clavePedido=null;
+function renglones(){
+ const L=carro.map(x=>{const {p,v}=porSku[x.sku];return x.n+' × '+[p.n,v.t,x.col].filter(Boolean).join(' ')+' ('+x.sku+'): '+pesos(v.p*x.n)});
+ /* La base guarda hasta 30 renglones de 200 letras: si el carrito es muy largo, van juntos. */
+ const R=[];L.forEach(t=>{if(L.length>18&&R.length&&(R[R.length-1]+' · '+t).length<190)R[R.length-1]+=' · '+t;else R.push(t)});
+ return [...R,'Total que vio: '+pesos(subtotal())+', con IVA y sin envío','Provincia: '+Q.prov,...(Q.mail?['Mail: '+Q.mail]:[]),...(Q.nota.match(/[^]{1,190}/gu)||[])]}
+function verPedido(){
+ const campo=(k,t,x='')=>'<label>'+t+'<input name="'+k+'" value="'+esc(Q[k])+'" '+x+'></label>';
+ abrir('<div class="pasos"><h2 style="margin:0">Dejar tu pedido</h2><p style="margin:0">Todavía no pagás nada. Te escribimos para confirmarte la disponibilidad, la entrega y cómo pagar.</p><form id="fin" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><fieldset><legend>Tus datos</legend>'+campo('nombre','Nombre y apellido','autocomplete="name" maxlength="60"')+campo('tel','Celular con código de área','type="tel" autocomplete="tel" maxlength="30" placeholder="11 2345 6789"')+campo('mail','Mail (si querés)','type="email" autocomplete="email" maxlength="120"')+
+ '<label>Provincia<select name="prov">'+Object.keys(CAT.correo.provincias).map(x=>'<option'+(x===Q.prov?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+campo('loc','Localidad','autocomplete="address-level2" maxlength="80"')+campo('nota','¿Algo que quieras contarnos? (si querés)','maxlength="500"')+'</fieldset>'+
+ '<div class="totales"><div><span>Envío</span><span>Lo coordinamos con vos</span></div><div class="t"><span>Productos</span><span>'+pesos(subtotal())+'</span></div></div><button class="btn ancho" type="submit" id="pagar">Enviar pedido</button><p class="err" id="falla" role="alert" hidden></p><button type="button" class="btn alt ancho" id="atras">Volver al carrito</button><p class="nota">Usamos tus datos sólo para responderte. <a href="/privacy/" target="_blank">Privacidad</a> · <a href="/terms/" target="_blank">Términos</a></p></form></div>',true,'Dejar tu pedido');
+ const f=$('#fin'),al=()=>new FormData(f).forEach((v,k)=>{if(Object.hasOwn(Q,k))Q[k]=String(v).trim()});
+ f.addEventListener('input',e=>{al();const s=e.target.nextElementSibling;if(s&&s.matches('.err')){s.remove();e.target.removeAttribute('aria-invalid')}});
+ $('#atras').addEventListener('click',verCarro);
+ f.addEventListener('submit',e=>{e.preventDefault();al();
+  $$('small.err',f).forEach(x=>x.remove());$$('[aria-invalid]',f).forEach(x=>x.removeAttribute('aria-invalid'));
+  const mal=[],dig=Q.tel.replace(/\D/g,''),pone=(k,ok,t)=>{if(ok)return;const i=f.elements[k],s=document.createElement('small');s.className='err';s.textContent=t;i.after(s);i.setAttribute('aria-invalid','true');mal.push(i)};
+  pone('nombre',Q.nombre,'Poné tu nombre.');pone('tel',dig.length>=10&&!dig.startsWith('15'),'Con código de área y sin el 15.');pone('mail',!Q.mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(Q.mail),'Revisá el mail.');pone('loc',Q.loc,'Poné la localidad.');
+  if(mal.length)return mal[0].focus();enviarPedido(f)})}
+async function enviarPedido(f){
+ const b=$('#pagar'),falla=$('#falla');if(b.disabled)return;
+ const datos={origen:'tienda',nombre:Q.nombre,telefono:Q.tel,localidad:Q.loc,mueble:'Tienda: '+(carro.length===1?porSku[carro[0].sku].p.n:carro.length+' productos'),detalle:renglones()},h=JSON.stringify(datos),total=subtotal();
+ if(!clavePedido||clavePedido.h!==h)clavePedido={h,id:Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('')};
+ b.disabled=true;b.textContent='Enviando…';falla.hidden=true;
+ const mandar=()=>fetch(PEDIR,{method:'POST',headers:{apikey:CLAVE,'Content-Type':'application/json'},body:JSON.stringify({p:{...datos,clave:clavePedido.id,sitio:f.elements.sitio.value}}),signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw 0});
+ try{
+  try{await mandar()}catch(e){await new Promise(s=>setTimeout(s,1200));await mandar()}
+  medir('generate_lead',{line:'tienda',value:total,currency:'ARS'});clavePedido=null;
+  if(f.isConnected)listo('consulta');else{carro=[];guardar()}
+ }catch(e){const a=document.createElement('a');a.textContent='Mandalo por mail';a.href='mailto:info@rummstack.com?subject='+encodeURIComponent('Pedido de la tienda: '+Q.nombre)+'&body='+encodeURIComponent(['Hola Rummstack, quiero hacer este pedido.',...datos.detalle,'Nombre: '+Q.nombre,'Celular: '+Q.tel,'Localidad: '+Q.loc].join('\n'));
+  falla.replaceChildren('No pudimos mandarlo. Probá de nuevo o: ',a);falla.hidden=false;b.disabled=false;b.textContent='Enviar pedido'}}
 
 /* ---- Datos, entrega y pago ---- */
 const D={nombre:'',tel:'',mail:'',entrega:'envio',prov:'Buenos Aires',cp:'',loc:'',dir:'',pago:'mp'};
@@ -119,14 +157,14 @@ async function comprar(){
 function pruebaMP(){
  abrir('<h2>Mercado Pago</h2><div class="mp"><h3>Acá se abre Mercado Pago</h3><p>El cliente paga '+pesos(cuenta().total)+' con tarjeta, débito o dinero en cuenta, y elige las cuotas. Esto es una prueba: no se cobra nada.</p><button type="button" class="btn ancho" id="si">Simular pago aprobado</button><button type="button" class="btn alt ancho" id="no" style="margin-top:10px">Simular pago rechazado</button></div>',true,'Mercado Pago, prueba');
  $('#si').addEventListener('click',()=>listo('ok'));$('#no').addEventListener('click',()=>listo('error'))}
-const MENSAJES={ok:['¡Gracias por tu compra!','Cuando Mercado Pago nos confirma el pago te escribimos para coordinar la entrega.'],pendiente:['Tu pago está en proceso','Mercado Pago todavía lo está revisando. Te escribimos apenas se confirme.'],error:['El pago no se completó','No se te cobró nada. Tu carrito sigue como estaba: podés probar con otro medio de pago.'],pedido:['¡Recibimos tu pedido!','Te escribimos en el día hábil con los datos para pagar y coordinar la entrega.'],prueba:['Así termina un pedido por transferencia','El cliente recibe el alias y ustedes confirman cuando entra la plata. Es una prueba: no se guardó nada.']};
+const MENSAJES={consulta:['¡Listo! Ya nos llegó tu pedido.','Te escribimos en el día hábil para confirmarte la disponibilidad, la entrega y cómo pagar. Todavía no pagaste nada.'],ok:['¡Gracias por tu compra!','Cuando Mercado Pago nos confirma el pago te escribimos para coordinar la entrega.'],pendiente:['Tu pago está en proceso','Mercado Pago todavía lo está revisando. Te escribimos apenas se confirme.'],error:['El pago no se completó','No se te cobró nada. Tu carrito sigue como estaba: podés probar con otro medio de pago.'],pedido:['¡Recibimos tu pedido!','Te escribimos en el día hábil con los datos para pagar y coordinar la entrega.'],prueba:['Así termina un pedido por transferencia','El cliente recibe el alias y ustedes confirman cuando entra la plata. Es una prueba: no se guardó nada.']};
 function listo(k,num){const m=MENSAJES[k];if(!m)return;if(k!=='error'){carro=[];guardar()}
  abrir('<h2>'+m[0]+'</h2><p>'+m[1]+'</p>'+(num?'<p><b>Pedido '+esc(num)+'</b></p>':'')+'<button type="button" class="btn ancho" id="fin-ok">'+(k==='error'?'Volver al carrito':'Seguir mirando')+'</button>',true,m[0]);
  $('#fin-ok').addEventListener('click',()=>k==='error'?verCarro():cerrar())}
 
 /* Vuelta de Mercado Pago (?pago=…) o enlace a un producto (?p=…). La vuelta sólo muestra un cartel: quien confirma es el aviso de Mercado Pago. */
 const q=new URLSearchParams(location.search);
-if(['ok','pendiente','error'].includes(q.get('pago'))){const k=q.get('pago'),num=/^[A-Z0-9-]{4,20}$/.test(q.get('pedido')||'')?q.get('pedido'):'';ruta(location.pathname);listo(k,num)}
+if(!PIDE&&['ok','pendiente','error'].includes(q.get('pago'))){const k=q.get('pago'),num=/^[A-Z0-9-]{4,20}$/.test(q.get('pedido')||'')?q.get('pedido'):'';ruta(location.pathname);listo(k,num)}
 else if(q.get('p'))verProducto(q.get('p'));
 else if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
 
