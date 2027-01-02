@@ -54,8 +54,9 @@ document.addEventListener('keydown',e=>{if(velo.hidden)return;if(e.key==='Escape
 
 /* ---- Ficha ---- */
 const CRUCE={banio:['¿Otra medida o distribución?','Hacemos el vanitory a medida','/cotizar?tipo=vanitory'],cocina:['¿Vas a cambiar la cocina?','La hacemos a medida','/cotizar?tipo=cocina'],casa:['¿Necesitás un mueble que entre justo?','Cotizalo a medida','/cotizar'],puertas:['¿Es para un placard?','Mirá cuánto sale a medida','/cotizar?tipo=placard']};
-function verProducto(id){
- const p=porId(id);if(!p)return;let v=conPrecio(p)[0]||p.v[0],col=p.colores[0]||'';
+/* cm: la medida que ya eligió en el cotizador (/tienda/?p=curve&cm=80). Si no existe, abre en la primera. */
+function verProducto(id,cm){
+ const p=porId(id);if(!p)return;let v=(cm&&conPrecio(p).find(x=>+(x.t.match(/\d+/)||[])[0]===+cm))||conPrecio(p)[0]||p.v[0],col=p.colores[0]||'';
  ruta(location.pathname+'?p='+encodeURIComponent(id)+location.hash);
  const cr=CRUCE[p.parte==='banio'?'banio':p.grupo];
  const dib=()=>{
@@ -180,7 +181,7 @@ function listo(k,num){const m=MENSAJES[k];if(!m)return;if(k!=='error'){carro=[];
 /* La venta se mide una sola vez, y sólo si el pago salió de este navegador. */
 if(!PIDE&&q.get('pago')==='ok')try{const c=JSON.parse(localStorage.getItem('rs-compra'));if(c&&c.id===q.get('pedido')){localStorage.removeItem('rs-compra');medir('purchase',{transaction_id:c.id,value:c.total,currency:'ARS'})}}catch(e){}
 if(!PIDE&&['ok','pendiente','error'].includes(q.get('pago'))){const k=q.get('pago'),num=/^[A-Z0-9-]{4,20}$/.test(q.get('pedido')||'')?q.get('pedido'):'';ruta(location.pathname);listo(k,num)}
-else if(q.get('p'))verProducto(q.get('p'));
+else if(q.get('p'))verProducto(q.get('p'),q.get('cm'));
 else if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
 
 /* Para buscadores: los productos que se pueden comprar. */
