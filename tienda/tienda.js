@@ -22,7 +22,7 @@ const P=CAT.productos,porId=id=>P.find(p=>p.id===id),porSku={};
 P.forEach(p=>p.v.forEach(v=>porSku[v.sku]={p,v}));
 $('#prueba').hidden=MODO!=='prueba';
 const GRUPOS={banio:[['','Todos'],['pie','De pie'],['aereo','Colgados'],['espejo','Espejos LED']],hogar:[['','Todos'],['cocina','Cocina'],['casa','Percheros y patas'],['puertas','Puertas']]};
-const foto=p=>p.foto?'<div class="foto"><img src="'+esc(p.foto)+'" alt="'+esc(p.n)+'" loading="lazy" width="400" height="400"></div>':'<div class="foto dib">'+(window.DIBUJOS[p.dibujo]||'')+'</div>';
+const foto=(p,v)=>'<div class="foto"><img src="'+esc(v&&v.foto||p.foto)+'" alt="'+esc(p.n)+'" loading="lazy" width="400" height="400"></div>';
 const conPrecio=p=>p.v.filter(v=>v.p>0);
 
 /* ---- Grillas ---- */
@@ -33,6 +33,8 @@ function pintar(parte,g=''){
 for(const parte in GRUPOS){const c=$('.chips[data-parte="'+parte+'"]');
  c.innerHTML=GRUPOS[parte].map(([v,t],i)=>'<button type="button" class="chip" data-g="'+v+'" aria-pressed="'+!i+'">'+t+'</button>').join('');
  c.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',c).forEach(x=>x.setAttribute('aria-pressed',x===b));pintar(parte,b.dataset.g)});pintar(parte)}
+/* Las tapas de Cocina y Casa bajan a la grilla ya filtrada. */
+$$('[data-ir]').forEach(a=>a.addEventListener('click',()=>$('.chips[data-parte="hogar"] [data-g="'+a.dataset.ir+'"]').click()));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(b)verProducto(b.dataset.ver)});
 
 /* ---- Ventana (ficha y carrito) ---- */
@@ -52,13 +54,13 @@ function verProducto(id){
  const cr=CRUCE[p.parte==='banio'?'banio':p.grupo];
  const dib=()=>{
   const variosT=p.v.length>1;
-  abrir('<div class="ficha">'+foto(p)+'<div class="tx"><small>'+esc(p.marca)+'</small><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p>'+
+  abrir('<div class="ficha">'+foto(p,v)+'<div class="tx"><small>'+esc(p.marca)+'</small><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p>'+
    (v.p?'<div class="precio">'+pesos(v.p)+'</div><span class="nota">'+(PIDE?'Precio con IVA, sin el envío.':'Precio final, en un pago. También en cuotas con tarjeta.')+'</span>':'<div class="precio">Próximamente</div><span class="nota">Todavía no tenemos el precio de este producto.</span>')+
    (variosT?'<fieldset class="campo"><legend>'+(p.parte==='banio'?'Medida':'Modelo')+'</legend><div class="ops" data-k="v">'+p.v.map(x=>'<button type="button" data-v="'+esc(x.sku)+'" aria-pressed="'+(x===v)+'">'+esc(x.t)+'</button>').join('')+'</div></fieldset>':'')+
    (p.colores.length>1?'<fieldset class="campo"><legend>Color</legend><div class="ops" data-k="c">'+p.colores.map(x=>'<button type="button" data-v="'+esc(x)+'" aria-pressed="'+(x===col)+'">'+esc(x)+'</button>').join('')+'</div></fieldset>':'')+
    (v.p?'<button type="button" class="btn ancho" id="sumar">Agregar al carrito</button>':'<a class="btn ancho" href="mailto:info@rummstack.com?subject='+encodeURIComponent('Avisame cuando llegue: '+p.n)+'">Avisame cuando llegue</a>')+
    '<ul class="datos-p">'+(!variosT&&v.t?'<li><b>Medida:</b> '+esc(v.t)+'</li>':'')+(p.med?'<li><b>Detalle:</b> '+esc(p.med)+'</li>':'')+(p.colores.length===1?'<li><b>Color:</b> '+esc(p.colores[0])+'</li>':'')+
-   '<li><b>Código:</b> '+esc(v.sku)+'</li><li><b>Envío:</b> '+(p.envio==='correo'?'por correo a todo el país':PIDE?'lo coordinamos con vos':'con flete; el costo depende de tu zona')+'</li>'+(p.foto?'':'<li>El dibujo es ilustrativo.</li>')+'</ul>'+
+   '<li><b>Código:</b> '+esc(v.sku)+'</li><li><b>Envío:</b> '+(p.envio==='correo'?'por correo a todo el país':PIDE?'lo coordinamos con vos':'con flete; el costo depende de tu zona')+'</li>'+'</ul>'+
    (p.d3?'<p style="margin:14px 0 0"><a href="https://amoblamientoscampi.com.ar/3d/?linea='+esc(p.d3)+'" target="_blank" rel="noopener">Verlo en 3D en la web de Campi</a></p>':'')+
    '<p class="cruce">'+cr[0]+' <a href="'+cr[2]+'">'+cr[1]+'</a>.</p></div></div>',false,p.n);
   $$('.ops',hoja).forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(o.dataset.k==='v')v=porSku[b.dataset.v].v;else col=b.dataset.v;const y=hoja.scrollTop;dib();hoja.scrollTop=y;$('[data-v="'+CSS.escape(b.dataset.v)+'"]',hoja).focus({preventScroll:true})}));
@@ -75,7 +77,7 @@ const hayFlete=()=>carro.some(x=>porSku[x.sku].p.envio==='flete');
 /* Correo: suma los pesos de lo que va por correo y busca el escalón. null = no entra en la tabla, se cotiza a mano. */
 function correo(prov){const kg=carro.reduce((a,x)=>a+(porSku[x.sku].p.envio==='correo'?(porSku[x.sku].p.kg||0)*x.n:0),0);if(!kg)return 0;
  const t=CAT.correo.tarifas[CAT.correo.provincias[prov]];if(!t)return null;const k=Object.keys(t).map(Number).sort((a,b)=>a-b).find(x=>kg<=x);return k?t[k]:null}
-const linea=(x,i)=>{const {p,v}=porSku[x.sku];return '<div class="linea">'+foto(p)+'<div><b>'+esc(p.n)+'</b><small>'+esc([v.t,x.col].filter(Boolean).join(' · '))+'</small><div class="cant"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button><span>'+x.n+'</span><button type="button" data-i="'+i+'" data-d="1" aria-label="Sumar uno">+</button></div></div><strong>'+pesos(v.p*x.n)+'</strong></div>'};
+const linea=(x,i)=>{const {p,v}=porSku[x.sku];return '<div class="linea">'+foto(p,v)+'<div><b>'+esc(p.n)+'</b><small>'+esc([v.t,x.col].filter(Boolean).join(' · '))+'</small><div class="cant"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button><span>'+x.n+'</span><button type="button" data-i="'+i+'" data-d="1" aria-label="Sumar uno">+</button></div></div><strong>'+pesos(v.p*x.n)+'</strong></div>'};
 function verCarro(){
  abrir('<h2>Tu carrito</h2>'+(carro.length?carro.map(linea).join('')+'<div class="totales"><div class="t"><span>Subtotal</span><span>'+pesos(subtotal())+'</span></div></div><p class="nota">'+(PIDE?'Todavía no pagás nada: dejanos tu pedido y te escribimos.':'El envío se suma en el paso siguiente.')+'</p><button type="button" class="btn ancho" id="seguir">Continuar</button>':'<p>Todavía no agregaste nada.</p><button type="button" class="btn ancho" id="volver">Ver productos</button>'),true,'Tu carrito');
  $$('.cant button',hoja).forEach(b=>b.addEventListener('click',()=>{const x=carro[b.dataset.i];x.n=Math.min(20,x.n+ +b.dataset.d);if(x.n<1)carro.splice(b.dataset.i,1);guardar();verCarro()}));
@@ -170,6 +172,6 @@ else if(location.hash){const h=document.getElementById(location.hash.slice(1));i
 
 /* Para buscadores: los productos que se pueden comprar. */
 const ld=document.createElement('script');ld.type='application/ld+json';
-ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',itemListElement:P.filter(p=>conPrecio(p).length).map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:p.n,brand:p.marca,description:p.d,...(p.foto?{image:'https://rummstack.com'+p.foto}:{}),url:'https://rummstack.com/tienda/?p='+p.id,offers:{'@type':'AggregateOffer',priceCurrency:'ARS',lowPrice:Math.min(...conPrecio(p).map(v=>v.p)),highPrice:Math.max(...conPrecio(p).map(v=>v.p)),offerCount:conPrecio(p).length}}}))}).replace(/</g,'\\u003c');
+ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',itemListElement:P.filter(p=>conPrecio(p).length).map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:p.n,brand:p.marca,description:p.d,...{image:'https://rummstack.com'+p.foto},url:'https://rummstack.com/tienda/?p='+p.id,offers:{'@type':'AggregateOffer',priceCurrency:'ARS',lowPrice:Math.min(...conPrecio(p).map(v=>v.p)),highPrice:Math.max(...conPrecio(p).map(v=>v.p)),offerCount:conPrecio(p).length}}}))}).replace(/</g,'\\u003c');
 document.head.append(ld);
 })();

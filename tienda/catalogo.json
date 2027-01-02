@@ -540,7 +540,6 @@
    "n": "Cesto doble 2 × 20 litros",
    "d": "Cesto de residuos extraíble para el bajo mesada, con dos baldes para separar.",
    "med": "Para módulo de 400 mm",
-   "dibujo": "cesto2",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -549,7 +548,8 @@
      "t": "",
      "p": 205000
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/ehcbm400220lan.webp"
   },
   {
    "id": "cesto-25",
@@ -559,7 +559,6 @@
    "n": "Cesto extraíble 25 litros",
    "d": "Cesto de residuos extraíble para el bajo mesada.",
    "med": "Para módulo de 300 mm",
-   "dibujo": "cesto1",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -568,7 +567,8 @@
      "t": "",
      "p": 169000
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/ehcbm30025lan.webp"
   },
   {
    "id": "cesto-2x14",
@@ -578,7 +578,6 @@
    "n": "Cesto doble 2 × 14 litros",
    "d": "Cesto de residuos extraíble, con dos baldes, para módulos angostos.",
    "med": "Para módulo de 300 mm",
-   "dibujo": "cesto2",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -587,7 +586,8 @@
      "t": "",
      "p": 163000
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/ehcbm300214lan.webp"
   },
   {
    "id": "cubiertero",
@@ -597,26 +597,29 @@
    "n": "Cubiertero para cajón",
    "d": "Organizador plástico blanco para el cajón de los cubiertos.",
    "med": "Se elige según el módulo",
-   "dibujo": "cubiertero",
    "envio": "correo",
    "colores": [],
    "v": [
     {
      "sku": "EHCPM450B",
      "t": "Módulo 450",
-     "p": 46000
+     "p": 46000,
+     "foto": "/fotos/tienda/ehcpm450b.webp"
     },
     {
      "sku": "EHCPM600B",
      "t": "Módulo 600",
-     "p": 59000
+     "p": 59000,
+     "foto": "/fotos/tienda/ehcpm600b.webp"
     },
     {
      "sku": "EHCPM800B",
      "t": "Módulo 800",
-     "p": 64000
+     "p": 64000,
+     "foto": "/fotos/tienda/ehcpm800b.webp"
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/ehcpm450b.webp"
   },
   {
    "id": "secaplatos",
@@ -626,7 +629,6 @@
    "n": "Secaplatos para alacena",
    "d": "Se coloca adentro de la alacena: los platos escurren sin ocupar la mesada.",
    "med": "700 mm",
-   "dibujo": "secaplatos",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -635,7 +637,8 @@
      "t": "",
      "p": 64000
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/ehsp700i.webp"
   },
   {
    "id": "porta-platos",
@@ -645,7 +648,6 @@
    "n": "Porta platos para cajón",
    "d": "Para guardar los platos parados adentro del cajón.",
    "med": "",
-   "dibujo": "portaplatos",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -654,7 +656,8 @@
      "t": "",
      "p": 58000
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/ehppg180350.webp"
   },
   {
    "id": "kit-granero",
@@ -664,7 +667,6 @@
    "n": "Kit para puerta granero",
    "d": "Riel y herrajes para una puerta corrediza a la vista. La puerta no viene.",
    "med": "Acero, negro",
-   "dibujo": "granero",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -688,7 +690,8 @@
      "t": "Riel 2 m",
      "p": null
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/kit-gra.webp"
   },
   {
    "id": "patas-escritorio",
@@ -697,8 +700,7 @@
    "marca": "Cintek",
    "n": "Patas de hierro para escritorio",
    "d": "Juego de dos patas para armar tu escritorio o mesa.",
-   "med": "Hierro, negro",
-   "dibujo": "patas",
+   "med": "74 × 50 cm, hierro, negro",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -707,7 +709,8 @@
      "t": "Par",
      "p": null
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/pat7550negc.webp"
   },
   {
    "id": "patas-banco",
@@ -716,8 +719,7 @@
    "marca": "Cintek",
    "n": "Patas de hierro para banco",
    "d": "Juego de dos patas para banco o mesa ratona.",
-   "med": "Hierro, negro",
-   "dibujo": "patasbajas",
+   "med": "45 × 40 cm, hierro, negro",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -726,7 +728,8 @@
      "t": "Par",
      "p": null
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/pat450400negc.webp"
   },
   {
    "id": "perchero",
@@ -736,26 +739,29 @@
    "n": "Perchero de pared",
    "d": "Perchero para atornillar a la pared.",
    "med": "Hierro macizo de 3,2 mm, negro",
-   "dibujo": "perchero",
    "envio": "correo",
    "colores": [],
    "v": [
     {
      "sku": "PER4512NEG3",
      "t": "3 ganchos, 45 cm",
-     "p": null
+     "p": null,
+     "foto": "/fotos/tienda/per4512neg3.webp"
     },
     {
      "sku": "PER6212NEG4",
      "t": "4 ganchos, 62 cm",
-     "p": null
+     "p": null,
+     "foto": "/fotos/tienda/per6212neg4.webp"
     },
     {
      "sku": "PER7912NEG5",
      "t": "5 ganchos, 80 cm",
-     "p": null
+     "p": null,
+     "foto": "/fotos/tienda/per7912neg5.webp"
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/per4512neg3.webp"
   },
   {
    "id": "organizador-alacena",
@@ -765,7 +771,6 @@
    "n": "Organizador de alacena",
    "d": "Estante de metal para aprovechar el alto de la alacena. Vienen dos.",
    "med": "31 × 14 cm, acero, negro",
-   "dibujo": "organizador",
    "envio": "correo",
    "colores": [],
    "v": [
@@ -774,7 +779,8 @@
      "t": "Pack de 2",
      "p": null
     }
-   ]
+   ],
+   "foto": "/fotos/tienda/org3114nega.webp"
   }
  ]
 }

@@ -157,7 +157,8 @@ nav .btn{padding:9px 18px;font-size:15px;color:#fff}
 .vids video{width:100%;height:100%;object-fit:cover;display:block}
 .vids figcaption{pointer-events:none;position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .nota-vid{margin-top:10px;font-size:14px;color:var(--ink2)}
-.franja{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.franja a{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);color:var(--ink);text-decoration:none}.franja img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.franja b{display:block;padding:12px 16px 14px}
+.sitios{display:flex;gap:0;background:#2f2721}.sitios a{flex:1;text-align:center;padding:12px 10px;color:#f3e9da;text-decoration:none;font-weight:600;font-size:16px;line-height:1.2;border-bottom:3px solid transparent}.sitios a:hover{background:#40352c;color:#fff}.sitios a[aria-current]{color:#fff;border-bottom-color:#c46a46;background:#40352c}
+.franja{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.franja a{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);color:var(--ink);text-decoration:none}.franja img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.franja b{display:block;padding:0 16px 14px}.franja small{display:block;padding:12px 16px 0;color:var(--ink2)}
 @media(max-width:760px){.franja{grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:760px){.vids{grid-template-columns:1fr}}
 .medida{background:var(--sage2)}
@@ -367,6 +368,7 @@ body.cot-abierto{overflow:hidden}
 <link rel="stylesheet" href="/css/visor3d.css">
 </head>
 <body id="top">
+<nav class="sitios" aria-label="Secciones del sitio"><a href="/" aria-current="page">Muebles a medida</a><a href="/tienda/">Tienda</a></nav>
 <header>
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Rummstack, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="1.5" fill="#c46a46"/><rect x="17" y="2" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="2" y="17" width="13" height="13" rx="1.5" fill="currentColor"/><rect x="18.25" y="18.25" width="10.5" height="10.5" rx="1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Rummstack</a>
@@ -429,6 +431,21 @@ body.cot-abierto{overflow:hidden}
    </div>
   </div>
   <p class="nota-vid">Fotos ilustrativas. ¿Buscás otra cosa? <a href="#presupuesto">Contanos tu idea</a>.</p>
+ </div>
+</section>
+
+<section id="banio">
+ <div class="wrap">
+  <span class="eyebrow">También en la tienda</span>
+  <h2>Muebles de baño, cocina y casa</h2>
+  <p class="lead">Vanitorys y espejos de Campi, accesorios de cocina Eurohard y herrajes y percheros Cintek.</p>
+  <div class="franja">
+   <a href="/tienda/?p=curve"><img src="/fotos/banio/curve.webp" alt="Vanitory Curve de Campi" width="400" height="400" loading="lazy"><small>Campi</small><b>Vanitory Curve</b></a>
+   <a href="/tienda/?p=cesto-2x20"><img src="/fotos/tienda/ehcbm400220lan.webp" alt="Cesto doble extraíble de Eurohard" width="480" height="480" loading="lazy"><small>Eurohard</small><b>Cesto doble 2 × 20 litros</b></a>
+   <a href="/tienda/?p=kit-granero"><img src="/fotos/tienda/kit-gra.webp" alt="Kit para puerta granero de Cintek" width="800" height="800" loading="lazy"><small>Cintek</small><b>Kit para puerta granero</b></a>
+   <a href="/tienda/?p=perchero"><img src="/fotos/tienda/per6212neg4.webp" alt="Perchero de pared de Cintek" width="800" height="800" loading="lazy"><small>Cintek</small><b>Perchero de pared</b></a>
+  </div>
+  <a class="btn" href="/tienda/">Entrar a la tienda</a>
  </div>
 </section>
 
@@ -503,21 +520,6 @@ body.cot-abierto{overflow:hidden}
    <figure><video src="/videos/medida-lavadero.mp4" data-tapa="/videos/medida-lavadero.jpg" muted loop playsinline preload="none" aria-label="Video ilustrativo de un lavadero a medida con lavarropas integrado"></video><button type="button" class="pausa" aria-label="Pausar o reproducir el video"></button><figcaption>Lavadero</figcaption></figure>
   </div>
   <p class="nota-vid">Videos ilustrativos.</p>
- </div>
-</section>
-
-<section id="banio">
- <div class="wrap">
-  <span class="eyebrow">También en la tienda</span>
-  <h2>Muebles de baño y accesorios</h2>
-  <p class="lead">Vanitorys y espejos de Amoblamientos Campi, y accesorios para la cocina y la casa.</p>
-  <div class="franja">
-   <a href="/tienda/?p=curve"><img src="/fotos/banio/curve.webp" alt="Vanitory Curve de Campi" width="400" height="400" loading="lazy"><b>Vanitory Curve</b></a>
-   <a href="/tienda/?p=circle"><img src="/fotos/banio/circle.webp" alt="Vanitory Circle de Campi" width="400" height="400" loading="lazy"><b>Vanitory Circle</b></a>
-   <a href="/tienda/?p=iron"><img src="/fotos/banio/iron.webp" alt="Vanitory Iron de Campi" width="400" height="400" loading="lazy"><b>Vanitory Iron</b></a>
-   <a href="/tienda/?p=espejo-led-circular"><img src="/fotos/banio/espejo-led-circular.webp" alt="Espejo LED circular de Campi" width="400" height="400" loading="lazy"><b>Espejo LED circular</b></a>
-  </div>
-  <a class="btn alt" href="/tienda/">Ver la tienda</a>
  </div>
 </section>
 
@@ -1206,7 +1208,7 @@ let alVolver=null;
 function saltar(n,hacer){if(!(n>0)){hacer();return}let ya=false;const f=()=>{if(ya)return;ya=true;alVolver=null;hacer()};alVolver=f;history.go(-n);setTimeout(f,700)}
 const buscador=()=>{const q=new URLSearchParams(location.search),r=new URLSearchParams();q.forEach((v,k)=>{if(/^(utm_|fbclid|ttclid|gclid|igsh)/.test(k))r.append(k,v)});const s=r.toString();return s?'?'+s:''};
 
-const fondo=[...document.querySelectorAll('body > header,body > main,body > footer')];
+const fondo=[...document.querySelectorAll('body > .sitios,body > header,body > main,body > footer')];
 function abrir(pre,ir){
  /* Si había una cotización a medias del mismo mueble (o se abre sin elegir uno), sigue donde quedó. */
  const sigue=!enviado&&paso>0&&R.tipo&&(!pre||(pre.tipo===R.tipo&&!pre.modelo));
