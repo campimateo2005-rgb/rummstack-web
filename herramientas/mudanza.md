@@ -1,6 +1,6 @@
 # Mudanza de rummstack.com: de GitHub Pages a Cloudflare
 
-**Estado: preparada, sin hacer.** No se crea la cuenta ni se toca el dominio sin el sí de Mateo.
+**Estado: con el sí de Mateo (2/1/2027), en curso.** Hasta terminar el paso 3, rummstack.com sigue en GitHub Pages.
 
 - **Por qué:** GitHub no permite usar Pages como hosting gratis de un negocio online (https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 - **Por qué Cloudflare:** los archivos de la web son gratis y sin tope de visitas (https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Firebase cambia menos cosas, pero en el plan gratis apaga la web al pasar 10 GB en el mes.
@@ -9,9 +9,9 @@
 
 ## 1. Cuenta y dirección de prueba (no toca la web en vivo)
 1. Abrir la cuenta de Cloudflare con el mail de Rummstack, plan gratis, sin tarjeta.
-2. Crear un token sólo para publicar Workers en esa cuenta.
-3. En GitHub, en este repo: secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` (nunca por chat ni en el código) y variable `CLOUDFLARE_DIRECCION` (`https://rummstack-web.<cuenta>.workers.dev`).
-4. Correr a mano "Publicar en Cloudflare" en `main`. El último paso compara todo contra el repo.
+2. En Cloudflare, conectar este repo de GitHub (Workers Builds), con acceso sólo a `rummstack-web`: rama `main`, sin paso de armado, publicar con `npx wrangler@4.177.0 deploy`. Así no hace falta ninguna clave.
+3. Apagar la publicación de las otras ramas.
+4. Comprobar: `node herramientas/probar-hosting.mjs https://rummstack-web.<cuenta>.workers.dev`.
 5. Mirarla en el celular. Ahí la tienda se ve, pero no cobra: la función de cobro sólo acepta rummstack.com. El formulario sí mandaría un pedido de verdad.
 
 Desde ese momento cada cambio en `main` sale en los dos lados. GitHub Pages no se apaga: es la copia para volver.
