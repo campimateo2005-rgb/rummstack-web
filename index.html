@@ -87,7 +87,7 @@ if(location.hash==='#cotizar'){const h=document.documentElement,ya=()=>h.classLi
    "@id": "https://rummstack.com/#faq",
    "mainEntity": [
     {"@type": "Question", "name": "¿Cuánto sale un mueble a medida?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de las medidas, el color y lo que lleve. En el cotizador online respondés unas preguntas y ves un precio aproximado al momento; el precio final te lo pasamos después de medir."}},
-    {"@type": "Question", "name": "¿Qué incluye el precio y qué no?", "acceptedAnswer": {"@type": "Answer", "text": "El precio aproximado incluye materiales, armado, flete y colocación en nuestra zona, y la mesada laminada si la elegís. No incluye IVA, mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad."}},
+    {"@type": "Question", "name": "¿Qué incluye el precio y qué no?", "acceptedAnswer": {"@type": "Answer", "text": "El precio aproximado ya es con IVA e incluye materiales, armado, flete y colocación en nuestra zona, y la mesada laminada si la elegís. No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad."}},
     {"@type": "Question", "name": "¿Se pueden cambiar sólo las puertas de la cocina?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si los muebles están sanos: estantes derechos, base sin hinchar y bisagras que agarren firme. Hacemos puertas y frentes de cajón nuevos a la medida de cada hueco, con bisagras nuevas, y la mesada no se toca. Si la placa se hinchó con agua o querés cambiar la distribución, conviene hacer el mueble nuevo. En el cotizador online contás las puertas y ves un precio aproximado."}},
     {"@type": "Question", "name": "¿Cuánto tarda?", "acceptedAnswer": {"@type": "Answer", "text": "Te contestamos en el día hábil. Con la medida tomada, el diseño aprobado y la seña, lo fabricamos y entregamos en menos de dos semanas. Las primeras entregas son desde marzo de 2027. Si lleva mesada de granito, la hace un marmolero sobre el mueble ya colocado y suma unos días."}},
     {"@type": "Question", "name": "¿De qué material son los muebles?", "acceptedAnswer": {"@type": "Answer", "text": "Melamina de 18 mm con canto de PVC pegado a máquina en todos los bordes a la vista, correderas telescópicas en los cajones y bisagras regulables. El cierre suave es opcional y lo elegís en el cotizador."}},
@@ -293,6 +293,7 @@ body.cot-abierto{overflow:hidden}
 .cot-legal{text-align:center;font-size:12px;color:var(--ink2);margin:10px 0 0}
 .precio{background:var(--ink);color:#fff;border-radius:18px;padding:20px;text-align:center;margin:14px 0}
 .precio small{display:block;color:#d9cbb8;font-size:14px}
+.precio small.neto{font-size:12.5px;margin-top:8px}
 .precio strong{display:block;font-family:Fraunces,serif;font-size:clamp(26px,6vw,36px);line-height:1.2;margin:4px 0}
 .detalle{list-style:none;padding:0;margin:0 0 12px;font-size:15px}
 .detalle li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
@@ -535,7 +536,7 @@ body.cot-abierto{overflow:hidden}
   <h2>Antes de encargar</h2></div>
   <div class="faq">
    <details><summary>¿Cuánto sale un mueble a medida?</summary><p>Depende de las medidas, el color y lo que lleve. En el cotizador online respondés unas preguntas y ves un precio aproximado al momento; el precio final te lo pasamos después de medir.</p></details>
-   <details><summary>¿Qué incluye el precio y qué no?</summary><p>El precio aproximado incluye materiales, armado, flete y colocación en nuestra zona, y la mesada laminada si la elegís. No incluye IVA, mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p></details>
+   <details><summary>¿Qué incluye el precio y qué no?</summary><p>El precio aproximado ya es con IVA e incluye materiales, armado, flete y colocación en nuestra zona, y la mesada laminada si la elegís. No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.</p></details>
    <details><summary>¿Se pueden cambiar sólo las puertas de la cocina?</summary><p>Sí, si los muebles están sanos: estantes derechos, base sin hinchar y bisagras que agarren firme. Hacemos puertas y frentes de cajón nuevos a la medida de cada hueco, con bisagras nuevas, y la mesada no se toca. Si la placa se hinchó con agua o querés cambiar la distribución, conviene hacer el mueble nuevo. En el cotizador online contás las puertas y ves un precio aproximado.</p></details>
    <details><summary>¿Cuánto tarda?</summary><p>Te contestamos en el día hábil. Con la medida tomada, el diseño aprobado y la seña, lo fabricamos y entregamos en menos de dos semanas. Las primeras entregas son desde marzo de 2027. Si lleva mesada de granito, la hace un marmolero sobre el mueble ya colocado y suma unos días.</p></details>
    <details><summary>¿De qué material son los muebles?</summary><p>Melamina de 18 mm con canto de PVC pegado a máquina en todos los bordes a la vista, correderas telescópicas en los cajones y bisagras regulables. El cierre suave es opcional y lo elegís en el cotizador.</p></details>
@@ -722,6 +723,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const P={vanitory:520000,vanitoryBase:60000,espejoLed:160000,botiquin:230000,toallero:35000,estante:50000,division:30000,laminado:95000,retiro:60000,luz:55000,espejo:90000,cajonera:150000,rack:320000,escritorio:280000,bajo:540000,alacena:490000,torre:700000,placard:325000,interior:200000,vestidor:225000,lavadero:580000,cajones:370000,cajonSuave:240000,torreSuave:120000,flete:120000,fleteLejos:180000,
  /* Cambio de puertas y frentes: confirmados por Mateo el 31/12. Base = sacar lo viejo y puesta a punto (medir es gratis); puerta con bisagras nuevas. */
  frBase:120000,frPuerta:60000,frCajon:45000,frAlta:130000,frManija:4000,frSuave:3000,frSuaveAlta:7000,frLateral:60000,frZocalo:30000};
+/* El cliente ve siempre el precio final, con IVA. Al sistema interno el pedido viaja SIN IVA (ahí la factura lo suma): los renglones no llevan IVA nunca. «desde» y «hasta» son sólo «el precio que vio». */
+const IVA=.21;
 /* Herrajes especiales de cocina: se eligen de a uno y se suman al precio. La despensa trae su mueble. */
 const EQUIPO={magic:800000,despensa:1500000,tachos:360000,especiero:180000,elevable:350000};
 /* Nombre, cuánto suma si todo el mueble es de color, y cuánto si sólo son los frentes (cocina, placard, lavadero). */
@@ -829,6 +832,7 @@ let R={},paso=0,abierto=false,ocupado=false,volverA=null;
 const flujo=()=>R.tipo?FLUJO[R.tipo].filter(k=>!(SALTA[k]&&SALTA[k]())):['tipo'];
 const card=$('#cot-card'),cot=$('#cot'),trazo=$('#cot-trazo');
 const $$p=n=>'$\u00a0'+Math.round(n).toLocaleString('es-AR');
+const $$iva=n=>$$p(Math.round(n*(1+IVA)/1000)*1000);/* un renglón, como lo ve el cliente */
 const r10=n=>Math.round(n/10000)*10000;
 function modeloSel(){return CAMPI_MODELOS.find(x=>x.id===R.modelo)}
 
@@ -862,7 +866,7 @@ function cambios(R){
 }
 function calcular(){
  const R=vigentes(),L=[],N=[];let t=0;const c=COLOR[R.color]||COLOR.blanco,suave=R.herrajes==='suave';let cs=0,ic=-1;
- const add=(txt,val)=>{val=Math.round(val/1000)*1000;L.push([txt,$$p(val)]);N.push({texto:txt,precio:val});t+=val};
+ const add=(txt,val)=>{val=Math.round(val/1000)*1000;L.push([txt,$$iva(val)]);N.push({texto:txt,precio:val});t+=val};
  if(R.tipo==='cocina'){
   const f={recta:1,L:1.6,U:2.2,isla:1}[R.forma]||1;/* Las torres ocupan parte de la pared: ahí no va bajo mesada. */
   const bajo=+Math.max(.6,R.pared*f-.65*(+R.torre||0)).toFixed(1),isla=R.forma==='isla'?1.5:0;
@@ -916,8 +920,8 @@ function calcular(){
  /* Si lo elegido sale menos, baja el renglón principal: un renglón en negativo no entra en el pedido. */
  else if(dif<0){const x=Math.max(dif,-N[0].precio*.4);let q=x;
   /* Si sacó los cajones, lo que baja es primero el renglón de los cajones. */
-  if(ic>0&&cb.caj<0){const y=Math.max(q,-N[ic].precio);N[ic].precio+=y;q-=y;L[ic][1]=$$p(N[ic].precio);if(!N[ic].precio){N.splice(ic,1);L.splice(ic,1)}}
-  N[0].precio+=q;L[0][1]=$$p(N[0].precio);t+=x}
+  if(ic>0&&cb.caj<0){const y=Math.max(q,-N[ic].precio);N[ic].precio+=y;q-=y;L[ic][1]=$$iva(N[ic].precio);if(!N[ic].precio){N.splice(ic,1);L.splice(ic,1)}}
+  N[0].precio+=q;L[0][1]=$$iva(N[0].precio);t+=x}
  const mueb=t;
  if(R.frente==='gola')add('Canal de la misma placa, sin manijas',mueb*.08);
  if(suave)add('Cierre suave',R.tipo==='cocina'?mueb*.04+cs:mueb*.06);
@@ -930,7 +934,7 @@ function calcular(){
  const X=R.vextra||[];if(X.includes('botiquin'))add('Botiquín con espejo',P.botiquin);else if(X.includes('espejo'))add('Espejo con luz LED',P.espejoLed);if(X.includes('luz'))add('Luz LED debajo',P.luz);if(X.includes('toallero'))add('Toallero',P.toallero);
  if(R.retiro==='si')add('Retiro de muebles viejos',P.retiro);
  if(R.zona==='cerca')add('Flete',P.flete);else if(R.zona==='lejos')add('Flete',P.fleteLejos);else{L.push(['Flete','a consultar']);N.push({texto:'Flete (a consultar: falta el precio)',precio:0})}
- return {L,N,flete:R.zona!=='otra',lo:r10(t*.9),hi:r10(t*1.15)};
+ return {L,N,flete:R.zona!=='otra',lo:r10(t*.9*(1+IVA)),hi:r10(t*1.15*(1+IVA)),netoLo:r10(t*.9),netoHi:r10(t*1.15),neto:t};
 }
 
 /* Medida escrita a mano: en metros o en centímetros, se guarda en metros. */
@@ -1018,11 +1022,11 @@ function pintar(dir,igual3d){
    if(x)h+='<div class="precio"><small>Elegiste</small><strong>'+esc(x.n)+'</strong><small>'+esc(R.medida)+' '+(x.g==='espejo'?'cm':'cm de frente')+' · <a href="'+link3d(x)+'" target="_blank" rel="noopener" style="color:#f3d3ae">'+(x.d3?'verlo en 3D':'ver el modelo')+'</a></small></div><a class="btn alla" style="text-align:center" href="/tienda/?p='+x.id+'&amp;cm='+String(R.medida).match(/\d+/)[0]+'">Ver precio en la tienda</a>';
   }else{
    const r=calcular();
-   h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>'+(R.tipo==='frentes'?(r.flete?'con materiales, flete y colocación':'con materiales y colocación; el flete va aparte'):r.flete?'con materiales, armado, flete y colocación':'con materiales, armado y colocación; el flete va aparte')+'. Sin IVA.</small></div><button type="button" class="btn alla" data-alla>Pedir presupuesto exacto</button>';
+   h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>'+(R.tipo==='frentes'?(r.flete?'con materiales, flete y colocación':'con materiales y colocación; el flete va aparte'):r.flete?'con materiales, armado, flete y colocación':'con materiales, armado y colocación; el flete va aparte')+'. Con IVA incluido.</small><small class="neto">Precio sin impuestos nacionales: entre '+$$p(r.netoLo)+' y '+$$p(r.netoHi)+'</small></div><button type="button" class="btn alla" data-alla>Pedir presupuesto exacto</button>';
    if(avisoDibujo())h+='<p class="aviso-dib">Ojo: '+avisoDibujo()+'</p>';
    h+='<ul class="detalle">'+r.L.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></li>').join('')+'<li><span>Color</span><span>'+esc(R.tono&&vis3d?vis3d.m.TONOS[R.tono].n:(COLOR[R.color]||COLOR.blanco)[0])+'</span></li></ul>';
    if(!SIN_DIBUJO[R.tipo])h+='<div class="placas"><b>Placas que lleva, aproximado</b>'+textoPlacas().map(x=>'<div>'+esc(x[0].replace('Placas ',''))+': '+esc(x[1])+'</div>').join('')+'</div>';
-   h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm y sin IVA. El precio final te lo pasamos después de medir.</p><p class="no-incluye">'+(R.tipo==='frentes'?'Es con puertas lisas, sin vidrio. No incluye arreglos de los muebles que quedan, mesada, correderas ni cajones nuevos.':SECOS[R.tipo]?'No incluye trabajos de electricidad.':'No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.')+'</p>';
+   h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm y con IVA incluido. El precio exacto te lo pasamos después de medir.</p><p class="no-incluye">'+(R.tipo==='frentes'?'Es con puertas lisas, sin vidrio. No incluye arreglos de los muebles que quedan, mesada, correderas ni cajones nuevos.':SECOS[R.tipo]?'No incluye trabajos de electricidad.':'No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.')+'</p>';
   }
   if(!SIN_DIBUJO[R.tipo]&&!sin3d)h+='<p class="aprox3d">El 3D es una idea de cómo puede quedar: el dibujo final lo hacemos después de medir.</p>';
   h+='<form class="cot-form" id="cot-form" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><b>'+(R.tipo==='banio'?(R.bcoloca==='si'?'¿Lo querés colocado? Dejanos tus datos y te pasamos el precio con la colocación.':'¿Tenés dudas? Dejanos tus datos y te escribimos.'):'¿Querés el presupuesto exacto? Dejanos tus datos y coordinamos para medir.')+'</b>'+(R.tipo!=='banio'&&R.zona==='cerca'?'<p class="sub" style="margin:0">Vamos a medir gratis y sin compromiso.</p>':'')+'<div class="row2"><label>Tu nombre<input id="cot-name" autocomplete="name" required></label><label>Tu celular<input id="cot-tel" type="tel" autocomplete="tel" required placeholder="11 2345 6789"></label></div><label>Localidad<input id="cot-loc" autocomplete="address-level2" placeholder="Ej: San Miguel"></label><button class="btn" type="submit">'+(R.tipo==='banio'?'Quiero que me escriban':'Pedir presupuesto exacto')+'</button><p class="cot-ok" id="cot-ok" data-ok role="status"></p><small style="color:var(--ink2)">Usamos tus datos sólo para responderte. <a href="/privacy/" target="_blank" rel="noopener">Privacidad</a>.'+(R.tipo==='banio'?'':' La seña es recién cuando aprobás el dibujo y el precio final.')+'</small></form>';
@@ -1082,7 +1086,7 @@ function pintarAlz(){
    if(D.lado)h+='<button type="button" class="lnk" data-f="lado" data-lado>'+(s.k==='p1'?'Cambiar para qué lado abre':'Pasar la puerta a la '+(s.l==='d'?'izquierda':'derecha'))+'</button>';
    if(otros.length)h+='<button type="button" class="lnk" data-f="todos" data-todos>Poner esto en los demás</button>';
    h+='</div>';
-   const d=Math.round(cambios(R).d/10000)*10000;h+='<p class="alz-nota">'+(d?'Lo que cambiaste '+(d>0?'suma':'baja')+' unos '+$$p(Math.abs(d))+'.':x.fn==='bacha'||x.fn==='pileta'?'Si acá van cajones, los hacemos calados para que pase el desagüe.':'Cada módulo puede ser distinto.')+'</p>';
+   const d=r10(cambios(R).d*(1+IVA));h+='<p class="alz-nota">'+(d?'Lo que cambiaste '+(d>0?'suma':'baja')+' unos '+$$p(Math.abs(d))+'.':x.fn==='bacha'||x.fn==='pileta'?'Si acá van cajones, los hacemos calados para que pase el desagüe.':'Cada módulo puede ser distinto.')+'</p>';
   }
  }else{
   const L=MO.pasos(R);if(!L[alz.sel])alz.sel=null;
@@ -1172,17 +1176,17 @@ async function enviar(e){
  const L=['Hola Rummstack, hice el cotizador de la web y quiero el presupuesto exacto.'].concat(resumen());
  const r=R.tipo!=='banio'?calcular():null;
  if(enlace3d())L.push('Ver en 3D: '+enlace3d());
- if(r){L.push('Precio aproximado: entre '+$$p(r.lo)+' y '+$$p(r.hi))}
+ if(r){L.push('Precio aproximado, con IVA: entre '+$$p(r.lo)+' y '+$$p(r.hi))}
  L.push('Nombre: '+n);if(tel)L.push('Celular: '+tel);const loc=$('#cot-loc').value.trim();if(loc)L.push('Localidad: '+loc);
  const txt=L.join('\n');
  const mueble=(Q.tipo.ops.find(o=>o.v===R.tipo)||{t:''}).t;
- const entro=await pedirPresupuesto($('#cot-form'),{origen:'cotizador',item:R.tipo,nombre:n,telefono:tel,localidad:loc,mueble,detalle:detalle(),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
+ const entro=await pedirPresupuesto($('#cot-form'),{origen:'cotizador',item:R.tipo,nombre:n,telefono:tel,localidad:loc,mueble,detalle:(r?['El precio que vio es con IVA. Los renglones para el presupuesto van SIN IVA: '+$$p(r.neto)+' en total.']:[]).concat(detalle()),renglones:r?r.N:[],desde:r?r.lo:null,hasta:r?r.hi:null},txt,'Cotizador web: '+mueble+' – '+n);
  if(entro&&card.querySelector('.listo')){enviado=true;guardar();card.querySelectorAll('[data-atras],[data-alla]').forEach(b=>{b.style.visibility='hidden'})}
 }
 
 async function compartir(){
  const r=R.tipo!=='banio'?calcular():null;
- const t=['Mirá lo que coticé en Rummstack:'].concat(resumen().slice(0,3),r?['Precio aproximado, sin IVA: entre '+$$p(r.lo)+' y '+$$p(r.hi)]:[],[enlace3d()?'Miralo en 3D: '+enlace3d():'https://rummstack.com/#cotizar']).join('\n');
+ const t=['Mirá lo que coticé en Rummstack:'].concat(resumen().slice(0,3),r?['Precio aproximado, con IVA: entre '+$$p(r.lo)+' y '+$$p(r.hi)]:[],[enlace3d()?'Miralo en 3D: '+enlace3d():'https://rummstack.com/#cotizar']).join('\n');
  try{gtag('event','cotizador_compartir',{tipo:R.tipo})}catch(e){}
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
  open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
