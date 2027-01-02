@@ -1,0 +1,36 @@
+# Publica la web en Cloudflare cada vez que algo entra a main.
+# Está APAGADO hasta que exista la variable CLOUDFLARE_DIRECCION del repo (ver herramientas/mudanza.md).
+# GitHub Pages sigue publicando en paralelo: es la copia para volver atrás.
+name: Publicar en Cloudflare
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publicar-cloudflare
+jobs:
+  publicar:
+    if: vars.CLOUDFLARE_DIRECCION != '' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Se instala afuera del repo, para que no salga a internet con la web.
+      - name: Instalar la herramienta de Cloudflare
+        run: npm install --prefix "$RUNNER_TEMP/cf" --ignore-scripts --no-audit --no-fund wrangler@4.177.0
+      - name: Publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: '"$RUNNER_TEMP/cf/node_modules/.bin/wrangler" deploy'
+      - name: Comprobar que quedó igual que el repo
+        env:
+          DIRECCION: ${{ vars.CLOUDFLARE_DIRECCION }}
+        run: sleep 15 && node herramientas/probar-hosting.mjs "$DIRECCION"

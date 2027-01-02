@@ -1,0 +1,8 @@
+.*
+*.log
+node_modules
+CNAME
+CLAUDE.md
+herramientas
+wrangler.jsonc
+_headers

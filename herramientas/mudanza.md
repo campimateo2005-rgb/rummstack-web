@@ -1,51 +1,49 @@
-# Mudanza de rummstack.com: de GitHub Pages a Firebase Hosting
+# Mudanza de rummstack.com: de GitHub Pages a Cloudflare
 
-**Estado: preparada, sin hacer.** No se crea el proyecto ni se toca el dominio sin el sí de Mateo.
+**Estado: preparada, sin hacer.** No se crea la cuenta ni se toca el dominio sin el sí de Mateo.
 
-Por qué: GitHub no permite usar Pages como hosting gratis de un negocio online
-(https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
-Por qué Firebase: se cambia sólo la dirección de la web. Cloudflare no tiene tope de visitas, pero para rummstack.com obliga a pasarle todo el DNS, mail incluido.
+- **Por qué:** GitHub no permite usar Pages como hosting gratis de un negocio online (https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+- **Por qué Cloudflare:** los archivos de la web son gratis y sin tope de visitas (https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Firebase cambia menos cosas, pero en el plan gratis apaga la web al pasar 10 GB en el mes.
+- **Lo que cuesta:** para usar rummstack.com hay que pasarle a Cloudflare todo el DNS, así que los registros del mail se copian iguales.
+- **Ojo:** la página de planes describe el gratis para proyectos personales. No encontramos una regla que prohíba usarlo para un negocio ni una oficial que lo autorice. Si hiciera falta, el plan pago de Workers arranca en USD 5 por mes (https://developers.cloudflare.com/workers/platform/pricing/).
 
-Tope gratis: 10 GB de descarga por mes (https://firebase.google.com/docs/hosting/usage-quotas-pricing). Una visita que recorre toda la portada baja de 1,2 a 1,9 MB (medido el 2/1/2027): entre 5.000 y 8.000 visitas completas.
-**Si se pasa en el plan gratis, la web se apaga hasta el mes siguiente.** El plan Blaze lo evita: USD 0,15 por GB extra, necesita tarjeta y no tiene tope de gasto, sólo avisos.
-
-## 1. Proyecto y dirección de prueba (no toca la web en vivo)
-1. Con la cuenta de Google de Rummstack, crear el proyecto en Firebase, sin Analytics y en el plan Spark.
-2. Crear una cuenta de servicio con el rol "Firebase Hosting Admin" solamente. Si al publicar falta un permiso, sumar sólo ese.
-3. En GitHub, en este repo: secreto `FIREBASE_CUENTA` (la clave de esa cuenta; nunca por chat ni en el código) y variable `FIREBASE_PROYECTO` (el id).
-4. Correr a mano "Publicar en Firebase" en `main`. El último paso compara todo contra el repo.
-5. Mirar `https://<id>.web.app` en el celular. Ahí la tienda se ve, pero no cobra: la función de cobro sólo acepta rummstack.com. El formulario sí mandaría un pedido de verdad.
+## 1. Cuenta y dirección de prueba (no toca la web en vivo)
+1. Abrir la cuenta de Cloudflare con el mail de Rummstack, plan gratis, sin tarjeta.
+2. Crear un token sólo para publicar Workers en esa cuenta.
+3. En GitHub, en este repo: secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` (nunca por chat ni en el código) y variable `CLOUDFLARE_DIRECCION` (`https://rummstack-web.<cuenta>.workers.dev`).
+4. Correr a mano "Publicar en Cloudflare" en `main`. El último paso compara todo contra el repo.
+5. Mirarla en el celular. Ahí la tienda se ve, pero no cobra: la función de cobro sólo acepta rummstack.com. El formulario sí mandaría un pedido de verdad.
 
 Desde ese momento cada cambio en `main` sale en los dos lados. GitHub Pages no se apaga: es la copia para volver.
 
-## 2. Dominio (con el sí de Mateo, de mañana y sin videos recién publicados)
-1. En Firebase, sumar `rummstack.com` con **Advanced setup**, y `www.rummstack.com` como redirección a `rummstack.com`.
-2. En Namecheap, agregar los TXT que pida (`hosting-site=…` y `_acme-challenge`). No borrar ningún TXT. La web sigue en GitHub.
-3. Esperar a que Firebase tenga listo el certificado. **No seguir antes.**
-4. En Namecheap, cambiar los cuatro A de `@` por el que da Firebase, y el CNAME de `www` por lo que pida.
-5. Comprobar en vivo: `node herramientas/probar-hosting.mjs https://rummstack.com`, `www`, el formulario, la tienda, interno.rummstack.com y un mail de ida y vuelta a @rummstack.com.
+## 2. Pasar el DNS sin cambiar nada (con el sí de Mateo)
+1. En Cloudflare, sumar `rummstack.com` en el plan gratis y copiar TODOS los registros de Namecheap, también los de la web tal como están hoy. Todos en "DNS only" (nube gris).
+2. Antes de seguir, preguntarle a los servidores nuevos y comparar uno por uno: `dig @<servidor de Cloudflare> rummstack.com MX`, y lo mismo con cada registro de la tabla.
+3. En Namecheap → Nameservers → Custom DNS, poner los dos de Cloudflare. Los registros de Namecheap no se borran.
+4. Esperar a que figure activo (hasta 24 h) y probar un mail de ida y vuelta a @rummstack.com e interno.rummstack.com. La web sigue en GitHub.
 
-El cambio tarda cerca de 30 minutos en llegar a todos (TTL 1800); mientras tanto unos ven un lado y otros el otro, con la misma web.
-
-### No tocar nunca
+### Tienen que quedar idénticos
 | Nombre | Tipo | Valor | Para qué |
 |---|---|---|---|
 | @ | MX | 1 smtp.google.com | mail |
 | @ | TXT | v=spf1 include:_spf.google.com ~all | mail |
-| google._domainkey | TXT | v=DKIM1… | mail |
+| google._domainkey | TXT | v=DKIM1… (copiar entero, son dos partes) | mail |
 | _dmarc | TXT | v=DMARC1; p=none; … | mail |
 | @ | TXT | google-site-verification=… | Search Console |
 | interno | CNAME | campimateo2005-rgb.github.io | sistema interno |
 
-No hay AAAA, CAA ni DNSSEC. Los servidores de nombres siguen siendo los de Namecheap.
+No hay AAAA, CAA ni DNSSEC (leído el 2/1/2027). Comparar también contra la lista completa del panel de Namecheap, por si hay algún nombre que no consultamos.
 
-## 3. Volver atrás
-En Namecheap, dejar `@` y `www` como estaban:
-- `@` A: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-- `www` CNAME: campimateo2005-rgb.github.io
+## 3. Pasar la web
+1. Con el DNS activo y el mail probado, sacar los cuatro A de `@` y el CNAME de `www`, y enseguida asignar `rummstack.com` al Worker como Custom Domain. Hacerlo de madrugada: puede haber unos minutos sin web hasta que salga el certificado.
+2. `www`: registro con proxy y una regla que redirija a `https://rummstack.com` conservando la dirección.
+3. Comprobar en vivo: `node herramientas/probar-hosting.mjs https://rummstack.com`, `www`, el formulario, la tienda, interno.rummstack.com y el mail.
 
-Vuelve en unos 30 minutos. El certificado de GitHub vence el **5/3/2027** y no se renueva si el dominio apunta a otro lado: después de esa fecha, al volver puede haber un rato con aviso de sitio no seguro.
-Si lo que falló es un cambio de la web y no el dominio, alcanza con volver a la versión anterior en Firebase → Hosting.
+## 4. Volver atrás
+- **Sólo la web:** en Cloudflare, sacar el Custom Domain y volver a poner, en "DNS only", `@` A 185.199.108.153, 185.199.109.153, 185.199.110.153 y 185.199.111.153, y `www` CNAME campimateo2005-rgb.github.io.
+- **Todo:** en Namecheap, volver a los servidores de Namecheap (BasicDNS: dns1 y dns2.registrar-servers.com). Puede tardar hasta un día o dos; mientras tanto los dos lados tienen los mismos registros de mail.
+- El certificado de GitHub vence el **5/3/2027** y no se renueva si el dominio apunta a otro lado: después de esa fecha, al volver puede haber un rato con aviso de sitio no seguro.
+- Si lo que falló es un cambio de la web y no el dominio, alcanza con volver a la versión anterior desde Cloudflare.
 
 ## Probado el 2/1/2027
-Con el emulador de Firebase en una computadora, no en los servidores de Google: los archivos salen iguales al repo, las direcciones sin barra conservan `utm_source`, lo que no existe da 404 y los archivos internos no se publican. Portada, tienda, cotizador, 3D y legales cargan igual que en vivo y sin errores.
+Con el programa de Cloudflare corriendo en una computadora, no en sus servidores: los archivos salen iguales al repo, las direcciones sin barra conservan `utm_source`, lo que no existe da 404 y los archivos internos no se publican. Portada, tienda, cotizador, 3D y legales cargan igual que en vivo y sin errores.
