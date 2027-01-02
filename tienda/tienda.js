@@ -3,7 +3,10 @@
 (async()=>{
 /* 'pedido': no se cobra; el pedido entra al sistema interno como una consulta y se contesta a mano. 'prueba': no se cobra ni se guarda nada.
    'cobro': el pedido va a la función de Supabase y de ahí a Mercado Pago (antes, cargar los pesos y las tarifas en catalogo.json). */
-const MODO='pedido',PIDE=MODO==='pedido';
+const q=new URLSearchParams(location.search);
+/* Compra de prueba: /tienda/?prueba=CLAVE muestra un solo producto de $1.000 y lo cobra de verdad. La clave la controla la función tienda-pago: sin la buena no cobra nada. */
+let PRUEBA=q.get('prueba')||'';try{const s=sessionStorage;if(PRUEBA&&PRUEBA!=='1')s.setItem('rs-prueba',PRUEBA);else if(PRUEBA)PRUEBA=s.getItem('rs-prueba')||PRUEBA}catch(e){}
+const MODO=PRUEBA?'cobro':'pedido',PIDE=MODO==='pedido';
 /* La misma entrada que usa el formulario de la portada. La clave es pública a propósito: sólo deja agregar un pedido, no leer nada. */
 const PEDIR='https://xjcrasleagpxdsymotgz.supabase.co/rest/v1/rpc/pedir_presupuesto',CLAVE='sb_publishable_EvBGq-aiWGRq9aEHQNF_aw_myHDQm3k';
 const PAGO='https://xjcrasleagpxdsymotgz.supabase.co/functions/v1/tienda-pago';
@@ -14,13 +17,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pesos=n=>'$'+Math.round(n).toLocaleString('es-AR');
 /* En algunas vistas previas no se puede tocar la dirección. */
 const ruta=u=>{try{history.replaceState(null,'',u)}catch(e){}};
-const medir=(ev,d)=>{try{gtag('event',ev,d)}catch(e){}};
+const medir=(ev,d)=>{if(!PRUEBA)try{gtag('event',ev,d)}catch(e){}};
 let CAT;
 try{const r=await fetch('/tienda/catalogo.json',{cache:'no-cache'});if(!r.ok)throw 0;CAT=await r.json()}
 catch(e){$$('.grilla').forEach(g=>g.innerHTML='<p>No pudimos cargar los productos. Probá de nuevo en un ratito.</p>');return}
+if(PRUEBA){CAT.correo.gratisDesde=1;CAT.productos=[{id:'prueba',parte:'hogar',grupo:'cocina',marca:'Rummstack',n:'Producto de prueba',d:'Sirve para probar la compra de punta a punta. Se cobra de verdad y después se devuelve.',med:'',envio:'correo',colores:[],v:[{sku:'PRUEBA1000',t:'',p:1000}],foto:'/fotos/tienda/ehcbm400220lan.webp'}];
+ const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.append(m);
+ $('#prueba').textContent='Compra de prueba: los $1.000 se cobran de verdad y después se devuelven.';$('#banio').hidden=true}
 const P=CAT.productos,porId=id=>P.find(p=>p.id===id),porSku={};
 P.forEach(p=>p.v.forEach(v=>porSku[v.sku]={p,v}));
-$('#prueba').hidden=MODO!=='prueba';
+$('#prueba').hidden=!PRUEBA&&MODO!=='prueba';
 const GRUPOS={banio:[['','Todos'],['pie','De pie'],['aereo','Colgados'],['espejo','Espejos LED']],hogar:[['','Todos'],['cocina','Cocina'],['casa','Percheros y patas'],['puertas','Puertas']]};
 const foto=(p,v)=>'<div class="foto"><img src="'+esc(v&&v.foto||p.foto)+'" alt="'+esc(p.n)+'" loading="lazy" width="400" height="400"></div>';
 const conPrecio=p=>p.v.filter(v=>v.p>0);
@@ -68,7 +74,7 @@ function verProducto(id){
  dib()}
 
 /* ---- Carrito ---- */
-const LLAVE='rummstack-carrito';let carro=[];
+const LLAVE='rummstack-carrito'+(PRUEBA?'-prueba':'');let carro=[];
 try{carro=(JSON.parse(localStorage.getItem(LLAVE))||[]).filter(x=>x&&Object.hasOwn(porSku,x.sku)&&porSku[x.sku].v.p>0&&x.n>=1).map(x=>({sku:x.sku,col:String(x.col||''),n:Math.min(20,Math.floor(x.n))}))}catch(e){}
 function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(carro))}catch(e){}$('#cuantos').textContent=carro.reduce((a,x)=>a+x.n,0)}
 guardar();
@@ -156,10 +162,10 @@ async function comprar(){
  if(MODO==='prueba')return D.pago==='mp'?pruebaMP():listo('prueba');
  b.disabled=true;b.textContent='Un momento…';
  /* La misma compra repetida (doble toque, reintento) lleva la misma clave: no se duplica. */
- const cuerpo={items:carro.map(x=>({sku:x.sku,color:x.col,n:x.n})),...D,total:cuenta().total},h=JSON.stringify(cuerpo);if(!clave||clave.h!==h)clave={h,id:crypto.randomUUID()};
+ const cuerpo={items:carro.map(x=>({sku:x.sku,color:x.col,n:x.n})),...D,total:cuenta().total,...(PRUEBA?{prueba:PRUEBA}:{})},h=JSON.stringify(cuerpo);if(!clave||clave.h!==h)clave={h,id:crypto.randomUUID()};
  try{const r=await fetch(PAGO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...cuerpo,clave:clave.id}),signal:AbortSignal.timeout(20000)}),j=await r.json();
   if(!r.ok)throw new Error(j.error||'');
-  if(j.ir){if(!/^https:\/\/([a-z]+\.)*mercadopago\.com(\.ar)?\//.test(j.ir))throw new Error('');location.href=j.ir;return}
+  if(j.ir){if(!/^https:\/\/([a-z]+\.)*mercadopago\.com(\.ar)?\//.test(j.ir))throw new Error('');try{localStorage.setItem('rs-compra',JSON.stringify({id:j.pedido,total:cuerpo.total}))}catch(e){}location.href=j.ir;return}
   listo('pedido',j.pedido)}
  catch(e){falla.textContent=(e.name==='Error'&&e.message)||'No pudimos conectar. Probá de nuevo o escribinos a info@rummstack.com.';falla.hidden=false;b.disabled=false;b.textContent=t}}
 function pruebaMP(){
@@ -171,7 +177,8 @@ function listo(k,num){const m=MENSAJES[k];if(!m)return;if(k!=='error'){carro=[];
  $('#fin-ok').addEventListener('click',()=>k==='error'?verCarro():cerrar())}
 
 /* Vuelta de Mercado Pago (?pago=…) o enlace a un producto (?p=…). La vuelta sólo muestra un cartel: quien confirma es el aviso de Mercado Pago. */
-const q=new URLSearchParams(location.search);
+/* La venta se mide una sola vez, y sólo si el pago salió de este navegador. */
+if(!PIDE&&q.get('pago')==='ok')try{const c=JSON.parse(localStorage.getItem('rs-compra'));if(c&&c.id===q.get('pedido')){localStorage.removeItem('rs-compra');medir('purchase',{transaction_id:c.id,value:c.total,currency:'ARS'})}}catch(e){}
 if(!PIDE&&['ok','pendiente','error'].includes(q.get('pago'))){const k=q.get('pago'),num=/^[A-Z0-9-]{4,20}$/.test(q.get('pedido')||'')?q.get('pedido'):'';ruta(location.pathname);listo(k,num)}
 else if(q.get('p'))verProducto(q.get('p'));
 else if(location.hash){const h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
@@ -179,5 +186,5 @@ else if(location.hash){const h=document.getElementById(location.hash.slice(1));i
 /* Para buscadores: los productos que se pueden comprar. */
 const ld=document.createElement('script');ld.type='application/ld+json';
 ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'ItemList',itemListElement:P.filter(p=>conPrecio(p).length).map((p,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:p.n,brand:p.marca,description:p.d,...{image:'https://rummstack.com'+p.foto},url:'https://rummstack.com/tienda/?p='+p.id,offers:{'@type':'AggregateOffer',priceCurrency:'ARS',lowPrice:Math.min(...conPrecio(p).map(v=>v.p)),highPrice:Math.max(...conPrecio(p).map(v=>v.p)),offerCount:conPrecio(p).length}}}))}).replace(/</g,'\\u003c');
-document.head.append(ld);
+if(!PRUEBA)document.head.append(ld);
 })();
