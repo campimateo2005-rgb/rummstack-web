@@ -1,3 +1,8 @@
+// WhatsApp del negocio, sólo números con 549 adelante (ej. 5491123456789). Vacío: la consulta sale por mail.
+const WA='';
+const consultar=(p,v)=>{const m='Hola Rummstack, quiero consultar el precio de '+p.n+(v&&v.n?' ('+v.n+')':'')+'.';
+ return WA?'<a class="btn ancho" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(m)+'">Consultar por WhatsApp</a>'
+  :'<a class="btn ancho" href="mailto:info@rummstack.com?subject='+encodeURIComponent('Consulta de precio: '+p.n)+'&body='+encodeURIComponent(m)+'">Consultar precio</a>'};
 /* Tienda de Rummstack. Productos y precios en catalogo.json: es lo único que hay que tocar para cambiarlos.
    Acá no van costos ni descuentos de proveedores: este repo es público. */
 (async()=>{
@@ -24,6 +29,8 @@ catch(e){$$('.grilla').forEach(g=>g.innerHTML='<p>No pudimos cargar los producto
 if(PRUEBA){CAT.correo.gratisDesde=1;CAT.productos=[{id:'prueba',parte:'hogar',grupo:'cocina',marca:'Rummstack',n:'Producto de prueba',d:'Sirve para probar la compra de punta a punta. Se cobra de verdad y después se devuelve.',med:'',envio:'correo',colores:[],v:[{sku:'PRUEBA1000',t:'',p:1000}],foto:'/fotos/tienda/ehcbm400220lan.webp'}];
  const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.append(m);
  $('#prueba').textContent='Compra de prueba: los $1.000 se cobran de verdad y después se devuelven.';$('#banio').hidden=true}
+/* Fichas ampliadas y 3D: datos aparte, para no tocar el catálogo que usa el cobro. Si no cargan, la tienda sigue igual. */
+let FICHAS={productos:{},skus:{}};try{const r=await fetch('/tienda/fichas.json',{cache:'no-cache'});if(r.ok)FICHAS=await r.json()}catch(e){}
 const P=CAT.productos,porId=id=>P.find(p=>p.id===id),porSku={};
 P.forEach(p=>p.v.forEach(v=>porSku[v.sku]={p,v}));
 $('#prueba').hidden=!PRUEBA&&MODO!=='prueba';
@@ -35,10 +42,28 @@ const conPrecio=p=>p.v.filter(v=>v.p>0);
 function pintar(parte,g=''){
  $('[data-grilla="'+parte+'"]').innerHTML=P.filter(p=>p.parte===parte&&(!g||p.grupo===g)).map(p=>{
   const c=conPrecio(p),min=Math.min(...c.map(v=>v.p));
-  return '<button type="button" class="prod" data-ver="'+esc(p.id)+'">'+foto(p)+'<div class="in"><small>'+esc(p.marca)+'</small><h3>'+esc(p.n)+'</h3><div class="pre">'+(c.length?(c.length>1?'<i>desde</i> ':'')+pesos(min):'<i>Próximamente</i>')+'</div></div></button>'}).join('')}
+  return '<button type="button" class="prod" data-ver="'+esc(p.id)+'">'+foto(p)+'<div class="in"><small>'+esc(p.marca)+'</small><h3>'+esc(p.n)+'</h3><div class="pre">'+(c.length?(c.length>1?'<i>desde</i> ':'')+pesos(min):'<i>Consultar precio</i>')+'</div></div></button>'}).join('')}
 for(const parte in GRUPOS){const c=$('.chips[data-parte="'+parte+'"]');
  c.innerHTML=GRUPOS[parte].map(([v,t],i)=>'<button type="button" class="chip" data-g="'+v+'" aria-pressed="'+!i+'">'+t+'</button>').join('');
  c.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',c).forEach(x=>x.setAttribute('aria-pressed',x===b));pintar(parte,b.dataset.g)});pintar(parte)}
+/* Ir directo: buscador, tipo de producto y marca. /tienda/?tipo=cocina, ?marca=eurohard o ?q=cesto abren ya filtrado. */
+const sinAc=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),MARCAS=[...new Set(P.map(p=>p.marca))];
+const tarjeta=p=>{const c=conPrecio(p),min=Math.min(...c.map(v=>v.p));return '<button type="button" class="prod" data-ver="'+esc(p.id)+'">'+foto(p)+'<div class="in"><small>'+esc(p.marca)+'</small><h3>'+esc(p.n)+'</h3><div class="pre">'+(c.length?(c.length>1?'<i>desde</i> ':'')+pesos(min):'<i>Consultar precio</i>')+'</div></div></button>'};
+const TIPOS=[['vanitorys','Vanitorys',p=>p.parte==='banio'&&p.grupo!=='espejo'],['espejos','Espejos LED',p=>p.grupo==='espejo'],['cocina','Orden de cocina',p=>p.grupo==='cocina'],['percheros','Percheros',p=>/perchero/i.test(p.n)],['patas','Patas de hierro',p=>/^patas/i.test(p.n)],['puertas','Puertas granero',p=>p.grupo==='puertas']];
+let ft=(TIPOS.find(t=>t[0]===q.get('tipo'))||[''])[0],fq=q.get('q')||'',fm=MARCAS.find(m=>sinAc(m)===sinAc(q.get('marca')||''))||'';
+function filtrar(){const act=!!(fq.trim()||fm||ft),tp=TIPOS.find(t=>t[0]===ft),pal=sinAc(fq).split(/\s+/).filter(Boolean);
+ const r=P.filter(p=>(!fm||p.marca===fm)&&(!tp||tp[2](p))&&pal.every(w=>sinAc([p.n,p.marca,p.d,p.med,p.grupo,p.parte==='banio'?'baño banio vanitory':'',...p.v.map(v=>v.sku+' '+v.t)].join(' ')).includes(w)));
+ $('#tipos').innerHTML=[['','Todo'],...TIPOS].map(([v,t])=>'<button type="button" class="chip" data-t="'+v+'" aria-pressed="'+(v===ft)+'">'+t+'</button>').join('');
+ $('#marcas').innerHTML=[['','Todas'],...MARCAS.map(m=>[m,m])].map(([v,t])=>'<button type="button" class="chip" data-m="'+esc(v)+'" aria-pressed="'+(v===fm)+'">'+esc(t)+'</button>').join('');
+ $('#resultado').hidden=!act;$$('section.parte').forEach(s=>s.hidden=act);$('.partes').hidden=act;
+ if(act)$('#resultado').innerHTML='<p class="cuantos">'+(r.length?r.length+(r.length===1?' producto':' productos')+(tp?' en '+tp[1]:'')+(fm?' de '+esc(fm):''):'No encontramos eso. Probá con otra palabra o <a href="/cotizar">pedilo a medida</a>.')+' · <button type="button" class="limpiar" id="limpiar">Ver todo</button></p><div class="grilla">'+r.map(tarjeta).join('')+'</div>';
+ const u=new URLSearchParams();if(fq.trim())u.set('q',fq.trim());if(ft)u.set('tipo',ft);if(fm)u.set('marca',sinAc(fm));if(!new URLSearchParams(location.search).has('p'))ruta(location.pathname+(u+''?'?'+u:'')+location.hash);
+ if(act)medir('view_item_list',{tipo:ft,marca:fm})}
+$('#q').value=fq;$('#q').addEventListener('input',e=>{fq=e.target.value;filtrar()});
+$('#tipos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){ft=b.dataset.t;filtrar()}});
+$('#marcas').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){fm=b.dataset.m;filtrar()}});
+$('#resultado').addEventListener('click',e=>{if(e.target.id==='limpiar'){fq=fm=ft='';$('#q').value='';filtrar()}});
+filtrar();
 /* Las tapas de Cocina y Casa bajan a la grilla ya filtrada. */
 $$('[data-ir]').forEach(a=>a.addEventListener('click',()=>$('.chips[data-parte="hogar"] [data-g="'+a.dataset.ir+'"]').click()));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(b)verProducto(b.dataset.ver)});
@@ -47,10 +72,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(
 const velo=$('#velo'),hoja=$('#hoja');let vuelve=null;
 function abrir(html,lado,nombre){if(velo.hidden)vuelve=document.activeElement;velo.classList.toggle('lado',!!lado);hoja.setAttribute('aria-label',nombre);
  hoja.innerHTML='<button type="button" class="cerrar" aria-label="Cerrar">✕</button>'+html;velo.hidden=false;document.body.classList.add('quieto');hoja.scrollTop=0;hoja.focus({preventScroll:true})}
-function cerrar(){velo.hidden=true;document.body.classList.remove('quieto');hoja.innerHTML='';if(new URLSearchParams(location.search).has('p'))ruta(location.pathname+location.hash);if(vuelve&&vuelve.isConnected)vuelve.focus({preventScroll:true})}
+function cerrar(){quitar3d();velo.hidden=true;document.body.classList.remove('quieto');hoja.innerHTML='';if(new URLSearchParams(location.search).has('p'))ruta(location.pathname+location.hash);if(vuelve&&vuelve.isConnected)vuelve.focus({preventScroll:true})}
 velo.addEventListener('click',e=>{if(e.target===velo||e.target.closest('.cerrar'))cerrar()});
 document.addEventListener('keydown',e=>{if(velo.hidden)return;if(e.key==='Escape')return cerrar();
  if(e.key==='Tab'){const f=$$('button:not(:disabled),a[href],input,select',hoja);if(!f.length)return;const a=document.activeElement;if(e.shiftKey&&(a===f[0]||a===hoja)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+
+/* ---- 3D de la ficha: se carga recién cuando lo piden ---- */
+let visor3=null,threeP=null,visorP=null;
+function quitar3d(){if(visor3){try{visor3.destruir()}catch(e){}visor3=null}}
+const three=()=>threeP=threeP||import('/js/three-rummstack.min.js');
+const visorJs=()=>visorP=visorP||new Promise((ok,no)=>{if(window.RummVisor)return ok();const s=document.createElement('script');s.src='/tienda/visor.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+function ver3d(caja,p3,sku){quitar3d();caja.innerHTML='<p class="carg">Cargando el 3D…</p>';
+ Promise.all([three(),visorJs()]).then(([T])=>{if(!caja.isConnected)return;caja.innerHTML='';visor3=RummVisor.montar(T,caja,p3);medir('ver_3d',{item:sku})})
+  .catch(()=>{caja.innerHTML='<p class="carg">No pudimos cargar el 3D en este dispositivo. Mirá las fotos y la ficha.</p>'})}
 
 /* ---- Ficha ---- */
 const CRUCE={banio:['¿Otra medida o distribución?','Hacemos el vanitory a medida','/cotizar?tipo=vanitory'],cocina:['¿Vas a cambiar la cocina?','La hacemos a medida','/cotizar?tipo=cocina'],casa:['¿Necesitás un mueble que entre justo?','Cotizalo a medida','/cotizar'],puertas:['¿Es para un placard?','Mirá cuánto sale a medida','/cotizar?tipo=placard']};
@@ -61,16 +95,28 @@ function verProducto(id,cm){
  const cr=CRUCE[p.parte==='banio'?'banio':p.grupo];
  const dib=()=>{
   const variosT=p.v.length>1;
-  abrir('<div class="ficha">'+foto(p,v)+'<div class="tx"><small>'+esc(p.marca)+'</small><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p>'+
-   (v.p?'<div class="precio">'+pesos(v.p)+'</div><span class="nota">'+(PIDE?'Precio con IVA, sin el envío.':'Precio final, en un pago. También en cuotas con tarjeta.')+'</span>':'<div class="precio">Próximamente</div><span class="nota">Todavía no tenemos el precio de este producto.</span>')+
+  quitar3d();
+  const F=FICHAS.skus[v.sku]||{},FP=FICHAS.productos[p.id],gal=[v.foto||p.foto,...(F.fotos||[])],hay3=!!F.p3,rica=hay3||gal.length>1||F.medidas;
+  const mini=(k,src,txt)=>'<button type="button" data-k="'+k+'" data-g="'+esc(src||'')+'" aria-pressed="false"'+(k==='f'?'':' class="'+k+'"')+' aria-label="'+esc(txt)+'">'+(k==='d3'?'<b>3D</b>':'<img src="'+esc(src)+'" alt="" loading="lazy">')+'</button>';
+  abrir('<div class="ficha">'+(rica?'<div class="gal"><div class="vista" id="gvista"><img src="'+esc(gal[0])+'" alt="'+esc(p.n)+'" width="400" height="400">'+(hay3?'<button type="button" class="b3d" id="b3d"><b>3D</b> Verlo en 3D</button>':'')+'</div><div class="minis">'+gal.map((g,i)=>mini('f',g,'Foto '+(i+1))).join('')+(F.medidas?mini('med',F.medidas,'Medidas'):'')+(hay3?mini('d3','','Ver en 3D'):'')+'</div></div>':foto(p,v))+'<div class="tx"><small>'+esc(p.marca)+'</small><h2>'+esc(p.n)+'</h2><p>'+esc(p.d)+'</p>'+
+   (v.p?'<div class="precio">'+pesos(v.p)+'</div><span class="nota">'+(PIDE?'Precio con IVA, sin el envío.':'Precio final, en un pago. También en cuotas con tarjeta.')+'</span>':'<div class="precio">Consultar precio</div><span class="nota">'+(WA?'Te lo pasamos por WhatsApp en el día.':'Escribinos y te lo pasamos en el día.')+'</span>')+
    (variosT?'<fieldset class="campo"><legend>'+(p.parte==='banio'?'Medida':'Modelo')+'</legend><div class="ops" data-k="v">'+p.v.map(x=>'<button type="button" data-v="'+esc(x.sku)+'" aria-pressed="'+(x===v)+'">'+esc(x.t)+'</button>').join('')+'</div></fieldset>':'')+
    (p.colores.length>1?'<fieldset class="campo"><legend>Color</legend><div class="ops" data-k="c">'+p.colores.map(x=>'<button type="button" data-v="'+esc(x)+'" aria-pressed="'+(x===col)+'">'+esc(x)+'</button>').join('')+'</div></fieldset>':'')+
-   (v.p?'<button type="button" class="btn ancho" id="sumar">Agregar al carrito</button>':'<a class="btn ancho" href="mailto:info@rummstack.com?subject='+encodeURIComponent('Avisame cuando llegue: '+p.n)+'">Avisame cuando llegue</a>')+
+   (v.p?'<button type="button" class="btn ancho" id="sumar">Agregar al carrito</button>':consultar(p,v))+
    '<ul class="datos-p">'+(!variosT&&v.t?'<li><b>Medida:</b> '+esc(v.t)+'</li>':'')+(p.med?'<li><b>Detalle:</b> '+esc(p.med)+'</li>':'')+(p.colores.length===1?'<li><b>Color:</b> '+esc(p.colores[0])+'</li>':'')+
    '<li><b>Código:</b> '+esc(v.sku)+'</li><li><b>Envío:</b> '+(p.envio==='correo'?'por correo a todo el país'+(CAT.correo.gratisDesde?', gratis desde '+pesos(CAT.correo.gratisDesde):''):'flete coordinado en CABA y Gran Buenos Aires; al interior, consultanos')+'</li>'+'</ul>'+
-   (p.d3?'<p style="margin:14px 0 0"><a href="https://amoblamientoscampi.com.ar/3d/?linea='+esc(p.d3)+'" target="_blank" rel="noopener">Verlo en 3D en la web de Campi</a></p>':'')+
+   (FP?'<div class="inc"><div><b>Incluye</b><ul>'+FP.incluye.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+(FP.noIncluye.length?'<div><b>No incluye</b><ul class="no">'+FP.noIncluye.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'</div>':'')+
+   (F.ficha&&F.ficha.length?'<details class="mas"><summary>Ficha técnica</summary><dl>'+F.ficha.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></details>':'')+
+   (F.faq&&F.faq.length?'<details class="mas"><summary>Preguntas frecuentes</summary>'+F.faq.map(x=>'<p><b>'+esc(x[0])+'</b><br>'+esc(x[1])+'</p>').join('')+'</details>':'')+
+   (p.d3&&!hay3?'<p style="margin:14px 0 0"><a href="https://amoblamientoscampi.com.ar/3d/?linea='+esc(p.d3)+'" target="_blank" rel="noopener">Verlo en 3D en la web de Campi</a></p>':'')+
    '<p class="cruce">'+cr[0]+' <a href="'+cr[2]+'">'+cr[1]+'</a>.</p></div></div>',false,p.n);
   $$('.ops',hoja).forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(o.dataset.k==='v')v=porSku[b.dataset.v].v;else col=b.dataset.v;const y=hoja.scrollTop;dib();hoja.scrollTop=y;$('[data-v="'+CSS.escape(b.dataset.v)+'"]',hoja).focus({preventScroll:true})}));
+  const vista=$('#gvista',hoja),minis=$$('.minis button',hoja);
+  const pone=b=>{minis.forEach(x=>x.setAttribute('aria-pressed',x===b));
+   if(b.dataset.k==='d3'){vista.className='vista en3d';vista.innerHTML='<div class="c3d"></div>';ver3d(vista.firstChild,F.p3,v.sku)}
+   else{quitar3d();vista.className='vista'+(b.dataset.k==='med'?' med':'');vista.innerHTML='<img src="'+esc(b.dataset.g)+'" alt="'+esc(p.n)+'">'+(hay3?'<button type="button" class="b3d" id="b3d"><b>3D</b> Verlo en 3D</button>':'')}};
+  if(minis.length){minis[0].setAttribute('aria-pressed',true);minis.forEach(b=>b.addEventListener('click',()=>pone(b)));
+   vista.addEventListener('click',e=>{if(e.target.closest('#b3d'))pone(minis.find(x=>x.dataset.k==='d3'))})}
   const s=$('#sumar');if(s)s.addEventListener('click',()=>{const ya=carro.find(x=>x.sku===v.sku&&x.col===col);if(ya)ya.n=Math.min(20,ya.n+1);else carro.push({sku:v.sku,col,n:1});guardar();medir('add_to_cart',{item:v.sku,value:v.p});verCarro()})};
  dib()}
 
