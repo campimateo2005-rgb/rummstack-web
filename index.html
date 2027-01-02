@@ -9,6 +9,10 @@
   gtag('js', new Date());
 </script>
 <script defer src="/js/medir.js"></script>
+<script>
+/* Quien entra directo al cotizador (los videos llevan a /cotizar) no ve pasar la portada mientras carga. Si algo falla, a los 6 s aparece igual. */
+if(location.hash==='#cotizar'){const h=document.documentElement,ya=()=>h.classList.remove('abriendo');h.classList.add('abriendo');addEventListener('DOMContentLoaded',ya);setTimeout(ya,6000)}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rummstack — Muebles a medida en Bella Vista: cocinas, placares y lavaderos</title>
 <meta name="description" content="Carpintería Rummstack en Bella Vista, Buenos Aires. Muebles a medida: cocinas, placares, lavaderos y más, con medición, fabricación y colocación en menos de dos semanas.">
@@ -94,7 +98,7 @@
     {"@type": "Question", "name": "¿En qué zonas trabajan?", "acceptedAnswer": {"@type": "Answer", "text": "Medimos, entregamos y colocamos con nuestro equipo en Zona Norte y Oeste del Gran Buenos Aires. Si estás en otra zona, consultanos."}},
     {"@type": "Question", "name": "¿Cómo puedo pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Con Mercado Pago (también en cuotas) o por transferencia. Se deja una seña para empezar y el saldo se paga antes de la entrega."}},
     {"@type": "Question", "name": "¿Tienen garantía?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Todos los muebles tienen garantía por fallas de fabricación y de colocación."}},
-    {"@type": "Question", "name": "¿Venden muebles de baño?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Vendemos y colocamos los vanitorys, muebles aéreos y espejos LED de Amoblamientos Campi, fábrica argentina de muebles de baño, que podés ver en 3D. Y si necesitás otra medida u otra distribución, hacemos el vanitory a medida: lo armás y lo cotizás online."}}
+    {"@type": "Question", "name": "¿Venden muebles de baño?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Vendemos y colocamos los vanitorys, muebles aéreos y espejos LED de Amoblamientos Campi, fábrica argentina de muebles de baño: los ves con su precio en la tienda. Y si necesitás otra medida u otra distribución, hacemos el vanitory a medida: lo armás y lo cotizás online."}}
    ]
   }
  ]
@@ -246,6 +250,7 @@ nav .btn{white-space:nowrap}
 @media(max-width:420px){.hero .cta{gap:8px}.hero .cta .btn{padding:13px 15px;font-size:16px}}
 /* cotizador: pantalla */
 body.cot-abierto{overflow:hidden}
+.abriendo body{background:#2a221c}.abriendo body>:not(#cot){visibility:hidden}.abriendo body::before{content:"Abriendo el cotizador…";position:fixed;inset:0;display:grid;place-items:center;color:#f3e9da;font-weight:600}
 #cot{position:fixed;inset:0;z-index:100;display:none;background:radial-gradient(60% 50% at 15% 85%,rgba(196,106,70,.28),transparent 70%),radial-gradient(55% 55% at 90% 15%,rgba(111,138,106,.25),transparent 70%),#2a221c;color:#f3e9da;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #cot.on{display:block}
 #cot .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:3}
@@ -541,7 +546,7 @@ body.cot-abierto{overflow:hidden}
    <details><summary>¿En qué zonas trabajan?</summary><p>Medimos, entregamos y colocamos con nuestro equipo en Zona Norte y Oeste del Gran Buenos Aires. Si estás en otra zona, consultanos.</p></details>
    <details><summary>¿Cómo puedo pagar?</summary><p>Con Mercado Pago (también en cuotas) o por transferencia. Se deja una seña para empezar y el saldo se paga antes de la entrega.</p></details>
    <details><summary>¿Tienen garantía?</summary><p>Sí. Todos los muebles tienen garantía por fallas de fabricación y de colocación.</p></details>
-   <details><summary>¿Venden muebles de baño?</summary><p>Sí. Vendemos y colocamos los vanitorys, muebles aéreos y espejos LED de Amoblamientos Campi, fábrica argentina de muebles de baño, que podés ver en 3D. Y si necesitás otra medida u otra distribución, hacemos el vanitory a medida: lo armás y lo cotizás online.</p></details>
+   <details><summary>¿Venden muebles de baño?</summary><p>Sí. Vendemos y colocamos los vanitorys, muebles aéreos y espejos LED de Amoblamientos Campi, fábrica argentina de muebles de baño: los ves con su precio en la tienda. Y si necesitás otra medida u otra distribución, hacemos el vanitory a medida: lo armás y lo cotizás online.</p></details>
   </div>
  </div>
 </section>
@@ -598,7 +603,7 @@ body.cot-abierto{overflow:hidden}
   <div><b>Contacto</b><br><a href="mailto:info@rummstack.com">info@rummstack.com</a><br>Lunes a viernes de 9 a 18 h</div>
   <div><b>Muebles a medida</b><br><a href="#cotizar" data-cotizar>Cotizá online</a><br><a href="#presupuesto">Pedí presupuesto</a><br><a href="/tienda/">Tienda</a><br><a href="#como">Cómo trabajamos</a><br><a href="#materiales">Materiales y colores</a><br><a href="#preguntas">Preguntas</a></div>
   <div class="legal">
-   <span>© 2026 Rummstack · <a href="/privacy/">Privacidad</a> · <a href="/terms/">Términos y condiciones</a> · <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" target="_blank" rel="noopener">Defensa del Consumidor</a></span>
+   <span>© 2027 Rummstack · <a href="/privacy/">Privacidad</a> · <a href="/terms/">Términos y condiciones</a> · <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" target="_blank" rel="noopener">Defensa del Consumidor</a></span>
    <a class="arrep" href="/terms/#arrepentimiento">Botón de arrepentimiento</a>
   </div>
  </div>
@@ -693,15 +698,15 @@ const CAMPI_MODELOS=[
  {id:'iron',n:'Vanitory Iron',g:'pie',m:['50','60','80','100'],d3:'iron'},
  {id:'oak',n:'Vanitory Oak',g:'pie',m:['60','80'],d3:'oak'},
  {id:'folk',n:'Vanitory Folk',g:'pie',m:['60','90'],d3:'folk'},
- {id:'zamba-alto',n:'Vanitory Zamba Alto',g:'pie',m:['60','80'],d3:'zamba-alto'},
- {id:'tango_alto',n:'Vanitory Tango Alto',g:'pie',m:['50','60'],d3:'tango-alto'},
+ {id:'zamba-alto',n:'Vanitory Zamba de pie',g:'pie',m:['60','80'],d3:'zamba-alto'},
+ {id:'tango_alto',n:'Vanitory Tango de pie',g:'pie',m:['50','60'],d3:'tango-alto'},
  {id:'jazz',n:'Vanitory Jazz',g:'pie',m:['70','90'],d3:''},
  {id:'circle',n:'Vanitory Circle',g:'aereo',m:['60','80'],d3:'circle'},
- {id:'zamba-aereo',n:'Vanitory Zamba Aéreo',g:'aereo',m:['60','80'],d3:'zamba-aereo'},
- {id:'tango-aereo',n:'Vanitory Tango Aéreo',g:'aereo',m:['50','60'],d3:'tango-aereo'},
+ {id:'zamba-aereo',n:'Vanitory Zamba colgado',g:'aereo',m:['60','80'],d3:'zamba-aereo'},
+ {id:'tango-aereo',n:'Vanitory Tango colgado',g:'aereo',m:['50','60'],d3:'tango-aereo'},
  {id:'bossa',n:'Vanitory Bossa',g:'aereo',m:['60','80'],d3:'bossa'},
- {id:'shape',n:'Mueble aéreo Shape',g:'alto',m:['45'],d3:'shape'},
- {id:'house',n:'Mueble aéreo House',g:'alto',m:['50'],d3:'house'},
+ {id:'shape',n:'Vanitory Shape',g:'alto',m:['45'],d3:'shape'},
+ {id:'house',n:'Vanitory House',g:'alto',m:['50'],d3:'house'},
  {id:'espejo-led-circular',n:'Espejo LED circular',g:'espejo',m:['Ø 60','Ø 80'],d3:''},
  {id:'espejo-led-punta-redondeada',n:'Espejo LED punta redondeada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],d3:''},
  {id:'espejo-led-punta-cuadrada',n:'Espejo LED punta cuadrada',g:'espejo',m:['60 × 80','80 × 80','100 × 80'],d3:''},
@@ -828,7 +833,7 @@ const r10=n=>Math.round(n/10000)*10000;
 function modeloSel(){return CAMPI_MODELOS.find(x=>x.id===R.modelo)}
 
 function opciones(k){
- if(k==='modelo')return CAMPI_MODELOS.filter(x=>x.g===R.btipo).map(x=>({v:x.id,t:x.n.replace(/^(Vanitory|Mueble aéreo|Espejo LED) /,''),img:IMG(x.id),d3:x}));
+ if(k==='modelo')return CAMPI_MODELOS.filter(x=>x.g===R.btipo).map(x=>({v:x.id,t:x.n.replace(/^(Vanitory|Espejo LED) /,''),img:IMG(x.id),d3:x}));
  if(k==='medida'){const x=modeloSel();return x?x.m.map(v=>({v,t:v,s:x.g==='espejo'?'cm':'cm de frente'})):[]}
  /* El esquinero sólo va si la cocina dobla; la puerta que sube, sólo si hay alacenas. */
  if(k==='equipo')return Q.equipo.ops.filter(o=>(o.v!=='magic'||R.forma==='L'||R.forma==='U')&&(o.v!=='elevable'||R.alacena!=='no'));
@@ -1009,18 +1014,18 @@ function pintar(dir,igual3d){
   const x=R.tipo==='banio'?modeloSel():null;
   h+='<div class="cot-paso"><span>Listo</span><span class="bar"><i style="width:100%"></i></span></div>';
   if(R.tipo==='banio'){
-   h+='<h2>¡Buena elección!</h2><p class="sub">Dejanos tu celular y te pasamos el precio de lista de Campi'+(R.bcoloca==='si'?' y el de la colocación':'')+' en el día hábil.</p>';
-   if(x)h+='<div class="precio"><small>Elegiste</small><strong>'+esc(x.n)+'</strong><small>'+esc(R.medida)+' '+(x.g==='espejo'?'cm':'cm de frente')+' · <a href="'+link3d(x)+'" target="_blank" rel="noopener" style="color:#f3d3ae">'+(x.d3?'verlo en 3D':'ver el modelo')+'</a></small></div>';
+   h+='<h2>¡Buena elección!</h2><p class="sub">El precio está en la tienda y lo podés pedir desde ahí.</p>';
+   if(x)h+='<div class="precio"><small>Elegiste</small><strong>'+esc(x.n)+'</strong><small>'+esc(R.medida)+' '+(x.g==='espejo'?'cm':'cm de frente')+' · <a href="'+link3d(x)+'" target="_blank" rel="noopener" style="color:#f3d3ae">'+(x.d3?'verlo en 3D':'ver el modelo')+'</a></small></div><a class="btn alla" style="text-align:center" href="/tienda/?p='+x.id+'">Ver precio en la tienda</a>';
   }else{
    const r=calcular();
    h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>'+(R.tipo==='frentes'?(r.flete?'con materiales, flete y colocación':'con materiales y colocación; el flete va aparte'):r.flete?'con materiales, armado, flete y colocación':'con materiales, armado y colocación; el flete va aparte')+'. Sin IVA.</small></div><button type="button" class="btn alla" data-alla>Pedir presupuesto exacto</button>';
    if(avisoDibujo())h+='<p class="aviso-dib">Ojo: '+avisoDibujo()+'</p>';
    h+='<ul class="detalle">'+r.L.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+esc(l[1])+'</span></li>').join('')+'<li><span>Color</span><span>'+esc(R.tono&&vis3d?vis3d.m.TONOS[R.tono].n:(COLOR[R.color]||COLOR.blanco)[0])+'</span></li></ul>';
    if(!SIN_DIBUJO[R.tipo])h+='<div class="placas"><b>Placas que lleva, aproximado</b>'+textoPlacas().map(x=>'<div>'+esc(x[0].replace('Placas ',''))+': '+esc(x[1])+'</div>').join('')+'</div>';
-   h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm y sin IVA. El precio final te lo pasamos después de medir.</p><p class="no-incluye">'+(R.tipo==='frentes'?'Es con puertas lisas, sin vidrio. No incluye arreglos de los muebles que quedan, mesada, correderas ni cajones nuevos.':'No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.')+'</p>';
+   h+='<p class="sub" style="font-size:13px">Es un precio orientativo en pesos de hoy, en melamina de 18 mm y sin IVA. El precio final te lo pasamos después de medir.</p><p class="no-incluye">'+(R.tipo==='frentes'?'Es con puertas lisas, sin vidrio. No incluye arreglos de los muebles que quedan, mesada, correderas ni cajones nuevos.':SECOS[R.tipo]?'No incluye trabajos de electricidad.':'No incluye mesada de piedra, pileta, grifería, electrodomésticos ni trabajos de plomería, gas o electricidad.')+'</p>';
   }
   if(!SIN_DIBUJO[R.tipo]&&!sin3d)h+='<p class="aprox3d">El 3D es una idea de cómo puede quedar: el dibujo final lo hacemos después de medir.</p>';
-  h+='<form class="cot-form" id="cot-form" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><b>'+(R.tipo==='banio'?'¿A quién le respondemos?':'¿Querés el presupuesto exacto? Dejanos tus datos y coordinamos para medir.')+'</b>'+(R.tipo!=='banio'&&R.zona==='cerca'?'<p class="sub" style="margin:0">Vamos a medir gratis y sin compromiso.</p>':'')+'<div class="row2"><label>Tu nombre<input id="cot-name" autocomplete="name" required></label><label>Tu celular<input id="cot-tel" type="tel" autocomplete="tel" required placeholder="11 2345 6789"></label></div><label>Localidad<input id="cot-loc" autocomplete="address-level2" placeholder="Ej: San Miguel"></label><button class="btn" type="submit">Pedir presupuesto exacto</button><p class="cot-ok" id="cot-ok" data-ok role="status"></p><small style="color:var(--ink2)">Usamos tus datos sólo para responderte. <a href="/privacy/" target="_blank" rel="noopener">Privacidad</a>.'+(R.tipo==='banio'?'':' La seña es recién cuando aprobás el dibujo y el precio final.')+'</small></form>';
+  h+='<form class="cot-form" id="cot-form" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><b>'+(R.tipo==='banio'?(R.bcoloca==='si'?'¿Lo querés colocado? Dejanos tus datos y te pasamos el precio con la colocación.':'¿Tenés dudas? Dejanos tus datos y te escribimos.'):'¿Querés el presupuesto exacto? Dejanos tus datos y coordinamos para medir.')+'</b>'+(R.tipo!=='banio'&&R.zona==='cerca'?'<p class="sub" style="margin:0">Vamos a medir gratis y sin compromiso.</p>':'')+'<div class="row2"><label>Tu nombre<input id="cot-name" autocomplete="name" required></label><label>Tu celular<input id="cot-tel" type="tel" autocomplete="tel" required placeholder="11 2345 6789"></label></div><label>Localidad<input id="cot-loc" autocomplete="address-level2" placeholder="Ej: San Miguel"></label><button class="btn" type="submit">'+(R.tipo==='banio'?'Quiero que me escriban':'Pedir presupuesto exacto')+'</button><p class="cot-ok" id="cot-ok" data-ok role="status"></p><small style="color:var(--ink2)">Usamos tus datos sólo para responderte. <a href="/privacy/" target="_blank" rel="noopener">Privacidad</a>.'+(R.tipo==='banio'?'':' La seña es recién cuando aprobás el dibujo y el precio final.')+'</small></form>';
   h+='<button type="button" class="btn alt compartir" style="margin-top:16px" data-compartir>Mostrárselo a alguien</button>';
   h+='<div class="cot-pie"><button type="button" data-atras>‹ Volver</button><button type="button" class="nose" data-reiniciar>Cotizar otro mueble</button></div>';
  }else{
@@ -1040,7 +1045,7 @@ function pintar(dir,igual3d){
   if(LIMITE[k]){const propia=R[k]&&!ops.some(o=>o.v===R[k]);h+='<form class="exacta" data-exacta="'+k+'" novalidate><label>'+(CUENTA[k]?'¿Es otra cantidad? Escribila':'¿Sabés la medida? Escribila')+'<input id="cot-exacta" inputmode="'+(CUENTA[k]?'numeric':'decimal')+'" autocomplete="off" placeholder="'+(CUENTA[k]?'Ej: 9':'Ej: 2,85 m')+'" value="'+(propia?esc(String(R[k]).replace('.',',')):'')+'"></label><button class="btn" type="submit">Seguir</button></form>'}
   h+='<div class="cot-pie">'+(paso>0?'<button type="button" data-atras>‹ Volver</button>':'<span></span>')+(paso>0?'<button type="button" class="nose" data-reiniciar>Empezar de nuevo</button>':'')+'</div>';
  }
- h+='<p class="cot-legal">Precio orientativo: no es un presupuesto final.</p>';
+ if(!fin||R.tipo!=='banio')h+='<p class="cot-legal">Precio orientativo: no es un presupuesto final.</p>';
  const poner=()=>{ocupado=false;card.innerHTML=h;if($('#alz'))pintarAlz();const f2=$('#cot-form');if(f2){f2.addEventListener('submit',enviar);Object.entries(datos).forEach(([i,v])=>{$('#'+i).value=v});f2.addEventListener('input',e=>{if(e.target.id in datos)datos[e.target.id]=e.target.value})}
   if(dir){card.classList.remove('sale','atras');card.classList.add(dir>0?'entra':'vuelve');void card.offsetWidth;card.classList.remove('entra','vuelve')}
   const foco=card.querySelector('.op.elegida,.op,#cot-name');if(foco&&matchMedia('(hover:hover)').matches)foco.focus({preventScroll:true});
@@ -1214,7 +1219,7 @@ function abrir(pre,ir){
  /* Si había una cotización a medias del mismo mueble (o se abre sin elegir uno), sigue donde quedó. */
  const sigue=!enviado&&paso>0&&R.tipo&&(!pre||(pre.tipo===R.tipo&&!pre.modelo));
  if(!sigue){R=pre||{};paso=ir||0}enviado=false;
- ocupado=false;abierto=true;volverA=document.activeElement;fondo.forEach(x=>{x.inert=true});cot.hidden=false;cot.classList.add('on');document.body.classList.add('cot-abierto');
+ ocupado=false;abierto=true;document.documentElement.classList.remove('abriendo');volverA=document.activeElement;fondo.forEach(x=>{x.inert=true});cot.hidden=false;cot.classList.add('on');document.body.classList.add('cot-abierto');
  card.innerHTML='';pintar(0);
  const st=history.state;if(location.hash!=='#cotizar')history.pushState({cot:1,p:paso,d:1,b:1},'','#cotizar');else history.replaceState({cot:1,p:paso,d:st&&st.d||0,b:st&&st.b||0},'');
  try{gtag('event','cotizador_abrir',{desde:pre&&pre.tipo||'web'})}catch(e){}
