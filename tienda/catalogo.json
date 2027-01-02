@@ -1,0 +1,807 @@
+{
+ "actualizado": "2027-01-02",
+ "correo": {
+  "nota": "Estimado con la lista de MiCorreo de diciembre de 2026, a domicilio. Falta la cuenta.",
+  "tarifas": {
+   "1": {
+    "5": 17929,
+    "10": 23980,
+    "15": 37600
+   },
+   "2": {
+    "5": 20090,
+    "10": 28565,
+    "15": 44800
+   },
+   "3": {
+    "5": 22161,
+    "10": 34346,
+    "15": 53900
+   }
+  },
+  "provincias": {
+   "CABA": 1,
+   "Buenos Aires": 1,
+   "Santa Fe": 1,
+   "Córdoba": 1,
+   "Entre Ríos": 1,
+   "La Pampa": 2,
+   "San Luis": 2,
+   "Mendoza": 2,
+   "San Juan": 2,
+   "La Rioja": 2,
+   "Catamarca": 2,
+   "Santiago del Estero": 2,
+   "Tucumán": 2,
+   "Chaco": 2,
+   "Corrientes": 2,
+   "Misiones": 2,
+   "Neuquén": 2,
+   "Río Negro": 2,
+   "Formosa": 3,
+   "Salta": 3,
+   "Jujuy": 3,
+   "Chubut": 3,
+   "Santa Cruz": 3,
+   "Tierra del Fuego": 3
+  }
+ },
+ "productos": [
+  {
+   "id": "curve",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Curve",
+   "d": "De pie, de formas curvas, con 2 cajones de cierre suave. Con mesada de loza incluida.",
+   "med": "Alto 83,5 cm · profundidad 46 cm",
+   "foto": "/fotos/banio/curve.webp",
+   "envio": "flete",
+   "d3": "curve",
+   "colores": [
+    "Blanco",
+    "Gris"
+   ],
+   "v": [
+    {
+     "sku": "CU60CL",
+     "t": "60 cm",
+     "p": 684800
+    },
+    {
+     "sku": "CU80CL",
+     "t": "80 cm",
+     "p": 788100
+    },
+    {
+     "sku": "CU100CL",
+     "t": "100 cm",
+     "p": 931000
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "parte": "banio",
+   "grupo": "aereo",
+   "marca": "Campi",
+   "n": "Vanitory Circle",
+   "d": "Colgado, con 2 cajones de cierre suave y tiradores plateados. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/circle.webp",
+   "envio": "flete",
+   "d3": "circle",
+   "colores": [
+    "Gris y blanco"
+   ],
+   "v": [
+    {
+     "sku": "CIR60CL",
+     "t": "60 cm",
+     "p": 606900
+    },
+    {
+     "sku": "CIR80CL",
+     "t": "80 cm",
+     "p": 703800
+    }
+   ]
+  },
+  {
+   "id": "jazz",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Jazz",
+   "d": "De pie, frentes laqueados y 2 cajones de cierre suave. Con mesada de loza incluida.",
+   "med": "Alto 83,5 cm · profundidad 46 cm",
+   "foto": "/fotos/banio/jazz.webp",
+   "envio": "flete",
+   "d3": "",
+   "colores": [
+    "Blanco",
+    "Gris"
+   ],
+   "v": [
+    {
+     "sku": "JA70",
+     "t": "70 cm",
+     "p": 836000
+    },
+    {
+     "sku": "JA90",
+     "t": "90 cm",
+     "p": 919800
+    }
+   ]
+  },
+  {
+   "id": "iron",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Iron",
+   "d": "De pie, de estilo industrial, con tiradores negro mate. Con mesada de loza incluida.",
+   "med": "Alto 83,5 cm",
+   "foto": "/fotos/banio/iron.webp",
+   "envio": "flete",
+   "d3": "iron",
+   "colores": [
+    "Roble vintage"
+   ],
+   "v": [
+    {
+     "sku": "IR50RCL",
+     "t": "50 cm",
+     "p": 677700
+    },
+    {
+     "sku": "IR60RCL",
+     "t": "60 cm",
+     "p": 759900
+    },
+    {
+     "sku": "IR80RCL",
+     "t": "80 cm",
+     "p": 871000
+    },
+    {
+     "sku": "IR100RCL",
+     "t": "100 cm",
+     "p": 1004300
+    }
+   ]
+  },
+  {
+   "id": "deck",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Deck",
+   "d": "De pie, frentes laqueados. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/deck.webp",
+   "envio": "flete",
+   "d3": "deck",
+   "colores": [
+    "Blanco",
+    "Gris"
+   ],
+   "v": [
+    {
+     "sku": "DE60CL",
+     "t": "60 cm",
+     "p": 802700
+    },
+    {
+     "sku": "DE80CL",
+     "t": "80 cm",
+     "p": 876600
+    },
+    {
+     "sku": "DE100CL",
+     "t": "100 cm",
+     "p": 974200
+    }
+   ]
+  },
+  {
+   "id": "folk",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Folk",
+   "d": "De pie, en melamina, con 2 cajones de cierre suave. Con mesada de loza incluida.",
+   "med": "Alto 83,5 cm · profundidad 46 cm",
+   "foto": "/fotos/banio/folk.webp",
+   "envio": "flete",
+   "d3": "folk",
+   "colores": [
+    "Roble Verona",
+    "Blanco",
+    "Grafito"
+   ],
+   "v": [
+    {
+     "sku": "FO60CL",
+     "t": "60 cm",
+     "p": 632000
+    },
+    {
+     "sku": "FO90CL",
+     "t": "90 cm",
+     "p": 774200
+    }
+   ]
+  },
+  {
+   "id": "oak",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Oak",
+   "d": "De pie, con 1 cajón de cierre suave. Es sólo el mueble, para bacha de apoyo: la bacha no viene.",
+   "med": "Alto 77,5 cm · profundidad 42 cm",
+   "foto": "/fotos/banio/oak.webp",
+   "envio": "flete",
+   "d3": "oak",
+   "colores": [
+    "Blanco y roble ámbar"
+   ],
+   "v": [
+    {
+     "sku": "OA60",
+     "t": "60 cm",
+     "p": 413600
+    },
+    {
+     "sku": "OA80",
+     "t": "80 cm",
+     "p": 477200
+    }
+   ]
+  },
+  {
+   "id": "zamba-alto",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Zamba de pie",
+   "d": "De pie. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/zamba-alto.webp",
+   "envio": "flete",
+   "d3": "zamba-alto",
+   "colores": [
+    "Roble Verona",
+    "Blanco",
+    "Grafito"
+   ],
+   "v": [
+    {
+     "sku": "ZA60PL",
+     "t": "60 cm",
+     "p": 612500
+    },
+    {
+     "sku": "ZA80PL",
+     "t": "80 cm",
+     "p": 701900
+    }
+   ]
+  },
+  {
+   "id": "zamba-aereo",
+   "parte": "banio",
+   "grupo": "aereo",
+   "marca": "Campi",
+   "n": "Vanitory Zamba colgado",
+   "d": "Para colgar en la pared. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/zamba-aereo.webp",
+   "envio": "flete",
+   "d3": "zamba-aereo",
+   "colores": [
+    "Roble Verona",
+    "Blanco",
+    "Grafito"
+   ],
+   "v": [
+    {
+     "sku": "ZA60CL",
+     "t": "60 cm",
+     "p": 504900
+    },
+    {
+     "sku": "ZA80CL",
+     "t": "80 cm",
+     "p": 580900
+    }
+   ]
+  },
+  {
+   "id": "tango_alto",
+   "parte": "banio",
+   "grupo": "pie",
+   "marca": "Campi",
+   "n": "Vanitory Tango de pie",
+   "d": "De pie, para baños más chicos. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/tango_alto.webp",
+   "envio": "flete",
+   "d3": "tango-alto",
+   "colores": [
+    "Roble ámbar",
+    "Blanco"
+   ],
+   "v": [
+    {
+     "sku": "TA50P",
+     "t": "50 cm",
+     "p": 355000
+    },
+    {
+     "sku": "TA60P",
+     "t": "60 cm",
+     "p": 380200
+    }
+   ]
+  },
+  {
+   "id": "tango-aereo",
+   "parte": "banio",
+   "grupo": "aereo",
+   "marca": "Campi",
+   "n": "Vanitory Tango colgado",
+   "d": "Para colgar, para baños más chicos. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/tango-aereo.webp",
+   "envio": "flete",
+   "d3": "tango-aereo",
+   "colores": [
+    "Roble ámbar",
+    "Blanco"
+   ],
+   "v": [
+    {
+     "sku": "TA50",
+     "t": "50 cm",
+     "p": 326900
+    },
+    {
+     "sku": "TA60",
+     "t": "60 cm",
+     "p": 352100
+    }
+   ]
+  },
+  {
+   "id": "bossa",
+   "parte": "banio",
+   "grupo": "aereo",
+   "marca": "Campi",
+   "n": "Vanitory Bossa",
+   "d": "Para colgar, en blanco brillante. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/bossa.webp",
+   "envio": "flete",
+   "d3": "bossa",
+   "colores": [
+    "Blanco brillante"
+   ],
+   "v": [
+    {
+     "sku": "BO60",
+     "t": "60 cm",
+     "p": 554900
+    },
+    {
+     "sku": "BO80",
+     "t": "80 cm",
+     "p": 644500
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "parte": "banio",
+   "grupo": "aereo",
+   "marca": "Campi",
+   "n": "Vanitory Shape",
+   "d": "Compacto, para colgar. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/shape.webp",
+   "envio": "flete",
+   "d3": "shape",
+   "colores": [
+    "Roble ámbar",
+    "Blanco"
+   ],
+   "v": [
+    {
+     "sku": "SH45RCL",
+     "t": "45 cm",
+     "p": 304300
+    }
+   ]
+  },
+  {
+   "id": "house",
+   "parte": "banio",
+   "grupo": "aereo",
+   "marca": "Campi",
+   "n": "Vanitory House",
+   "d": "Compacto, para colgar. Con mesada de loza incluida.",
+   "med": "",
+   "foto": "/fotos/banio/house.webp",
+   "envio": "flete",
+   "d3": "house",
+   "colores": [
+    "Capuchino"
+   ],
+   "v": [
+    {
+     "sku": "HO50CLM",
+     "t": "50 cm",
+     "p": 310700
+    }
+   ]
+  },
+  {
+   "id": "espejo-led-circular",
+   "parte": "banio",
+   "grupo": "espejo",
+   "marca": "Campi",
+   "n": "Espejo LED circular",
+   "d": "Espejo con luz LED para baño.",
+   "med": "",
+   "foto": "/fotos/banio/espejo-led-circular.webp",
+   "envio": "flete",
+   "colores": [],
+   "v": [
+    {
+     "sku": "ELEC60",
+     "t": "Ø 60 cm",
+     "p": 184400
+    },
+    {
+     "sku": "ELEC80",
+     "t": "Ø 80 cm",
+     "p": 253500
+    }
+   ]
+  },
+  {
+   "id": "espejo-led-punta-redondeada",
+   "parte": "banio",
+   "grupo": "espejo",
+   "marca": "Campi",
+   "n": "Espejo LED punta redondeada",
+   "d": "Espejo con luz LED para baño.",
+   "med": "",
+   "foto": "/fotos/banio/espejo-led-punta-redondeada.webp",
+   "envio": "flete",
+   "colores": [],
+   "v": [
+    {
+     "sku": "ELER60",
+     "t": "60 × 80 cm",
+     "p": 239700
+    },
+    {
+     "sku": "ELER80",
+     "t": "80 × 80 cm",
+     "p": 293900
+    },
+    {
+     "sku": "ELER100",
+     "t": "100 × 80 cm",
+     "p": 359500
+    }
+   ]
+  },
+  {
+   "id": "espejo-led-punta-cuadrada",
+   "parte": "banio",
+   "grupo": "espejo",
+   "marca": "Campi",
+   "n": "Espejo LED punta cuadrada",
+   "d": "Espejo con luz LED para baño.",
+   "med": "",
+   "foto": "/fotos/banio/espejo-led-punta-cuadrada.webp",
+   "envio": "flete",
+   "colores": [],
+   "v": [
+    {
+     "sku": "ELED60",
+     "t": "60 × 80 cm",
+     "p": 242500
+    },
+    {
+     "sku": "ELED80",
+     "t": "80 × 80 cm",
+     "p": 297500
+    },
+    {
+     "sku": "ELED100",
+     "t": "100 × 80 cm",
+     "p": 363200
+    }
+   ]
+  },
+  {
+   "id": "espejo-led-ovalado",
+   "parte": "banio",
+   "grupo": "espejo",
+   "marca": "Campi",
+   "n": "Espejo LED ovalado",
+   "d": "Espejo con luz LED para baño.",
+   "med": "",
+   "foto": "/fotos/banio/espejo-led-ovalado.webp",
+   "envio": "flete",
+   "colores": [],
+   "v": [
+    {
+     "sku": "ELEV50",
+     "t": "50 × 80 cm",
+     "p": 265200
+    }
+   ]
+  },
+  {
+   "id": "cesto-2x20",
+   "parte": "hogar",
+   "grupo": "cocina",
+   "marca": "Eurohard",
+   "n": "Cesto doble 2 × 20 litros",
+   "d": "Cesto de residuos extraíble para el bajo mesada, con dos baldes para separar.",
+   "med": "Para módulo de 400 mm",
+   "dibujo": "cesto2",
+   "envio": "correo",
+   "kg": 13,
+   "colores": [],
+   "v": [
+    {
+     "sku": "EHCBM400220LAN",
+     "t": "",
+     "p": 205000
+    }
+   ]
+  },
+  {
+   "id": "cesto-25",
+   "parte": "hogar",
+   "grupo": "cocina",
+   "marca": "Eurohard",
+   "n": "Cesto extraíble 25 litros",
+   "d": "Cesto de residuos extraíble para el bajo mesada.",
+   "med": "Para módulo de 300 mm",
+   "dibujo": "cesto1",
+   "envio": "correo",
+   "kg": 10,
+   "colores": [],
+   "v": [
+    {
+     "sku": "EHCBM30025LAN",
+     "t": "",
+     "p": 169000
+    }
+   ]
+  },
+  {
+   "id": "cesto-2x14",
+   "parte": "hogar",
+   "grupo": "cocina",
+   "marca": "Eurohard",
+   "n": "Cesto doble 2 × 14 litros",
+   "d": "Cesto de residuos extraíble, con dos baldes, para módulos angostos.",
+   "med": "Para módulo de 300 mm",
+   "dibujo": "cesto2",
+   "envio": "correo",
+   "kg": 10,
+   "colores": [],
+   "v": [
+    {
+     "sku": "EHCBM300214LAN",
+     "t": "",
+     "p": 163000
+    }
+   ]
+  },
+  {
+   "id": "cubiertero",
+   "parte": "hogar",
+   "grupo": "cocina",
+   "marca": "Eurohard",
+   "n": "Cubiertero para cajón",
+   "d": "Organizador plástico blanco para el cajón de los cubiertos.",
+   "med": "Se elige según el módulo",
+   "dibujo": "cubiertero",
+   "envio": "correo",
+   "kg": 5,
+   "colores": [],
+   "v": [
+    {
+     "sku": "EHCPM450B",
+     "t": "Módulo 450",
+     "p": 46000
+    },
+    {
+     "sku": "EHCPM600B",
+     "t": "Módulo 600",
+     "p": 59000
+    },
+    {
+     "sku": "EHCPM800B",
+     "t": "Módulo 800",
+     "p": 64000
+    }
+   ]
+  },
+  {
+   "id": "secaplatos",
+   "parte": "hogar",
+   "grupo": "cocina",
+   "marca": "Eurohard",
+   "n": "Secaplatos para alacena",
+   "d": "Se coloca adentro de la alacena: los platos escurren sin ocupar la mesada.",
+   "med": "700 mm",
+   "dibujo": "secaplatos",
+   "envio": "correo",
+   "kg": 5,
+   "colores": [],
+   "v": [
+    {
+     "sku": "EHSP700I",
+     "t": "",
+     "p": 64000
+    }
+   ]
+  },
+  {
+   "id": "porta-platos",
+   "parte": "hogar",
+   "grupo": "cocina",
+   "marca": "Eurohard",
+   "n": "Porta platos para cajón",
+   "d": "Para guardar los platos parados adentro del cajón.",
+   "med": "",
+   "dibujo": "portaplatos",
+   "envio": "correo",
+   "kg": 5,
+   "colores": [],
+   "v": [
+    {
+     "sku": "EHPPG180350",
+     "t": "",
+     "p": 58000
+    }
+   ]
+  },
+  {
+   "id": "kit-granero",
+   "parte": "hogar",
+   "grupo": "puertas",
+   "marca": "Cintek",
+   "n": "Kit para puerta granero",
+   "d": "Riel y herrajes para una puerta corrediza a la vista. La puerta no viene.",
+   "med": "Acero, negro",
+   "dibujo": "granero",
+   "envio": "correo",
+   "kg": null,
+   "colores": [],
+   "v": [
+    {
+     "sku": "KIT140NEGM1GRA",
+     "t": "Riel 1,40 m",
+     "p": null
+    },
+    {
+     "sku": "KIT160NEGM1GRA",
+     "t": "Riel 1,60 m",
+     "p": null
+    },
+    {
+     "sku": "KIT180NEGM1GRA",
+     "t": "Riel 1,80 m",
+     "p": null
+    },
+    {
+     "sku": "KIT200NEGM1GRA",
+     "t": "Riel 2 m",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "patas-escritorio",
+   "parte": "hogar",
+   "grupo": "casa",
+   "marca": "Cintek",
+   "n": "Patas de hierro para escritorio",
+   "d": "Juego de dos patas para armar tu escritorio o mesa.",
+   "med": "Hierro, negro",
+   "dibujo": "patas",
+   "envio": "correo",
+   "kg": null,
+   "colores": [],
+   "v": [
+    {
+     "sku": "PAT7550NEGC",
+     "t": "Par",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "patas-banco",
+   "parte": "hogar",
+   "grupo": "casa",
+   "marca": "Cintek",
+   "n": "Patas de hierro para banco",
+   "d": "Juego de dos patas para banco o mesa ratona.",
+   "med": "Hierro, negro",
+   "dibujo": "patasbajas",
+   "envio": "correo",
+   "kg": null,
+   "colores": [],
+   "v": [
+    {
+     "sku": "PAT450400NEGC",
+     "t": "Par",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "perchero",
+   "parte": "hogar",
+   "grupo": "casa",
+   "marca": "Cintek",
+   "n": "Perchero de pared",
+   "d": "Perchero para atornillar a la pared.",
+   "med": "Hierro macizo de 3,2 mm, negro",
+   "dibujo": "perchero",
+   "envio": "correo",
+   "kg": null,
+   "colores": [],
+   "v": [
+    {
+     "sku": "PER4512NEG3",
+     "t": "3 ganchos, 45 cm",
+     "p": null
+    },
+    {
+     "sku": "PER6212NEG4",
+     "t": "4 ganchos, 62 cm",
+     "p": null
+    },
+    {
+     "sku": "PER7912NEG5",
+     "t": "5 ganchos, 80 cm",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "organizador-alacena",
+   "parte": "hogar",
+   "grupo": "cocina",
+   "marca": "Cintek",
+   "n": "Organizador de alacena",
+   "d": "Estante de metal para aprovechar el alto de la alacena. Vienen dos.",
+   "med": "31 × 14 cm, acero, negro",
+   "dibujo": "organizador",
+   "envio": "correo",
+   "kg": null,
+   "colores": [],
+   "v": [
+    {
+     "sku": "ORG3114NEGA",
+     "t": "Pack de 2",
+     "p": null
+    }
+   ]
+  }
+ ]
+}

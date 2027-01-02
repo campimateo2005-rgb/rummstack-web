@@ -157,6 +157,8 @@ nav .btn{padding:9px 18px;font-size:15px;color:#fff}
 .vids video{width:100%;height:100%;object-fit:cover;display:block}
 .vids figcaption{pointer-events:none;position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .nota-vid{margin-top:10px;font-size:14px;color:var(--ink2)}
+.franja{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.franja a{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);color:var(--ink);text-decoration:none}.franja img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.franja b{display:block;padding:12px 16px 14px}
+@media(max-width:760px){.franja{grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:760px){.vids{grid-template-columns:1fr}}
 .medida{background:var(--sage2)}
 .obras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
@@ -233,8 +235,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid #4a3f36;padding-top:18px;dis
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
 .chip{font:inherit;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.banio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.bm{background:var(--bg);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
 .hero .cta .btn{padding-left:20px;padding-right:20px}
 #materiales{padding-top:20px}#ideas{padding-top:0}
 .muestra{width:44px;height:44px;flex:none;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(47,39,33,.18)}
@@ -242,15 +242,6 @@ nav .btn{white-space:nowrap}
 @media(max-width:380px){header .wrap{gap:8px}header .logo{font-size:19px;gap:8px}nav .btn{padding:9px 14px}}
 @media(max-width:340px){header .logo{font-size:17px}nav .btn{padding:9px 10px;font-size:14px}}
 @media(max-width:420px){.hero .cta{gap:8px}.hero .cta .btn{padding:13px 15px;font-size:16px}}
-.ver-mas{display:flex;margin:22px auto 0}
-.bm img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:#e9e4dc}
-.bm .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.bm h3{font-size:20px;margin:0}
-.bm p{margin:0;color:var(--ink2);font-size:15px}
-.bm .acc{display:flex;gap:8px;margin-top:auto;padding-top:10px}
-.bm .acc a,.bm .acc button{flex:1;padding:9px 10px;font-size:14px}
-.campi-nota{margin-top:16px;font-size:14px;color:var(--ink2)}
-@media(max-width:520px){.banio-grid{grid-template-columns:1fr 1fr;gap:10px}.bm .acc{flex-direction:column}.bm h3{font-size:17px}.bm p{font-size:13px}}
 /* cotizador: pantalla */
 body.cot-abierto{overflow:hidden}
 #cot{position:fixed;inset:0;z-index:100;display:none;background:radial-gradient(60% 50% at 15% 85%,rgba(196,106,70,.28),transparent 70%),radial-gradient(55% 55% at 90% 15%,rgba(111,138,106,.25),transparent 70%),#2a221c;color:#f3e9da;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -369,7 +360,6 @@ body.cot-abierto{overflow:hidden}
  .cot-band{padding:clamp(44px,4.5vw,88px)}
  .mat{gap:clamp(40px,5vw,100px);grid-template-columns:1.2fr .8fr}.mat.canal{grid-template-columns:.8fr 1.2fr;margin-top:84px}.canal p{font-size:19px}.mat-lista li{font-size:18px}.mat-lista strong{font-size:21px}
  .colores span{aspect-ratio:2/1}
- .banio-grid{grid-template-columns:repeat(4,1fr);gap:22px}.banio-grid:has(.bm:nth-child(7)){grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
  .pedido{grid-template-columns:.9fr 1.1fr;gap:clamp(44px,6vw,120px)}.pedido form{padding:32px}
  #preguntas .wrap{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);column-gap:clamp(40px,6vw,120px)}
 }
@@ -385,7 +375,7 @@ body.cot-abierto{overflow:hidden}
     <a href="#a-medida">Qué hacemos</a>
     <a href="#como">Cómo trabajamos</a>
     <a href="#materiales">Materiales</a>
-    <a href="#banio">Baño</a>
+    <a href="/tienda/">Tienda</a>
     <a href="#preguntas">Preguntas</a>
    </div>
    <a class="btn" href="#cotizar" data-cotizar>Cotizá online</a>
@@ -518,20 +508,16 @@ body.cot-abierto{overflow:hidden}
 
 <section id="banio">
  <div class="wrap">
-  <span class="eyebrow">Muebles de baño</span>
-  <h2>Vanitorys y espejos de Campi, con colocación</h2>
-  <p class="lead">Vendemos y colocamos los muebles de baño de Amoblamientos Campi, fábrica argentina con más de 40 años. Miralos en 3D: giralos, abrí puertas y cajones, y cambiá el color y la medida.</p>
-  <p style="margin:0 0 18px"><b>¿Necesitás otra medida u otra distribución?</b> <a href="#cotizar" data-cotizar="vanitory">Armá tu vanitory a medida</a> y mirá cuánto sale.</p>
-  <div class="chips" role="group" aria-label="Filtrar muebles de baño">
-   <button class="chip" type="button" data-g="" aria-pressed="true">Todos</button>
-   <button class="chip" type="button" data-g="pie" aria-pressed="false">De pie</button>
-   <button class="chip" type="button" data-g="aereo" aria-pressed="false">Colgados</button>
-   <button class="chip" type="button" data-g="alto" aria-pressed="false">Para baños chicos</button>
-   <button class="chip" type="button" data-g="espejo" aria-pressed="false">Espejos LED</button>
+  <span class="eyebrow">También en la tienda</span>
+  <h2>Muebles de baño y accesorios</h2>
+  <p class="lead">Vanitorys y espejos de Amoblamientos Campi, y accesorios para la cocina y la casa.</p>
+  <div class="franja">
+   <a href="/tienda/?p=curve"><img src="/fotos/banio/curve.webp" alt="Vanitory Curve de Campi" width="400" height="400" loading="lazy"><b>Vanitory Curve</b></a>
+   <a href="/tienda/?p=circle"><img src="/fotos/banio/circle.webp" alt="Vanitory Circle de Campi" width="400" height="400" loading="lazy"><b>Vanitory Circle</b></a>
+   <a href="/tienda/?p=iron"><img src="/fotos/banio/iron.webp" alt="Vanitory Iron de Campi" width="400" height="400" loading="lazy"><b>Vanitory Iron</b></a>
+   <a href="/tienda/?p=espejo-led-circular"><img src="/fotos/banio/espejo-led-circular.webp" alt="Espejo LED circular de Campi" width="400" height="400" loading="lazy"><b>Espejo LED circular</b></a>
   </div>
-  <div class="banio-grid" id="banio-grid"></div>
-  <button class="btn alt ver-mas" type="button" id="banio-mas"></button>
-  <p class="campi-nota">El 3D se abre en la web de Campi. Precios según la lista de Campi: pedilo y te lo pasamos en el día hábil.</p>
+  <a class="btn alt" href="/tienda/">Ver la tienda</a>
  </div>
 </section>
 
@@ -607,7 +593,7 @@ body.cot-abierto{overflow:hidden}
    <p style="margin-top:14px">Carpintería y muebles a medida. Taller en Bella Vista, Buenos Aires, Argentina.</p>
   </div>
   <div><b>Contacto</b><br><a href="mailto:info@rummstack.com">info@rummstack.com</a><br>Lunes a viernes de 9 a 18 h</div>
-  <div><b>Muebles a medida</b><br><a href="#cotizar" data-cotizar>Cotizá online</a><br><a href="#presupuesto">Pedí presupuesto</a><br><a href="#banio">Muebles de baño</a><br><a href="#como">Cómo trabajamos</a><br><a href="#materiales">Materiales y colores</a><br><a href="#preguntas">Preguntas</a></div>
+  <div><b>Muebles a medida</b><br><a href="#cotizar" data-cotizar>Cotizá online</a><br><a href="#presupuesto">Pedí presupuesto</a><br><a href="/tienda/">Tienda</a><br><a href="#como">Cómo trabajamos</a><br><a href="#materiales">Materiales y colores</a><br><a href="#preguntas">Preguntas</a></div>
   <div class="legal">
    <span>© 2026 Rummstack · <a href="/privacy/">Privacidad</a> · <a href="/terms/">Términos y condiciones</a> · <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" target="_blank" rel="noopener">Defensa del Consumidor</a></span>
    <a class="arrep" href="/terms/#arrepentimiento">Botón de arrepentimiento</a>
@@ -722,21 +708,6 @@ const GRUPO={pie:'De pie',aereo:'Colgado',alto:'Compacto, colgado',espejo:'Espej
 const link3d=x=>x.d3?CAMPI+'/3d/?linea='+x.d3:CAMPI+'/'+x.id+'/';
 const medTxt=x=>x.g==='espejo'?x.m.join(', ')+' cm':x.m.join(', ')+' cm de frente';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ---- Grilla de baño en la página ---- */
-const grid=$('#banio-grid');
-let grupo='',todos=false;
-function pintarBanio(g){
- const L=CAMPI_MODELOS.filter(x=>!g||x.g===g),mas=$('#banio-mas');
- /* De entrada, uno de cada tipo: la lista entera se abre con el botón. */
- const V=g||todos?L:['deck','circle','shape','espejo-led-circular'].map(id=>L.find(x=>x.id===id));
- mas.hidden=V.length===L.length;mas.style.display=mas.hidden?'none':'';mas.textContent='Ver los '+L.length+' modelos';
- grid.innerHTML=V.map(x=>'<article class="bm"><img src="'+IMG(x.id)+'" alt="'+esc(x.n)+' de Campi" loading="lazy" width="400" height="400"><div class="in"><h3>'+esc(x.n.replace(/^(Vanitory|Mueble aéreo) /,''))+'</h3><p>'+GRUPO[x.g]+' · '+esc(medTxt(x))+'</p><div class="acc"><a class="btn alt" href="'+link3d(x)+'" target="_blank" rel="noopener">'+(x.d3?'Ver en 3D':'Ver modelo')+'</a><button class="btn" type="button" data-banio="'+x.id+'">Pedir precio</button></div></div></article>').join('');
-}
-if(grid){pintarBanio('');
- document.querySelectorAll('#banio .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#banio .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));grupo=b.dataset.g;pintarBanio(grupo)}));
- $('#banio-mas').addEventListener('click',()=>{todos=true;pintarBanio(grupo);const n=grid.children[4];if(n)n.querySelector('a').focus({preventScroll:true})});
-}
 
 /* ---- Precios de referencia (pesos, dic 2026, sin IVA, con materiales, armado y colocación). Cambiar acá.
    Las cuentas de costo están en el sistema interno, no acá: este repo es público. ---- */
