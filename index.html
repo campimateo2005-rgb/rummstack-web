@@ -9,6 +9,7 @@
   gtag('js', new Date());
 </script>
 <script defer src="/js/medir.js"></script>
+<script defer src="/js/meta.js"></script>
 <script>
 /* Quien entra directo al cotizador (los videos llevan a /cotizar) no ve pasar la portada mientras carga. Si algo falla, a los 6 s aparece igual. */
 if(location.hash==='#cotizar'){const h=document.documentElement,ya=()=>h.classList.remove('abriendo');h.classList.add('abriendo');addEventListener('DOMContentLoaded',ya);setTimeout(ya,6000)}
