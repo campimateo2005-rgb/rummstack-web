@@ -1,0 +1,9 @@
+{
+  // Cloudflare: la web sale como archivos sueltos, sin programa detrás. Ver herramientas/mudanza.md
+  "name": "rummstack-web",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}
