@@ -1015,7 +1015,7 @@ function pintar(dir,igual3d){
   h+='<div class="cot-paso"><span>Listo</span><span class="bar"><i style="width:100%"></i></span></div>';
   if(R.tipo==='banio'){
    h+='<h2>¡Buena elección!</h2><p class="sub">El precio está en la tienda y lo podés pedir desde ahí.</p>';
-   if(x)h+='<div class="precio"><small>Elegiste</small><strong>'+esc(x.n)+'</strong><small>'+esc(R.medida)+' '+(x.g==='espejo'?'cm':'cm de frente')+' · <a href="'+link3d(x)+'" target="_blank" rel="noopener" style="color:#f3d3ae">'+(x.d3?'verlo en 3D':'ver el modelo')+'</a></small></div><a class="btn alla" style="text-align:center" href="/tienda/?p='+x.id+'">Ver precio en la tienda</a>';
+   if(x)h+='<div class="precio"><small>Elegiste</small><strong>'+esc(x.n)+'</strong><small>'+esc(R.medida)+' '+(x.g==='espejo'?'cm':'cm de frente')+' · <a href="'+link3d(x)+'" target="_blank" rel="noopener" style="color:#f3d3ae">'+(x.d3?'verlo en 3D':'ver el modelo')+'</a></small></div><a class="btn alla" style="text-align:center" href="/tienda/?p='+x.id+'&amp;cm='+String(R.medida).match(/\d+/)[0]+'">Ver precio en la tienda</a>';
   }else{
    const r=calcular();
    h+='<h2>Tu precio aproximado</h2><div class="precio"><small>Entre</small><strong>'+$$p(r.lo)+' y '+$$p(r.hi)+'</strong><small>'+(R.tipo==='frentes'?(r.flete?'con materiales, flete y colocación':'con materiales y colocación; el flete va aparte'):r.flete?'con materiales, armado, flete y colocación':'con materiales, armado y colocación; el flete va aparte')+'. Sin IVA.</small></div><button type="button" class="btn alla" data-alla>Pedir presupuesto exacto</button>';
