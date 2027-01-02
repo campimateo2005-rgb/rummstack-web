@@ -16,7 +16,7 @@ const pesos=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const ruta=u=>{try{history.replaceState(null,'',u)}catch(e){}};
 const medir=(ev,d)=>{try{gtag('event',ev,d)}catch(e){}};
 let CAT;
-try{const r=await fetch('/tienda/catalogo.json');if(!r.ok)throw 0;CAT=await r.json()}
+try{const r=await fetch('/tienda/catalogo.json',{cache:'no-cache'});if(!r.ok)throw 0;CAT=await r.json()}
 catch(e){$$('.grilla').forEach(g=>g.innerHTML='<p>No pudimos cargar los productos. Probá de nuevo en un ratito.</p>');return}
 const P=CAT.productos,porId=id=>P.find(p=>p.id===id),porSku={};
 P.forEach(p=>p.v.forEach(v=>porSku[v.sku]={p,v}));
@@ -60,7 +60,7 @@ function verProducto(id){
    (p.colores.length>1?'<fieldset class="campo"><legend>Color</legend><div class="ops" data-k="c">'+p.colores.map(x=>'<button type="button" data-v="'+esc(x)+'" aria-pressed="'+(x===col)+'">'+esc(x)+'</button>').join('')+'</div></fieldset>':'')+
    (v.p?'<button type="button" class="btn ancho" id="sumar">Agregar al carrito</button>':'<a class="btn ancho" href="mailto:info@rummstack.com?subject='+encodeURIComponent('Avisame cuando llegue: '+p.n)+'">Avisame cuando llegue</a>')+
    '<ul class="datos-p">'+(!variosT&&v.t?'<li><b>Medida:</b> '+esc(v.t)+'</li>':'')+(p.med?'<li><b>Detalle:</b> '+esc(p.med)+'</li>':'')+(p.colores.length===1?'<li><b>Color:</b> '+esc(p.colores[0])+'</li>':'')+
-   '<li><b>Código:</b> '+esc(v.sku)+'</li><li><b>Envío:</b> '+(p.envio==='correo'?'por correo a todo el país':PIDE?'lo coordinamos con vos':'con flete; el costo depende de tu zona')+'</li>'+'</ul>'+
+   '<li><b>Código:</b> '+esc(v.sku)+'</li><li><b>Envío:</b> '+(p.envio==='correo'?'por correo a todo el país':'flete coordinado en CABA y Gran Buenos Aires; al interior, consultanos')+'</li>'+'</ul>'+
    (p.d3?'<p style="margin:14px 0 0"><a href="https://amoblamientoscampi.com.ar/3d/?linea='+esc(p.d3)+'" target="_blank" rel="noopener">Verlo en 3D en la web de Campi</a></p>':'')+
    '<p class="cruce">'+cr[0]+' <a href="'+cr[2]+'">'+cr[1]+'</a>.</p></div></div>',false,p.n);
   $$('.ops',hoja).forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(o.dataset.k==='v')v=porSku[b.dataset.v].v;else col=b.dataset.v;const y=hoja.scrollTop;dib();hoja.scrollTop=y;$('[data-v="'+CSS.escape(b.dataset.v)+'"]',hoja).focus({preventScroll:true})}));
@@ -74,8 +74,8 @@ function guardar(){try{localStorage.setItem(LLAVE,JSON.stringify(carro))}catch(e
 guardar();
 const subtotal=()=>carro.reduce((a,x)=>a+porSku[x.sku].v.p*x.n,0);
 const hayFlete=()=>carro.some(x=>porSku[x.sku].p.envio==='flete');
-/* Correo: suma los pesos de lo que va por correo y busca el escalón. null = no entra en la tabla, se cotiza a mano. */
-function correo(prov){const kg=carro.reduce((a,x)=>a+(porSku[x.sku].p.envio==='correo'?(porSku[x.sku].p.kg||0)*x.n:0),0);if(!kg)return 0;
+/* Igual que en la función tienda-pago: sin peso cargado no hay tarifa. Correo: suma los pesos de lo que va por correo y busca el escalón. null = no entra en la tabla, se cotiza a mano. */
+function correo(prov){if(carro.some(x=>porSku[x.sku].p.envio==='correo'&&!porSku[x.sku].p.kg))return null;const kg=carro.reduce((a,x)=>a+(porSku[x.sku].p.envio==='correo'?(porSku[x.sku].p.kg||0)*x.n:0),0);if(!kg)return 0;
  const t=CAT.correo.tarifas[CAT.correo.provincias[prov]];if(!t)return null;const k=Object.keys(t).map(Number).sort((a,b)=>a-b).find(x=>kg<=x);return k?t[k]:null}
 const linea=(x,i)=>{const {p,v}=porSku[x.sku];return '<div class="linea">'+foto(p,v)+'<div><b>'+esc(p.n)+'</b><small>'+esc([v.t,x.col].filter(Boolean).join(' · '))+'</small><div class="cant"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Quitar uno">−</button><span>'+x.n+'</span><button type="button" data-i="'+i+'" data-d="1" aria-label="Sumar uno">+</button></div></div><strong>'+pesos(v.p*x.n)+'</strong></div>'};
 function verCarro(){
@@ -97,7 +97,7 @@ function verPedido(){
  const campo=(k,t,x='')=>'<label>'+t+'<input name="'+k+'" value="'+esc(Q[k])+'" '+x+'></label>';
  abrir('<div class="pasos"><h2 style="margin:0">Dejar tu pedido</h2><p style="margin:0">Todavía no pagás nada. Te escribimos para confirmarte la disponibilidad, la entrega y cómo pagar.</p><form id="fin" novalidate><input name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><fieldset><legend>Tus datos</legend>'+campo('nombre','Nombre y apellido','autocomplete="name" maxlength="60"')+campo('tel','Celular con código de área','type="tel" autocomplete="tel" maxlength="30" placeholder="11 2345 6789"')+campo('mail','Mail (si querés)','type="email" autocomplete="email" maxlength="120"')+
  '<label>Provincia<select name="prov">'+Object.keys(CAT.correo.provincias).map(x=>'<option'+(x===Q.prov?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+campo('loc','Localidad','autocomplete="address-level2" maxlength="80"')+campo('nota','¿Algo que quieras contarnos? (si querés)','maxlength="500"')+'</fieldset>'+
- '<div class="totales"><div><span>Envío</span><span>Lo coordinamos con vos</span></div><div class="t"><span>Productos</span><span>'+pesos(subtotal())+'</span></div></div><button class="btn ancho" type="submit" id="pagar">Enviar pedido</button><p class="err" id="falla" role="alert" hidden></p><button type="button" class="btn alt ancho" id="atras">Volver al carrito</button><p class="nota">Usamos tus datos sólo para responderte. <a href="/privacy/" target="_blank">Privacidad</a> · <a href="/terms/" target="_blank">Términos</a></p></form></div>',true,'Dejar tu pedido');
+ '<div class="totales"><div><span>Envío</span><span>Lo coordinamos con vos</span></div>'+(hayFlete()?'<p class="nota" style="margin:0">Los muebles de baño van con flete en CABA y Gran Buenos Aires. Si estás en el interior, te contamos las opciones.</p>':'')+'<div class="t"><span>Productos</span><span>'+pesos(subtotal())+'</span></div></div><button class="btn ancho" type="submit" id="pagar">Enviar pedido</button><p class="err" id="falla" role="alert" hidden></p><button type="button" class="btn alt ancho" id="atras">Volver al carrito</button><p class="nota">Usamos tus datos sólo para responderte. <a href="/privacy/" target="_blank">Privacidad</a> · <a href="/terms/" target="_blank">Términos</a></p></form></div>',true,'Dejar tu pedido');
  const f=$('#fin'),al=()=>new FormData(f).forEach((v,k)=>{if(Object.hasOwn(Q,k))Q[k]=String(v).trim()});
  f.addEventListener('input',e=>{al();const s=e.target.nextElementSibling;if(s&&s.matches('.err')){s.remove();e.target.removeAttribute('aria-invalid')}});
  $('#atras').addEventListener('click',verCarro);
@@ -145,6 +145,8 @@ function verDatos(){
   if(mal.length)return mal[0].focus();comprar()});
  f.addEventListener('input',e=>{const s=e.target.nextElementSibling;if(s&&s.matches('.err:not(#falla)')){s.remove();e.target.removeAttribute('aria-invalid')}})}
 let clave='';
+/* Al volver con "atrás" desde Mercado Pago el navegador puede mostrar la página congelada, con el botón apagado. */
+addEventListener('pageshow',e=>{if(e.persisted&&$('#pagar'))PIDE?verPedido():verDatos()});
 async function comprar(){
  const b=$('#pagar'),t=b.textContent,falla=$('#falla');falla.hidden=true;
  if(MODO==='prueba')return D.pago==='mp'?pruebaMP():listo('prueba');
